@@ -1,0 +1,55 @@
+{
+  "books": [
+    {
+      "id": "cozy_little_shops",
+      "title": "Cozy Little Shops",
+      "subtitle": "Bold & Easy Coloring Book for Adults and Teens",
+      "author": "Jimmy the Turtle & Friends",
+      "cover": "assets/books/cozy_little_shops.jpg",
+      "description": "45 tienditas acogedoras con ositos, gatitos y conejitos: cafés, panaderías, florerías, librerías y más. Algunos de sus dibujos ya están en la app, en la categoría Cozy Little Shops.",
+      "category": "shops",
+      "links": [
+        {
+          "store": "amazon",
+          "label": "Comprar en Amazon",
+          "url": "https://www.amazon.com/dp/B0HV5FC2PV"
+        },
+        {
+          "store": "mercadolibre",
+          "label": "Kit imprimible en español (Mercado Libre)",
+          "url": "https://articulo.mercadolibre.com.ar/MLA-2380194107"
+        }
+      ]
+    },
+    {
+      "id": "my_first_big_easy",
+      "title": "My First Big & Easy Coloring Book",
+      "subtitle": "50 Simple & Cute Pictures for Toddlers Ages 1-4",
+      "author": "Jimmy the Turtle & Friends",
+      "cover": "assets/books/my_first_big_easy.jpg",
+      "description": "Para los más chiquitos (1 a 4 años): frutas, animales, juguetes y vehículos con líneas gruesas y espacios grandes para pintar. Ideal para regalar.",
+      "links": [
+        {
+          "store": "amazon",
+          "label": "Comprar en Amazon",
+          "url": "https://www.amazon.com/dp/B0HV5SQ6TV"
+        }
+      ]
+    },
+    {
+      "id": "navidad_jimmy",
+      "title": "La Navidad de Jimmy",
+      "subtitle": "Kit imprimible para colorear · 30 láminas · PDF A4",
+      "author": "Jimmy the Turtle & Friends",
+      "cover": "assets/books/navidad_jimmy.jpg",
+      "description": "Jimmy la tortuga festeja la Navidad en 30 láminas de trazo grueso, ideales para chicos de 1 a 4 años. Lo comprás, lo descargás y lo imprimís en casa.",
+      "links": [
+        {
+          "store": "mercadolibre",
+          "label": "Comprar en Mercado Libre",
+          "url": "https://articulo.mercadolibre.com.ar/MLA-2382692891-kit-imprimible-para-colorear-navidad-ninos-pdf-a4-jimmy-_JM"
+        }
+      ]
+    }
+  ]
+}
