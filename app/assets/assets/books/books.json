@@ -38,15 +38,20 @@
     },
     {
       "id": "navidad_jimmy",
-      "title": "La Navidad de Jimmy",
-      "subtitle": "Kit imprimible para colorear · 30 láminas · PDF A4",
+      "title": "Jimmy's Christmas",
+      "subtitle": "Libro en Amazon (inglés) · Kit imprimible en español",
       "author": "Jimmy the Turtle & Friends",
-      "cover": "assets/books/navidad_jimmy.jpg",
-      "description": "Jimmy la tortuga festeja la Navidad en 30 láminas de trazo grueso, ideales para chicos de 1 a 4 años. Lo comprás, lo descargás y lo imprimís en casa.",
+      "cover": "assets/books/jimmys_christmas.jpg",
+      "description": "Jimmy la tortuga festeja la Navidad en 30 láminas de trazo grueso, ideales para chicos de 1 a 4 años. En tapa blanda por Amazon, o en PDF para imprimir en casa por Mercado Libre.",
       "links": [
         {
+          "store": "amazon",
+          "label": "Comprar en Amazon",
+          "url": "https://www.amazon.com/dp/B0HTSD1Y2B"
+        },
+        {
           "store": "mercadolibre",
-          "label": "Comprar en Mercado Libre",
+          "label": "Kit imprimible en Mercado Libre",
           "url": "https://articulo.mercadolibre.com.ar/MLA-2382692891-kit-imprimible-para-colorear-navidad-ninos-pdf-a4-jimmy-_JM"
         }
       ]
