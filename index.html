@@ -30,7 +30,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--co);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;box-shadow:0 4px 0 var(--co2);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.hb{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.hb{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;align-items:center}
 section{padding-block:48px}
 .sec-t{text-align:center;margin-bottom:32px}
 .sec-t h2{font-size:clamp(28px,3.6vw,40px)}
@@ -63,6 +63,63 @@ footer a{color:var(--mu)}
 [data-l=en]{display:none}
 html[lang=en] [data-l=es]{display:none}
 html[lang=en] [data-l=en]{display:revert}
+.btn.big{font-size:19px;padding:16px 30px}
+.appx{background:linear-gradient(135deg,#f3e8ff 0%,#ffe4ef 45%,#fff1dc 75%,#e3f6ee 100%);border-block:1px solid #ecd9f2;padding-block:64px;position:relative;overflow:hidden}
+.appx .pill{background:#fff;color:#7b4fc4;box-shadow:0 2px 0 #e6d6f7}
+.ax-top{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+.ax-name{font-size:clamp(40px,5.6vw,66px);background:linear-gradient(90deg,#7b4fc4,#d1557f 55%,#e08a3c);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.01em}
+.ax-lead{font-size:clamp(18px,1.9vw,21px);color:var(--mu);margin:0 0 14px}
+.ax-checks{list-style:none;padding:0;margin:0 0 20px}
+.ax-checks li{padding-left:30px;position:relative;margin:6px 0;font-weight:600}
+.ax-checks li:before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#7b4fc4;color:#fff;font-size:13px;display:grid;place-items:center}
+.appx .btn{background:#7b4fc4;box-shadow:0 4px 0 #5a35a0}
+.ax-note{font-size:14px;color:var(--mu);margin:10px 0 0}
+.ax-devices{position:relative;display:block;text-decoration:none;padding:0 0 30px}
+.tab{background:#2b2233;border-radius:30px;padding:14px;box-shadow:0 30px 60px rgba(74,44,90,.28);transform:rotate(-1.5deg);width:86%}
+.tab .scr{background:linear-gradient(160deg,#f6ecff,#ffeaf2 60%,#eaf7f1);border-radius:18px;padding:12px 12px 12px 12px;display:grid;grid-template-columns:1fr 54px;grid-template-rows:auto auto 1fr;gap:8px;aspect-ratio:5/4;overflow:hidden}
+.scr .bar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font:700 15px Fredoka,sans-serif;color:#3d2a5c}
+.scr .bar i{font-style:normal;opacity:.6;font-size:13px}
+.prog{grid-column:1/-1;height:7px;border-radius:9px;background:#e8def5;overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a68cd6,#e27ca0);border-radius:9px;animation:grow 2.2s .4s ease-out forwards}
+@keyframes grow{to{width:58%}}
+.canvas{background:#fff;border-radius:10px;overflow:hidden;min-height:0;position:relative}
+.canvas img{position:absolute;inset:2%;width:96%;height:96%;object-fit:contain}
+.pal{display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:0}
+.pal s,.tools s{text-decoration:none;display:grid;place-items:center;font:700 13px Nunito,sans-serif;color:#3d2a5c;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff8}
+.pal s{width:34px;height:34px;margin:0 auto}
+.pal s:nth-child(2){box-shadow:0 0 0 3px #fff,0 0 0 5px #7b4fc4}
+.phone{position:absolute;right:0;bottom:-6px;width:30%;background:#2b2233;border-radius:30px;padding:9px;box-shadow:0 24px 50px rgba(74,44,90,.32);transform:rotate(4deg)}
+.phone .scr{background:linear-gradient(160deg,#f6ecff,#ffeaf2);border-radius:22px;padding:10px 8px;display:flex;flex-direction:column;gap:7px}
+.phone .bar{font-size:12px}
+.phone img{border-radius:8px;background:#fff}
+.tools{display:flex;justify-content:center;gap:5px}
+.tools s{width:20px;height:20px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.feat{background:#fffc;border:1px solid #ecd9f2;border-radius:20px;padding:22px}
+.feat .ic{font-size:30px;display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#f3e8ff,#ffe4ef);margin-bottom:10px}
+.feat h3{font-size:21px;margin-bottom:4px;color:#4b2f7a}
+.feat p{margin:0;color:var(--mu);font-size:16px}
+.ba-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:56px;background:#fffc;border:1px solid #ecd9f2;border-radius:28px;padding:32px}
+.ba-txt h3,.ax-h3{font-size:clamp(24px,3vw,34px);color:#4b2f7a}
+.ba-txt p{color:var(--mu)}
+.ba{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(74,44,90,.2);max-width:420px;margin:0 auto;width:100%}
+.ba img{width:100%}
+.ba .before{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#7b4fc4;pointer-events:none}
+.ba-line:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#7b4fc4;color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.strip a{text-decoration:none;background:#fff;border:1px solid #ecd9f2;border-radius:16px;padding:8px 8px 10px;text-align:center;font:600 14px Fredoka,sans-serif;color:#4b2f7a;transition:transform .15s}
+.strip a:hover{transform:translateY(-4px) rotate(-1deg)}
+.strip img{border-radius:10px;margin-bottom:6px}
+.inst{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.inst div{background:#fff9;border-radius:16px;padding:16px 18px;font-size:15px;color:var(--mu)}
+.inst b{display:block;color:var(--ink);font-family:Fredoka,sans-serif;font-size:17px;margin-bottom:2px}
+.cats a.hot{background:#7b4fc4;color:#fff;border-color:#7b4fc4}
+.btn.vio{background:#7b4fc4;box-shadow:0 4px 0 #5a35a0}
+@media (max-width:860px){.ax-top,.ba-wrap{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.strip{grid-template-columns:repeat(3,1fr)}.inst{grid-template-columns:1fr}.ax-devices{max-width:560px;margin:0 auto;width:100%}}
+@media (max-width:520px){.feats{grid-template-columns:1fr}.tab{padding:9px;border-radius:22px}.tab .scr{grid-template-columns:1fr 34px;padding:8px}.pal s{width:24px;height:24px;font-size:11px}.ba-wrap{padding:20px}}
+@media (prefers-reduced-motion:reduce){.prog span{animation:none;width:58%}.strip a{transition:none}}
 @media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:8px}.stack{max-width:420px;margin:0 auto;width:100%}.books{grid-template-columns:1fr}.gal{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:520px){.book{grid-template-columns:1fr}.book img{max-width:220px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
@@ -77,12 +134,68 @@ html[lang=en] [data-l=en]{display:revert}
 <h1><span data-l="es">Cosas lindas para colorear, imprimir y festejar</span><span data-l="en">Sweet things to color, print and celebrate</span></h1>
 <p data-l="es">Libros para colorear, PDFs para imprimir en casa y kits para fiestas, hechos con cariño por la tortuga Jimmy y sus amigos.</p>
 <p data-l="en">Coloring books, print-at-home PDFs and party kits, made with love by Jimmy the Turtle and his friends.</p>
-<div class="hb"><a class="btn" href="#libros"><span data-l="es">Ver todo</span><span data-l="en">See everything</span></a><a class="btn line" href="#adentro"><span data-l="es">Mirá por dentro</span><span data-l="en">Look inside</span></a></div>
+<div class="hb"><a class="btn" href="#libros"><span data-l="es">Ver todo</span><span data-l="en">See everything</span></a><a class="btn vio" href="#app"><span data-l="es">Probá la app gratis</span><span data-l="en">Try the free app</span></a></div>
 </div>
 <div class="stack"><img src="img/my-first-big-easy.jpg" alt="" width="640" height="835"><img src="img/cozy-little-shops.jpg" alt="" width="640" height="835"></div>
 </div>
-<nav class="cats" aria-label="Categorías"><a href="#libros">📚 <span data-l="es">Libros para colorear</span><span data-l="en">Coloring books</span></a><a href="#pdf">🖨️ <span data-l="es">Para imprimir en casa</span><span data-l="en">Print at home</span></a><a href="#fiestas">🎉 <span data-l="es">Kits para fiestas</span><span data-l="en">Party kits</span></a></nav>
+<nav class="cats" aria-label="Categorías"><a class="hot" href="#app">🎨 <span data-l="es">App gratis para colorear</span><span data-l="en">Free coloring app</span></a><a href="#libros">📚 <span data-l="es">Libros para colorear</span><span data-l="en">Coloring books</span></a><a href="#pdf">🖨️ <span data-l="es">Para imprimir en casa</span><span data-l="en">Print at home</span></a><a href="#fiestas">🎉 <span data-l="es">Kits para fiestas</span><span data-l="en">Party kits</span></a></nav>
 </div>
+<section id="app" class="appx"><div class="wrap">
+<div class="ax-top">
+<div class="ax-txt">
+<span class="pill"><span data-l="es">🎨 App gratis · sin registrarte</span><span data-l="en">🎨 Free app · no sign-up</span></span>
+<h2 translate="no" class="ax-name">Cozy Color Studio</h2>
+<p class="ax-lead"><span data-l="es">Tu rincón para pintar con calma. Elegí un dibujo, tocá un color y mirá cómo cobra vida, con el dedo o con el lápiz del iPad.</span><span data-l="en">Your calm little corner to color. Pick a drawing, tap a color and watch it come to life, with your finger or your iPad pencil.</span></p>
+<ul class="ax-checks">
+<li><span data-l="es">Pintá <b>libre</b> o <b>por números</b></span><span data-l="en">Color <b>freely</b> or <b>by numbers</b></span></li>
+<li><span data-l="es">Tiendas tiernas, ositos, gatitos y conejitos</span><span data-l="en">Cozy shops, teddy bears, kittens and bunnies</span></li>
+<li><span data-l="es">Funciona en iPad, tablet, celu y compu</span><span data-l="en">Works on iPad, tablet, phone and computer</span></li>
+</ul>
+<div class="hb"><a class="btn big" href="app/"><span data-l="es">Empezar a pintar gratis</span><span data-l="en">Start coloring for free</span> →</a></div>
+<p class="ax-note"><span data-l="es">Se abre en el navegador, no hace falta descargar nada.</span><span data-l="en">Opens in your browser, nothing to download.</span></p>
+</div>
+<a class="ax-devices" href="app/" aria-label="Abrir Cozy Color Studio">
+<div class="tab"><div class="scr">
+<div class="bar"><b translate="no">Heladería de la plaza</b><i>↶ ↷ 💡</i></div>
+<div class="prog"><span></span></div>
+<div class="canvas"><img src="img/app/tablet_heladeria.jpg" alt="" width="900" height="1164"></div>
+<div class="pal"><s style="--c:#d6c8f0">1</s><s style="--c:#f4b6cc">2</s><s style="--c:#fcd0b4">3</s><s style="--c:#f6d682">4</s><s style="--c:#b8e4ce">5</s><s style="--c:#96c496">6</s><s style="--c:#b2d6ee">7</s><s style="--c:#a68cd6">8</s></div>
+</div></div>
+<div class="phone"><div class="scr"><div class="bar"><b translate="no">Café de la esquina</b></div><img src="img/app/phone_cafe.jpg" alt="" width="600" height="776"><div class="tools"><s style="--c:#f4b6cc"></s><s style="--c:#f6d682"></s><s style="--c:#b8e4ce"></s><s style="--c:#a68cd6"></s><s style="--c:#e27ca0"></s></div></div></div>
+</a>
+</div>
+
+<div class="feats">
+<div class="feat"><span class="ic">🖌️</span><h3><span data-l="es">Pintá libre</span><span data-l="en">Free coloring</span></h3><p><span data-l="es">Pinceles, relleno con un toque y destellos mágicos. Vos elegís cada color.</span><span data-l="en">Brushes, one-tap fill and magic sparkles. You choose every color.</span></p></div>
+<div class="feat"><span class="ic">🔢</span><h3><span data-l="es">Por números</span><span data-l="en">Color by number</span></h3><p><span data-l="es">Seguí los números y descubrí el dibujo paso a paso. Relaja muchísimo.</span><span data-l="en">Follow the numbers and reveal the picture step by step. So relaxing.</span></p></div>
+<div class="feat"><span class="ic">☀️</span><h3><span data-l="es">Dibujo del día</span><span data-l="en">Drawing of the day</span></h3><p><span data-l="es">Todos los días te espera un dibujo elegido especialmente para hoy.</span><span data-l="en">Every day there's a drawing picked just for today.</span></p></div>
+<div class="feat"><span class="ic">💾</span><h3><span data-l="es">Se guarda solo</span><span data-l="en">Auto-save</span></h3><p><span data-l="es">Dejá a mitad de camino y seguí cuando quieras. Todo queda en "Mis obras".</span><span data-l="en">Stop halfway and pick up anytime. Everything stays in "My artworks".</span></p></div>
+<div class="feat"><span class="ic">📤</span><h3><span data-l="es">Guardá y compartí</span><span data-l="en">Save and share</span></h3><p><span data-l="es">Descargá tu obra terminada como imagen para mandarla o subirla.</span><span data-l="en">Download your finished artwork as an image to send or post.</span></p></div>
+<div class="feat"><span class="ic">💖</span><h3><span data-l="es">Favoritos y novedades</span><span data-l="en">Favorites and new drawings</span></h3><p><span data-l="es">Marcá tus dibujos preferidos y enterate de los nuevos que vamos sumando.</span><span data-l="en">Heart your favorite drawings and see the new ones we keep adding.</span></p></div>
+</div>
+
+<div class="ba-wrap">
+<div class="ba-txt"><h3><span data-l="es">De blanco y negro a pura magia</span><span data-l="en">From black and white to pure magic</span></h3><p><span data-l="es">Mové la barra y mirá el antes y el después. ¿Cómo lo pintarías vos?</span><span data-l="en">Slide the bar to see the before and after. How would you color it?</span></p><a class="btn" href="app/"><span data-l="es">Pintarlo yo</span><span data-l="en">Color it myself</span></a></div>
+<div class="ba" style="--p:50%"><img src="img/app/despues.jpg" alt="" width="800" height="1035" loading="lazy"><img class="before" src="img/app/antes.jpg" alt="" width="800" height="1035" loading="lazy"><span class="ba-line"></span><input type="range" min="0" max="100" value="50" aria-label="Antes / después"></div>
+</div>
+
+<div class="sec-t" style="margin:56px 0 22px"><h3 class="ax-h3"><span data-l="es">Algunos dibujos que te esperan en la app</span><span data-l="en">Some drawings waiting for you in the app</span></h3></div>
+<div class="strip">
+<a href="app/"><img src="img/app/cafeteria_osito.jpg" alt="" loading="lazy" width="520" height="673"><span translate="no">Cafetería del osito</span></a>
+<a href="app/"><img src="img/app/floreria_jardin.jpg" alt="" loading="lazy" width="520" height="673"><span translate="no">Florería del jardín</span></a>
+<a href="app/"><img src="img/app/panaderia_conejito.jpg" alt="" loading="lazy" width="520" height="673"><span translate="no">Panadería del conejito</span></a>
+<a href="app/"><img src="img/app/pasteleria_corazones.jpg" alt="" loading="lazy" width="520" height="673"><span translate="no">Pastelería corazones</span></a>
+<a href="app/"><img src="img/app/libreria_esquina.jpg" alt="" loading="lazy" width="520" height="673"><span translate="no">Librería de la esquina</span></a>
+<a href="app/"><img src="img/app/heladeria.jpg" alt="" loading="lazy" width="520" height="673"><span translate="no">Heladería de la plaza</span></a>
+</div>
+
+<div class="inst">
+<div><b>📱 iPad / iPhone</b><span data-l="es">Abrí la app en Safari, tocá Compartir y "Agregar a pantalla de inicio".</span><span data-l="en">Open the app in Safari, tap Share and "Add to Home Screen".</span></div>
+<div><b>🤖 Android</b><span data-l="es">Abrila en Chrome, tocá ⋮ y "Agregar a la pantalla principal".</span><span data-l="en">Open it in Chrome, tap ⋮ and "Add to Home screen".</span></div>
+<div><b>💻 <span data-l="es">Compu</span><span data-l="en">Computer</span></b><span data-l="es">Funciona directo en el navegador, con el mouse o un lápiz digital.</span><span data-l="en">Works right in the browser, with a mouse or a stylus.</span></div>
+</div>
+<div style="text-align:center;margin-top:30px"><a class="btn big" href="app/"><span data-l="es">Abrir Cozy Color Studio</span><span data-l="en">Open Cozy Color Studio</span> →</a></div>
+</div></section>
 <section id="libros"><div class="wrap">
 <div class="sec-t"><h2><span data-l="es">Libros para colorear</span><span data-l="en">Coloring books</span></h2><p><span data-l="es">En tapa blanda, con envío de Amazon.</span><span data-l="en">Paperback, shipped by Amazon.</span></p></div>
 <div class="books"><article class="book" id="cozy-little-shops"><img src="img/cozy-little-shops.jpg" alt="Cozy Little Shops" width="640" height="835" loading="lazy">
@@ -116,6 +229,14 @@ html[lang=en] [data-l=en]{display:revert}
 <div><span class="pill" style="margin-bottom:8px"><span data-l="es">¡Nuevo!</span><span data-l="en">New!</span></span><h3 translate="no">Mis primeros dibujos grandes y fáciles</h3><p class="sub"><span data-l="es">Para colorear · de 1 a 4 años · PDF</span><span data-l="en">Coloring pages · ages 1–4 · PDF</span></p><span class="tag">50 <span data-l="es">dibujos</span><span data-l="en">drawings</span></span><span class="tag">PDF A4</span>
 <p data-l="es">My First Big &amp; Easy en español: frutas, mascotas, animales, juguetes y vehículos con trazo bien grueso, para imprimir todas las veces que quieras.</p><p data-l="en">My First Big &amp; Easy in Spanish: fruits, pets, animals, toys and vehicles with extra-thick lines, to print at home as many times as you like.</p>
 <div class="hb"><a class="btn" href="https://articulo.mercadolibre.com.ar/MLA-4352169628" target="_blank" rel="noopener"><span data-l="es">Mercado Libre</span><span data-l="en">Mercado Libre</span></a><a class="btn line" href="https://www.amazon.com/dp/B0HV5SQ6TV" target="_blank" rel="noopener"><span data-l="es">Amazon (libro en inglés)</span><span data-l="en">Amazon (paperback)</span></a></div></div></article>
+<article class="book kit" id="agenda-2027"><img src="img/ml/agenda-27/1.jpg" alt="Agenda 2027" width="640" height="640" loading="lazy">
+<div><span class="pill" style="margin-bottom:8px"><span data-l="es">¡Nuevo!</span><span data-l="en">New!</span></span><h3 translate="no">Agenda 2027</h3><p class="sub"><span data-l="es">Planner a todo color · PDF</span><span data-l="en">Full-color planner · PDF</span></p><span class="tag">PDF A5 + A4</span><span class="tag">178 <span data-l="es">páginas</span><span data-l="en">pages</span></span>
+<p data-l="es">Agenda completa a todo color: año, meses, semanas, metas, hábitos, finanzas y mucho más, con 6 tapas para elegir.</p><p data-l="en">Complete full-color planner: year, months, weeks, goals, habits, budget and much more, with 6 covers to choose from. In Spanish.</p>
+<a class="btn" href="https://articulo.mercadolibre.com.ar/MLA-2422247129" target="_blank" rel="noopener"><span data-l="es">Comprar en Mercado Libre</span><span data-l="en">Buy on Mercado Libre</span></a></div></article>
+<article class="book kit" id="agenda-docente-2027"><img src="img/ml/agenda-docente-27/1.jpg" alt="Agenda docente 2027" width="640" height="640" loading="lazy">
+<div><span class="pill" style="margin-bottom:8px"><span data-l="es">¡Nuevo!</span><span data-l="en">New!</span></span><h3 translate="no">Agenda docente 2027</h3><p class="sub"><span data-l="es">Para profes · PDF</span><span data-l="en">For teachers · PDF</span></p><span class="tag">PDF A5 + A4</span><span class="tag">203 <span data-l="es">páginas</span><span data-l="en">pages</span></span>
+<p data-l="es">Pensada para la escuela argentina: asistencia y calificaciones, planificación, efemérides, actos y reuniones con familias.</p><p data-l="en">Made for Argentine schools: attendance and grades, lesson planning, school dates and family meetings. In Spanish.</p>
+<a class="btn" href="https://articulo.mercadolibre.com.ar/MLA-2422062103" target="_blank" rel="noopener"><span data-l="es">Comprar en Mercado Libre</span><span data-l="en">Buy on Mercado Libre</span></a></div></article>
 <article class="book kit" id="cal-colorear-2027"><img src="img/ml/cal-colorear-27/1.jpg" alt="Calendario 2027 para colorear" width="640" height="640" loading="lazy">
 <div><span class="pill" style="margin-bottom:8px"><span data-l="es">¡Nuevo!</span><span data-l="en">New!</span></span><h3 translate="no">Calendario 2027 para colorear</h3><p class="sub"><span data-l="es">Tiendas con encanto · PDF</span><span data-l="en">Cozy Little Shops · PDF</span></p><span class="tag">PDF A4</span><span class="tag">18 <span data-l="es">páginas</span><span data-l="en">pages</span></span>
 <p data-l="es">Un mes por página con una tiendita para pintar y los feriados de Argentina 2027.</p><p data-l="en">One month per page with a little shop to color, plus Argentina 2027 holidays. In Spanish.</p>
@@ -188,10 +309,10 @@ html[lang=en] [data-l=en]{display:revert}
 <div class="sec-t"><h2><span data-l="es">Mirá por dentro</span><span data-l="en">Look inside</span></h2><p><span data-l="es">Algunos de los dibujos que te esperan.</span><span data-l="en">A few of the drawings waiting for you.</span></p></div>
 <div class="gal"><img src="img/dibujo1.jpg" alt="" loading="lazy" width="400" height="520"><img src="img/dibujo2.jpg" alt="" loading="lazy" width="400" height="520"><img src="img/dibujo3.jpg" alt="" loading="lazy" width="400" height="520"><img src="img/dibujo4.jpg" alt="" loading="lazy" width="400" height="520"><img src="img/dibujo5.jpg" alt="" loading="lazy" width="400" height="520"><img src="img/dibujo6.jpg" alt="" loading="lazy" width="400" height="520"></div></div></section>
 <section><div class="wrap"><div class="app">
-<div><h2><span data-l="es">Coloreá en tu tablet, gratis</span><span data-l="en">Color on your tablet, for free</span></h2>
-<p data-l="es">Cozy Color Studio: pintá estos dibujos con el dedo o el lápiz digital, libre o por números. Funciona en el navegador; en el iPad o el celu, tocá Compartir y "Agregar a pantalla de inicio" para tenerla como app.</p>
-<p data-l="en">Cozy Color Studio: color these drawings with your finger or a stylus, freely or by numbers. It runs in your browser; on iPad or phone, tap Share and "Add to Home Screen" to keep it as an app.</p></div>
-<a class="btn" href="app/"><span data-l="es">Abrir la app</span><span data-l="en">Open the app</span></a>
+<div><h2><span data-l="es">¿Te gustaron estos dibujos? Pintalos en la app</span><span data-l="en">Liked these drawings? Color them in the app</span></h2>
+<p data-l="es">Cozy Color Studio es gratis y funciona en el navegador: iPad, tablet, celu o compu.</p>
+<p data-l="en">Cozy Color Studio is free and runs in your browser: iPad, tablet, phone or computer.</p></div>
+<a class="btn vio big" href="app/"><span data-l="es">Abrir la app</span><span data-l="en">Open the app</span></a>
 </div></div></section>
 <footer><div class="wrap"><span class="leaf">❦</span> © 2026 <span translate="no">Jimmy the Turtle &amp; Friends</span> · <span data-l="es">Diseños originales</span><span data-l="en">Original designs</span> · <a href="privacidad/"><span data-l="es">Privacidad</span><span data-l="en">Privacy</span></a></div></footer>
 <script>
@@ -201,5 +322,6 @@ b.forEach(function(x){x.onclick=function(){set(x.dataset.set)}});
 var s=null;try{s=localStorage.getItem('cozy-lang')}catch(e){}
 var q=new URLSearchParams(location.search).get('lang');
 set(q==='en'||q==='es'?q:(s||((navigator.language||'es').slice(0,2)==='es'?'es':'en')));})();
+document.querySelectorAll('.ba').forEach(function(b){var r=b.querySelector('input');r.addEventListener('input',function(){b.style.setProperty('--p',r.value+'%')})});
 </script>
 </body></html>
