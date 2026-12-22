@@ -224,6 +224,22 @@
    "precio": 5399,
    "precio_ml": 5999,
    "img": "img/ml/bautismo/1.jpg"
+  },
+  {
+   "id": "cal-minimalista-2027",
+   "item": "MLA2423898753",
+   "nombre": "Calendario minimalista 2027",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cal-minimal-27/1.jpg"
+  },
+  {
+   "id": "cal-familiar-2027",
+   "item": "MLA2423747635",
+   "nombre": "Calendario familiar 2027",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cal-familiar-27/1.jpg"
   }
  ]
 }
