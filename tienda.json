@@ -264,6 +264,22 @@
    "precio": 7199,
    "precio_ml": 7999,
    "img": "img/ml/baby-juegos/1.jpg"
+  },
+  {
+   "id": "kit-aula-convivencia",
+   "item": "MLA2427026117",
+   "nombre": "Aula y convivencia",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/aula-convivencia/1.jpg"
+  },
+  {
+   "id": "kit-pictogramas-rutinas",
+   "item": "MLA2427026497",
+   "nombre": "Organizador visual con pictogramas",
+   "precio": 7199,
+   "precio_ml": 7999,
+   "img": "img/ml/pictogramas-rutinas/1.jpg"
   }
  ]
 }
