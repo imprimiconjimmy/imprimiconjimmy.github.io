@@ -1,0 +1,229 @@
+{
+ "api": "",
+ "productos": [
+  {
+   "id": "tiendas-con-encanto",
+   "item": "MLA2380194107",
+   "nombre": "Tiendas con encanto",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/tiendas-con-encanto.jpg"
+  },
+  {
+   "id": "kit-navidad-jimmy",
+   "item": "MLA2382692891",
+   "nombre": "La Navidad de Jimmy",
+   "precio": 7199,
+   "precio_ml": 7999,
+   "img": "img/kit-navidad-jimmy.jpg"
+  },
+  {
+   "id": "kit-actividades-navidad",
+   "item": "MLA2385625179",
+   "nombre": "Actividades navideñas de Jimmy",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/kit-actividades-navidad.jpg"
+  },
+  {
+   "id": "kit-cartas-papa-noel",
+   "item": "MLA2422685559",
+   "nombre": "Cartas a Papá Noel",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/carta-papa-noel/01.jpg"
+  },
+  {
+   "id": "kit-mis-primeros-dibujos",
+   "item": "MLA4352169628",
+   "nombre": "Mis primeros dibujos grandes y fáciles",
+   "precio": 7199,
+   "precio_ml": 7999,
+   "img": "img/ml/mis-primeros-dibujos/1.jpg"
+  },
+  {
+   "id": "kit-vacaciones-jimmy",
+   "item": "MLA2422815191",
+   "nombre": "Vacaciones con Jimmy",
+   "precio": 7999,
+   "precio_ml": 8999,
+   "img": "img/ml/vacaciones-jimmy/01.jpg"
+  },
+  {
+   "id": "kit-de-viaje-jimmy",
+   "item": "MLA4363628892",
+   "nombre": "De viaje con Jimmy",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/de-viaje-jimmy/01.jpg"
+  },
+  {
+   "id": "kit-jimmy-playa",
+   "item": "MLA4363731226",
+   "nombre": "Jimmy en la playa",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/jimmy-playa/01.jpg"
+  },
+  {
+   "id": "kit-squishies",
+   "item": "MLA2422725179",
+   "nombre": "Squishies de papel",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/squishies/01.jpg"
+  },
+  {
+   "id": "agenda-2027",
+   "item": "MLA2422247129",
+   "nombre": "Agenda 2027",
+   "precio": 7199,
+   "precio_ml": 7999,
+   "img": "img/ml/agenda-27/1.jpg"
+  },
+  {
+   "id": "agenda-docente-2027",
+   "item": "MLA2422062103",
+   "nombre": "Agenda docente 2027",
+   "precio": 7199,
+   "precio_ml": 7999,
+   "img": "img/ml/agenda-docente-27/1.jpg"
+  },
+  {
+   "id": "cal-mignon-2027",
+   "item": "MLA4363692494",
+   "nombre": "Calendario Mignon 2027",
+   "precio": 3899,
+   "precio_ml": 4399,
+   "img": "img/ml/mignon-27/01.jpg"
+  },
+  {
+   "id": "cal-colorear-2027",
+   "item": "MLA2421642265",
+   "nombre": "Calendario 2027 para colorear",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cal-colorear-27/1.jpg"
+  },
+  {
+   "id": "vuelta-al-cole",
+   "item": "MLA4362124450",
+   "nombre": "¡Vuelta al cole!",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/vuelta-al-cole/1.jpg"
+  },
+  {
+   "id": "cal-rutinas-2027",
+   "item": "MLA4362125134",
+   "nombre": "Mi calendario de rutinas 2027",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cal-rutinas-27/1.jpg"
+  },
+  {
+   "id": "kit-me-recibi",
+   "item": "MLA2408705459",
+   "nombre": "¡Me recibí!",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/kit-me-recibi.jpg"
+  },
+  {
+   "id": "kit-mi-divorcio",
+   "item": "MLA2408656123",
+   "nombre": "¡Mi divorcio!",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/kit-mi-divorcio.jpg"
+  },
+  {
+   "id": "kit-anio-nuevo",
+   "item": "MLA2408643003",
+   "nombre": "¡Feliz Año Nuevo!",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/anio-nuevo/1.jpg"
+  },
+  {
+   "id": "kit-me-jubile",
+   "item": "MLA4352165962",
+   "nombre": "¡Me jubilé!",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/me-jubile/1.jpg"
+  },
+  {
+   "id": "kit-despedida-de-soltera",
+   "item": "MLA4352103120",
+   "nombre": "Despedida de soltera",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/despedida-de-soltera/1.jpg"
+  },
+  {
+   "id": "kit-cumple-de-diva",
+   "item": "MLA4352167344",
+   "nombre": "Cumple de diva",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cumple-de-diva/1.jpg"
+  },
+  {
+   "id": "kit-baby-shower",
+   "item": "MLA4352092230",
+   "nombre": "Baby shower",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/baby-shower/1.jpg"
+  },
+  {
+   "id": "kit-mis-15",
+   "item": "MLA2412964909",
+   "nombre": "Mis 15",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/mis-15/1.jpg"
+  },
+  {
+   "id": "kit-cumple-dinos",
+   "item": "MLA2421638989",
+   "nombre": "¡Cumple de dinos!",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cumple-dinos/1.jpg"
+  },
+  {
+   "id": "kit-cumple-unicornio",
+   "item": "MLA2421639891",
+   "nombre": "¡Cumple de unicornios!",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cumple-unicornio/1.jpg"
+  },
+  {
+   "id": "kit-cumple-espacial",
+   "item": "MLA2421640575",
+   "nombre": "¡Cumple espacial!",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cumple-espacial/1.jpg"
+  },
+  {
+   "id": "kit-primera-comunion",
+   "item": "MLA4362183876",
+   "nombre": "Mi Primera Comunión",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/primera-comunion/1.jpg"
+  },
+  {
+   "id": "kit-bautismo",
+   "item": "MLA4362122550",
+   "nombre": "Mi Bautismo",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/bautismo/1.jpg"
+  }
+ ]
+}
