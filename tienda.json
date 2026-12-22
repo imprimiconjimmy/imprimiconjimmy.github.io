@@ -280,6 +280,14 @@
    "precio": 7199,
    "precio_ml": 7999,
    "img": "img/ml/pictogramas-rutinas/1.jpg"
+  },
+  {
+   "id": "kit-papel-carta-annie",
+   "item": "MLA4369738016",
+   "nombre": "Papel carta vintage Annie",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/papel-carta-annie/1.jpg"
   }
  ]
 }
