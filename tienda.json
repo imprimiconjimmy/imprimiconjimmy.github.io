@@ -328,6 +328,14 @@
    "precio": 3599,
    "precio_ml": 3999,
    "img": "img/ml/candy-adulto/1.jpg"
+  },
+  {
+   "id": "kit-props-primaria",
+   "item": "MLA2427931759",
+   "nombre": "Egresados Primaria",
+   "precio": 3149,
+   "precio_ml": 3499,
+   "img": "img/ml/props-primaria/1.jpg"
   }
  ]
 }
