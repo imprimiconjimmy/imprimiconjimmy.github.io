@@ -240,6 +240,30 @@
    "precio": 5399,
    "precio_ml": 5999,
    "img": "img/ml/cal-familiar-27/1.jpg"
+  },
+  {
+   "id": "kit-reyes-magos",
+   "item": "MLA2427006913",
+   "nombre": "Carta a los Reyes Magos",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/reyes-magos/1.jpg"
+  },
+  {
+   "id": "kit-bingo-musical",
+   "item": "MLA2426982015",
+   "nombre": "Bingo musical",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/bingo-musical/1.jpg"
+  },
+  {
+   "id": "kit-juegos-baby-shower",
+   "item": "MLA2427007507",
+   "nombre": "Juegos para Baby Shower",
+   "precio": 7199,
+   "precio_ml": 7999,
+   "img": "img/ml/baby-juegos/1.jpg"
   }
  ]
 }
