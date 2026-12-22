@@ -296,6 +296,14 @@
    "precio": 3149,
    "precio_ml": 3499,
    "img": "img/ml/carta-4-colores/1.jpg"
+  },
+  {
+   "id": "kit-aprendo-jimmy",
+   "item": "MLA2427891357",
+   "nombre": "Aprendo con Jimmy",
+   "precio": 4049,
+   "precio_ml": 4499,
+   "img": "img/ml/aprendo-jimmy/1.jpg"
   }
  ]
 }
