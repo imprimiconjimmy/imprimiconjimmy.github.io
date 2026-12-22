@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Tu compra · Jimmy the Turtle &amp; Friends</title><link rel="icon" href="../img/my-first-big-easy.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fbf3e4;color:#4a2c1a;font:18px/1.6 Nunito,system-ui,sans-serif}
+main{background:#fffaf1;border:1px solid #ecdcc0;border-radius:24px;padding:36px;margin:20px;max-width:520px;text-align:center}
+.i{font-size:60px;line-height:1}h1{font:700 32px/1.15 Fredoka,sans-serif;margin:14px 0 10px}p{color:#7a5b46;margin:0 0 14px;overflow-wrap:anywhere}
+a.b{display:inline-block;background:#e2574c;color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;box-shadow:0 4px 0 #c8443a;margin-top:8px}p a{color:inherit}.c{font-size:15px;margin-top:22px}</style></head>
+<body><main><div class="i" id="i" aria-hidden="true">🐢</div><div aria-live="polite"><h1 id="t">Estamos confirmando tu pago…</h1><p id="p">Tarda unos segundos. No cierres esta página.</p></div>
+<a class="b" href="../">Volver al sitio</a><p class="c">¿Algún problema? Escribinos por Instagram a <a href="https://www.instagram.com/imprimiconjimmy/">@imprimiconjimmy</a>.</p></main>
+<script>
+(function(){var q=new URLSearchParams(location.search),ref=q.get('external_reference')||'',st=q.get('status')||q.get('collection_status')||'',n=0;
+function ver(i,t,p){document.getElementById('i').textContent=i;document.getElementById('t').textContent=t;document.getElementById('p').textContent=p}
+var pend=function(){ver('⏳','Tu pago está en proceso','Apenas Mercado Pago lo apruebe, te mandamos el PDF por mail. Si pagás en efectivo puede tardar un poco más.')};
+if(st==='rejected'||!ref||ref==='null'||st==='null'){ver('🙈','El pago no se completó','No se te cobró nada. Podés volver al sitio y probar de nuevo.');return}
+function mirar(api){fetch(api+'?accion=estado&ref='+encodeURIComponent(ref)).then(function(r){return r.json()}).then(function(d){
+if(d.estado==='ENVIADO'){ver('🎉','¡Gracias por tu compra!','Te mandamos "'+d.producto+'" a '+d.mail+'. Si no lo ves en unos minutos, fijate en Spam o Promociones.');return}
+if(d.estado==='PAGADO SIN ENVIAR'||d.estado==='REVISAR'){ver('💛','¡Recibimos tu pago!','El envío del PDF está demorando. Te llega por mail en un rato; si no, escribinos por Instagram.');return}
+otra(api)}).catch(function(){otra(api)})}
+function otra(api){if(++n<6&&st!=='pending'&&st!=='in_process')setTimeout(function(){mirar(api)},4000);else pend()}
+fetch('../tienda.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(c){mirar(c.api)}).catch(pend)})();
+</script></body></html>
