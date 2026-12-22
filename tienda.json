@@ -304,6 +304,30 @@
    "precio": 4049,
    "precio_ml": 4499,
    "img": "img/ml/aprendo-jimmy/1.jpg"
+  },
+  {
+   "id": "kit-candy-arcoiris",
+   "item": "MLA2427827991",
+   "nombre": "Candy Bar Arcoíris",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/candy-infantil/1.jpg"
+  },
+  {
+   "id": "kit-candy-glow",
+   "item": "MLA2427828293",
+   "nombre": "Candy Bar Glow",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/candy-teen/1.jpg"
+  },
+  {
+   "id": "kit-candy-elegante",
+   "item": "MLA2427841265",
+   "nombre": "Candy Bar Elegante",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/candy-adulto/1.jpg"
   }
  ]
 }
