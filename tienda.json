@@ -224,6 +224,14 @@
    "precio": 5399,
    "precio_ml": 5999,
    "img": "img/ml/bautismo/1.jpg"
+  },
+  {
+   "id": "prueba",
+   "item": "MLA4363692494",
+   "nombre": "Prueba Calendario Mignon 2027",
+   "precio": 100,
+   "precio_ml": 100,
+   "img": "img/ml/mignon-27/01.jpg"
   }
  ]
 }
