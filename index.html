@@ -126,6 +126,8 @@ html[lang=en] [data-l=en]{display:revert}
 .ofer{flex-direction:column;align-items:flex-start;margin-top:16px}.fila{display:flex;align-items:center;gap:14px}.fila .btn{min-width:158px;text-align:center;justify-content:center;white-space:nowrap}
 .pr{font:700 26px Fredoka,sans-serif;color:var(--co2);white-space:nowrap}.pr.ml{font-size:19px;color:var(--mu)}
 button.btn{border:0;font:700 17px/1.6 Nunito,sans-serif;cursor:pointer}
+.regalo{display:flex;align-items:center;gap:20px;background:#e7f0da;color:#36511a;border:2px solid #b9d598;border-radius:22px;padding:16px 22px;text-decoration:none;margin:4px 0 18px}.regalo img{width:74px;height:auto;border-radius:8px;transform:rotate(-4deg);box-shadow:0 6px 14px rgba(74,44,26,.2)}.regalo b{font:700 23px/1.2 Fredoka,sans-serif;display:block}.regalo .btn{margin-left:auto;white-space:nowrap}
+@media (max-width:620px){.regalo{flex-wrap:wrap;gap:12px 16px}.regalo>span:nth-of-type(1){flex:1;min-width:0}.regalo b{font-size:20px}.regalo .btn{margin:0;width:100%;justify-content:center}}
 .promo{background:#e7f0da;color:#36511a;border-radius:20px;padding:18px 24px;text-align:center;margin:0 auto 28px;max-width:760px}
 .promo b{font-family:Fredoka,sans-serif;font-size:20px;display:block}
 dialog.caja{border:0;border-radius:24px;padding:0;background:var(--paper);color:var(--ink);width:min(440px,calc(100vw - 32px));box-shadow:0 30px 80px rgba(74,44,26,.4)}
@@ -146,6 +148,7 @@ dialog.caja::backdrop{background:rgba(74,44,26,.55)}
 <div class="wrap">
 <header><a class="brand" href="./"><span class="t" aria-hidden="true">🐢</span><span translate="no">Jimmy the Turtle &amp; Friends</span></a>
 <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set="es" aria-pressed="true">Español</button><button type="button" data-set="en" aria-pressed="false">English</button></div></header>
+<!--gratis--><a class="regalo" href="gratis/"><img src="gratis/vista-1.jpg" alt="" width="640" height="905"><span><b><span data-l="es">🎁 Carta a Papá Noel gratis</span><span data-l="en">🎁 Free letter to Santa</span></b><span data-l="es">Descargala e imprimila en casa. Solo hasta Navidad.</span><span data-l="en">Download it and print it at home. In Spanish, only until Christmas.</span></span><span class="btn"><span data-l="es">Descargar gratis</span><span data-l="en">Free download</span></span></a><!--/gratis-->
 <div class="hero">
 <div>
 <span class="pill"><span data-l="es">Imprimibles y libros para colorear</span><span data-l="en">Printables and coloring books</span></span>
