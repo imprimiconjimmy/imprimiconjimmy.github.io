@@ -424,6 +424,134 @@
    "precio": 3599,
    "precio_ml": 3999,
    "img": "img/ml/candy-blancorojo/1.jpg"
+  },
+  {
+   "id": "kit-pascua",
+   "item": "MLA2431575681",
+   "nombre": "Felices Pascuas",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/pascuas/1.jpg"
+  },
+  {
+   "id": "kit-lettering",
+   "item": "MLA2431560671",
+   "nombre": "Lettering escolar",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/lettering-escolar/1.jpg"
+  },
+  {
+   "id": "kit-cumple-salchicha-rosa",
+   "item": "MLA2431627159",
+   "nombre": "Cumple Perrito Salchicha rosa",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/cumple-salchicha-rosa/1.jpg"
+  },
+  {
+   "id": "kit-cumple-salchicha-celeste",
+   "item": "MLA2431523867",
+   "nombre": "Cumple Perrito Salchicha celeste",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/cumple-salchicha-celeste/1.jpg"
+  },
+  {
+   "id": "kit-cumple-chihuahua",
+   "item": "MLA2431587457",
+   "nombre": "Cumple Chihuahua",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/cumple-chihuahua/1.jpg"
+  },
+  {
+   "id": "kit-cumple-gatito",
+   "item": "MLA2431587977",
+   "nombre": "Cumple Gatito",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/cumple-gatito/1.jpg"
+  },
+  {
+   "id": "kit-cumple-hadas",
+   "item": "MLA2431522823",
+   "nombre": "Cumple Hadas del Bosque",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/cumple-hadas/1.jpg"
+  },
+  {
+   "id": "kit-papel-carta-hadas",
+   "item": "MLA2431589049",
+   "nombre": "Papel carta Hadas del Bosque",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/papel-carta-hadas/1.jpg"
+  },
+  {
+   "id": "kit-mandalas",
+   "item": "MLA2431627481",
+   "nombre": "50 mandalas para colorear",
+   "precio": 3149,
+   "precio_ml": 3499,
+   "img": "img/ml/mandalas/1.jpg"
+  },
+  {
+   "id": "kit-caja-frases",
+   "item": "MLA2431573935",
+   "nombre": "Caja de frases para egresados",
+   "precio": 6299,
+   "precio_ml": 6999,
+   "img": "img/ml/caja-frases-egresados/1.jpg"
+  },
+  {
+   "id": "kit-props-secundaria",
+   "item": "MLA2431589315",
+   "nombre": "Photo props Egresados Secundaria",
+   "precio": 3149,
+   "precio_ml": 3499,
+   "img": "img/ml/props-egresados-secundaria/1.jpg"
+  },
+  {
+   "id": "kit-props-cumple",
+   "item": "MLA2431576601",
+   "nombre": "Photo props Cumpleaños",
+   "precio": 3149,
+   "precio_ml": 3499,
+   "img": "img/ml/props-cumple/1.jpg"
+  },
+  {
+   "id": "kit-props-anio-nuevo",
+   "item": "MLA2431538097",
+   "nombre": "Photo props Año Nuevo 2027",
+   "precio": 3149,
+   "precio_ml": 3499,
+   "img": "img/ml/props-anio-nuevo/1.jpg"
+  },
+  {
+   "id": "kit-props-baby-shower",
+   "item": "MLA2431577061",
+   "nombre": "Photo props Baby Shower",
+   "precio": 3149,
+   "precio_ml": 3499,
+   "img": "img/ml/props-baby-shower/1.jpg"
+  },
+  {
+   "id": "kit-props-casamiento",
+   "item": "MLA2431602755",
+   "nombre": "Photo props Casamiento",
+   "precio": 3149,
+   "precio_ml": 3499,
+   "img": "img/ml/props-casamiento/1.jpg"
+  },
+  {
+   "id": "kit-props-jubilacion",
+   "item": "MLA2431629103",
+   "nombre": "Photo props Jubilación",
+   "precio": 3149,
+   "precio_ml": 3499,
+   "img": "img/ml/props-jubilacion/1.jpg"
   }
  ]
 }
