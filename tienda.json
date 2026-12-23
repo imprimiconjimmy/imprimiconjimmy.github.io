@@ -412,7 +412,7 @@
   {
    "id": "kit-candy-azuloro",
    "item": "MLA4370566174",
-   "nombre": "Candy Bar Azul y Oro",
+   "nombre": "Candy Bar Boca",
    "precio": 3599,
    "precio_ml": 3999,
    "img": "img/ml/candy-azuloro/1.jpg"
@@ -420,7 +420,7 @@
   {
    "id": "kit-candy-blancorojo",
    "item": "MLA4370578960",
-   "nombre": "Candy Bar Blanco y Rojo",
+   "nombre": "Candy Bar River",
    "precio": 3599,
    "precio_ml": 3999,
    "img": "img/ml/candy-blancorojo/1.jpg"
