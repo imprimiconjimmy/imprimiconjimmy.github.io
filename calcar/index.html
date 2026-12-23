@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Calcá y dibujá con el celu</title>
+<meta name="description" content="Elegí una foto, mirala transparente sobre la cámara y dibujala siguiendo las líneas.">
+<!-- Por ahora es solo para uso de Yani: no se enlaza desde el sitio ni aparece en buscadores. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf3e4">
+<link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="calcar.css">
+</head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-volver" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-abierto" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></symbol>
+  <symbol id="i-cerrado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-deshacer" viewBox="0 0 24 24"><path d="M9 6L4.500 10.500 9 15M5 10.500h9a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-todo" viewBox="0 0 24 24"><path d="M7 6L2.500 10.500 7 15M12 6l-4.500 4.500L12 15M8 10.500h7a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-imagen" viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><circle cx="9" cy="10" r="1.600"/><path d="M4 17l5-4 3.500 2.500L16 12l4.500 4"/></symbol>
+  <symbol id="i-girar" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3.500v4h-4"/></symbol>
+  <symbol id="i-espejo" viewBox="0 0 24 24"><path d="M12 3v18M9 7L3.500 17H9zM15 7l5.500 10H15z"/></symbol>
+  <symbol id="i-lente" viewBox="0 0 24 24"><path d="M4 8h3l1.500-2.500h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.200"/></symbol>
+  <symbol id="i-luz" viewBox="0 0 24 24"><path d="M13 3L5.500 13.500H11L10 21l8-11h-5.500z"/></symbol>
+</defs></svg>
+
+<main id="inicio">
+  <h1>Calcá y dibujá</h1>
+  <p class="baj">Elegí una imagen, mirala transparente sobre la cámara y dibujala siguiendo las líneas.</p>
+
+  <div class="demo" aria-hidden="true">
+    <div class="tableta"><img src="dibujos/gatito.png" alt=""></div>
+    <div class="celu"><img src="dibujos/gatito.png" alt=""></div>
+  </div>
+
+  <label class="btn"><svg><use href="#i-imagen"/></svg>Elegir una foto<input type="file" accept="image/*" id="archivo"></label>
+  <button class="seguir" id="seguir" hidden><img alt="" id="seguirImg"><span>Seguir con el último dibujo</span></button>
+  <p class="chico">Tus fotos no se suben a ningún lado: quedan en tu celular.</p>
+
+  <h2>O empezá con uno de estos</h2>
+  <div class="muestras" id="muestras"></div>
+
+  <h2>Cómo se usa</h2>
+  <ol>
+    <li>Apoyá el celular arriba de la tablet o de la hoja, sobre un vaso o una pila de libros, a unos 20 cm. Tiene que quedar quieto.</li>
+    <li>Acomodá la imagen con los dedos y tocá el candado para que no se mueva más.</li>
+    <li>Mirá la pantalla del celular y dibujá abajo, siguiendo las líneas.</li>
+  </ol>
+</main>
+
+<div id="mesa" hidden>
+  <video id="cam" playsinline muted autoplay></video>
+  <div id="zona" aria-label="Imagen para calcar. Movela con un dedo; agrandala o girala con dos."><div id="img"><canvas id="lienzo"></canvas></div></div>
+
+  <div id="aviso" hidden><h2 id="avisoT"></h2><p id="avisoP"></p><button class="btn" id="reintentar">Probar de nuevo</button></div>
+
+  <div class="barra">
+    <button class="red" id="volver" aria-label="Volver al inicio"><svg><use href="#i-volver"/></svg></button>
+    <span id="pista" role="status"></span>
+    <button class="red" id="candado" aria-pressed="false" aria-label="Fijar la imagen"><svg><use href="#i-abierto"/></svg></button>
+  </div>
+
+  <div class="abajo">
+    <div class="lado">
+      <div class="izq" id="deshacerCaja">
+        <button class="cua" id="todo" aria-label="Volver a la posición inicial" disabled><svg><use href="#i-todo"/></svg></button>
+        <button class="cua" id="deshacer" aria-label="Deshacer" disabled><svg><use href="#i-deshacer"/></svg></button>
+      </div>
+      <button class="cua" id="ojo" aria-label="Mantené apretado para ver sin la imagen"><svg><use href="#i-ojo"/></svg></button>
+    </div>
+    <section class="panel" id="panel">
+      <button id="plegar" aria-label="Mostrar u ocultar opciones" aria-expanded="true"><svg><use href="#i-abajo"/></svg></button>
+      <label class="op"><span>Opacidad</span><input type="range" id="opacidad" min="5" max="100" value="50"><output id="opv">50%</output></label>
+      <div class="mas">
+        <div class="fila">
+          <div class="seg" role="group" aria-label="Cómo se ve la imagen">
+            <button data-modo="foto" aria-pressed="true">Imagen</button><button data-modo="lineas" aria-pressed="false">Solo líneas</button>
+          </div>
+          <div class="cols" id="colores" role="group" aria-label="Color de las líneas" hidden>
+            <button data-c="#d81f4a" style="--c:#d81f4a" aria-label="Rojo"></button><button data-c="#1668d9" style="--c:#1668d9" aria-label="Azul"></button><button data-c="#111111" style="--c:#111" aria-label="Negro"></button>
+          </div>
+        </div>
+        <div class="herr">
+          <label class="h"><svg><use href="#i-imagen"/></svg>Cambiar<input type="file" accept="image/*" id="archivo2"></label>
+          <button class="h" id="girar"><svg><use href="#i-girar"/></svg>Girar</button>
+          <button class="h" id="espejo"><svg><use href="#i-espejo"/></svg>Espejo</button>
+          <button class="h" id="lente" hidden><svg><use href="#i-lente"/></svg>Lente</button>
+          <button class="h" id="luz" aria-pressed="false" hidden><svg><use href="#i-luz"/></svg>Luz</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="calcar.js"></script>
+</body></html>
