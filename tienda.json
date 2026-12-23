@@ -352,6 +352,78 @@
    "precio": 5399,
    "precio_ml": 5999,
    "img": "img/ml/planner-docente-27/1.jpg"
+  },
+  {
+   "id": "kit-candy-ninos",
+   "item": "MLA4370475282",
+   "nombre": "Candy Bar Aventura",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/candy-ninos/1.jpg"
+  },
+  {
+   "id": "kit-candy-dinos",
+   "item": "MLA4370565718",
+   "nombre": "Candy Bar Dinosaurios",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/candy-dinos/1.jpg"
+  },
+  {
+   "id": "kit-candy-espacial",
+   "item": "MLA4370449424",
+   "nombre": "Candy Bar Espacial",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/candy-espacial/1.jpg"
+  },
+  {
+   "id": "kit-candy-gatitos",
+   "item": "MLA4370553072",
+   "nombre": "Candy Bar Gatitos",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/candy-gatitos/1.jpg"
+  },
+  {
+   "id": "kit-candy-salchicha",
+   "item": "MLA4370552984",
+   "nombre": "Candy Bar Perrito Salchicha",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/candy-salchicha/1.jpg"
+  },
+  {
+   "id": "kit-candy-futbol",
+   "item": "MLA4370449760",
+   "nombre": "Candy Bar Fútbol",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/candy-futbol/1.jpg"
+  },
+  {
+   "id": "kit-candy-argentina",
+   "item": "MLA4370476042",
+   "nombre": "Candy Bar Argentina",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/candy-argentina/1.jpg"
+  },
+  {
+   "id": "kit-candy-azuloro",
+   "item": "MLA4370566174",
+   "nombre": "Candy Bar Azul y Oro",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/candy-azuloro/1.jpg"
+  },
+  {
+   "id": "kit-candy-blancorojo",
+   "item": "MLA4370578960",
+   "nombre": "Candy Bar Blanco y Rojo",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/candy-blancorojo/1.jpg"
   }
  ]
 }
