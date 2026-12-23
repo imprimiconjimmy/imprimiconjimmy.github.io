@@ -616,6 +616,30 @@
    "precio": 10799,
    "precio_ml": 11999,
    "img": "img/ml/cozy-combo/1.jpg"
+  },
+  {
+   "id": "cal-botanico-acuarela",
+   "item": "MLA4375066644",
+   "nombre": "Calendario 2027 Botánico Acuarela",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cal-botanico-acuarela/1.jpg"
+  },
+  {
+   "id": "cal-botanico-terracota",
+   "item": "MLA4375066850",
+   "nombre": "Calendario 2027 Botánico Terracota",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cal-botanico-terracota/1.jpg"
+  },
+  {
+   "id": "cal-botanico-tinta",
+   "item": "MLA4375003192",
+   "nombre": "Calendario 2027 Botánico Tinta",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cal-botanico-tinta/1.jpg"
   }
  ]
 }
