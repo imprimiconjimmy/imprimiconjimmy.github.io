@@ -640,6 +640,14 @@
    "precio": 5399,
    "precio_ml": 5999,
    "img": "img/ml/cal-botanico-tinta/1.jpg"
+  },
+  {
+   "id": "kit-fondos-shabby",
+   "item": "MLA4375051672",
+   "nombre": "60 fondos shabby chic",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/pack-60-fondos-shabby/1.jpg"
   }
  ]
 }
