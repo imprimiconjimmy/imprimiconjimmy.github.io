@@ -336,6 +336,22 @@
    "precio": 3149,
    "precio_ml": 3499,
    "img": "img/ml/props-primaria/1.jpg"
+  },
+  {
+   "id": "planner-2027",
+   "item": "MLA4362185056",
+   "nombre": "Planner 2027",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/planner-27/1.jpg"
+  },
+  {
+   "id": "planner-docente-2027",
+   "item": "MLA4362123832",
+   "nombre": "Planner docente 2027",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/planner-docente-27/1.jpg"
   }
  ]
 }
