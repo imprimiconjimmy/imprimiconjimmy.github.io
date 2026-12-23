@@ -552,6 +552,70 @@
    "precio": 3149,
    "precio_ml": 3499,
    "img": "img/ml/props-jubilacion/1.jpg"
+  },
+  {
+   "id": "kit-annie-tienditas",
+   "item": "MLA2431616747",
+   "nombre": "Annie y sus tienditas",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/annie-tienditas/1.jpg"
+  },
+  {
+   "id": "kit-annie-jardin",
+   "item": "MLA2431565219",
+   "nombre": "Annie en el jardín",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/annie-jardin/1.jpg"
+  },
+  {
+   "id": "kit-annie-te",
+   "item": "MLA2431526919",
+   "nombre": "La hora del té con Annie",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/annie-te/1.jpg"
+  },
+  {
+   "id": "kit-annie-combo",
+   "item": "MLA4375001660",
+   "nombre": "Combo x3 Annie",
+   "precio": 10799,
+   "precio_ml": 11999,
+   "img": "img/ml/annie-combo/1.jpg"
+  },
+  {
+   "id": "kit-cozy-tiendas",
+   "item": "MLA2431565583",
+   "nombre": "Tiendas al anochecer",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cozy-tiendas-noche/1.jpg"
+  },
+  {
+   "id": "kit-cozy-rincones",
+   "item": "MLA2431591807",
+   "nombre": "Rincones para leer",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cozy-rincones/1.jpg"
+  },
+  {
+   "id": "kit-cozy-cafecitos",
+   "item": "MLA2431566069",
+   "nombre": "Cafecitos con encanto",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cozy-cafecitos/1.jpg"
+  },
+  {
+   "id": "kit-cozy-combo",
+   "item": "MLA4375014554",
+   "nombre": "Combo x3 Cozy",
+   "precio": 10799,
+   "precio_ml": 11999,
+   "img": "img/ml/cozy-combo/1.jpg"
   }
  ]
 }
