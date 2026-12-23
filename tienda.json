@@ -648,6 +648,14 @@
    "precio": 3599,
    "precio_ml": 3999,
    "img": "img/ml/pack-60-fondos-shabby/1.jpg"
+  },
+  {
+   "id": "kit-cozy-casitas",
+   "item": "MLA4375065240",
+   "nombre": "Casitas de cuento",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/cozy-casitas/1.jpg"
   }
  ]
 }
