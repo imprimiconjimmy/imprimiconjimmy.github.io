@@ -664,6 +664,14 @@
    "precio": 7999,
    "precio_ml": 8799,
    "img": "img/ml/diario-habitos-2027-color/1.jpg"
+  },
+  {
+   "id": "diario-habitos-bn",
+   "item": "MLA4375079406",
+   "nombre": "Diario de Hábitos y Bienestar 2027 en blanco y negro",
+   "precio": 6999,
+   "precio_ml": 7799,
+   "img": "img/ml/diario-habitos-2027-bn/1.jpg"
   }
  ]
 }
