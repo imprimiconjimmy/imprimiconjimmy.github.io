@@ -672,6 +672,14 @@
    "precio": 6999,
    "precio_ml": 7799,
    "img": "img/ml/diario-habitos-2027-bn/1.jpg"
+  },
+  {
+   "id": "diario-habitos-las-dos",
+   "item": "MLA2432152265",
+   "nombre": "Diario de Hábitos y Bienestar 2027 (las dos ediciones)",
+   "precio": 9999,
+   "precio_ml": 10999,
+   "img": "img/ml/diario-habitos-2027-las-dos/1.jpg"
   }
  ]
 }
