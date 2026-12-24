@@ -656,6 +656,14 @@
    "precio": 5399,
    "precio_ml": 5999,
    "img": "img/ml/cozy-casitas/1.jpg"
+  },
+  {
+   "id": "diario-habitos-color",
+   "item": "MLA2432177709",
+   "nombre": "Diario de Hábitos y Bienestar 2027 a color",
+   "precio": 7999,
+   "precio_ml": 8799,
+   "img": "img/ml/diario-habitos-2027-color/1.jpg"
   }
  ]
 }
