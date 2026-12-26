@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>¡Te invito a mi cumple! 🧚</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#dccff0">
+<meta property="og:title" content="¡Te invito a mi cumple! 🧚"><meta property="og:description" content="Tocá para abrir la invitación"><meta property="og:type" content="website">
+<meta property="og:url" content="https://imprimiconjimmy.github.io/invitaciones/hadas/"><meta property="og:image" content="https://imprimiconjimmy.github.io/invitaciones/hadas/img/previa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<style>
+@font-face{font-family:Pac;src:url(../fuentes/pacifico.woff2);font-display:block}@font-face{font-family:Pat;src:url(../fuentes/patrick-hand.woff2);font-display:block}
+*{box-sizing:border-box;margin:0}html{height:100%;background:#eaddf3}body{min-height:100%;font:20px/1.3 Pat,sans-serif;color:#5d4358;text-align:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.cerrado{overflow:hidden;height:100%}
+.marco{position:relative;max-width:480px;margin:auto}
+.fondo{position:fixed;inset:0;max-width:480px;margin:auto;background:url(img/fondo.webp) center bottom/cover}
+#lluvia{position:fixed;inset:0;margin:auto;width:100%;max-width:480px;height:100%;pointer-events:none;z-index:1}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.gui{position:absolute;top:0;left:-6%;width:112%;animation:mece 5s ease-in-out infinite;transform-origin:50% 0}
+.txt{position:absolute;top:11%;left:5%;right:5%}
+.sup{font-size:clamp(25px,7vw,33px);color:#7a5a8e;text-shadow:0 0 8px #fff,0 0 8px #fff}
+h1{font:400 74px/1.32 Pac,cursive;color:#a273c4;white-space:nowrap;text-shadow:0 3px 0 #fff,3px 0 0 #fff,-3px 0 0 #fff,0 -3px 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 7px 12px #9a75b555;padding:0 6px}
+.edad{display:inline-block;margin-top:7px;background:#e58fa3;color:#fff;font-size:27px;padding:3px 22px 5px;border-radius:30px;border:3px solid #fff;box-shadow:0 4px 10px #b8576a44;transform:rotate(-2deg)}
+.cuando{margin-top:12px;font-size:23px;color:#5d4358;text-shadow:0 0 7px #fff,0 0 7px #fff,0 0 7px #fff}
+.casa{position:absolute;width:62%;left:19%;bottom:7%}
+.h1,.h2,.h3{position:absolute;filter:drop-shadow(0 8px 6px #6b4a7033)}
+.h1{width:50%;left:-2%;bottom:8.5%;z-index:2}.h2{width:34%;right:0;bottom:15%;animation:vuela 4.2s ease-in-out infinite;z-index:2}.h3{display:none}
+.flores{position:absolute;left:-3%;width:106%;bottom:-1px;z-index:3;transform-origin:50% 100%;animation:viento 4s ease-in-out infinite}
+.mari{position:absolute;width:34px;z-index:4;animation:paseo 13s linear infinite}.mari img{width:100%;animation:aletea .32s ease-in-out infinite alternate}
+.mari.b{width:26px;animation-duration:17s;animation-delay:-6s;animation-direction:reverse}
+.baja{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:4;background:#fffc;border-radius:20px;padding:3px 16px;font-size:18px;animation:salto 1.6s infinite}
+.cards{position:relative;padding:22px 18px 40px;z-index:2}
+.card{background:#fffdf8f2;border-radius:26px;padding:22px 18px;margin-bottom:18px;border:2px solid #e3cfee;box-shadow:0 8px 20px #7a5a8e22;opacity:0;transform:translateY(34px);transition:.8s}.card.ve{opacity:1;transform:none}
+.card h2{font:400 27px/1.4 Pac,cursive;color:#a273c4;margin-bottom:6px}
+.cuenta{display:flex;justify-content:center;gap:9px}.cuenta div{flex:1;max-width:82px;background:#f4ebfa;border-radius:16px;padding:8px 2px;font-size:16px}.cuenta b{display:block;font-size:34px;line-height:1.1;color:#c9667f;font-weight:400}
+.gr{font-size:24px}.btn{display:inline-block;border:0;font:22px Pat,sans-serif;color:#fff;background:#8d5fb0;border-radius:40px;padding:11px 26px 12px;margin-top:13px;text-decoration:none;box-shadow:0 4px 0 #6f4790;cursor:pointer}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6f4790}
+.btn.v{background:#35784a;box-shadow:0 4px 0 #245735}.btn.c{background:#fff;color:#7a4f9c;box-shadow:inset 0 0 0 2px #cbb0de}
+.h3c{width:58%;margin:0 auto -8px;display:block;animation:vuela 5s ease-in-out infinite}
+.son{position:fixed;z-index:9;top:calc(10px + env(safe-area-inset-top));right:max(10px,calc(50% - 230px));width:44px;height:44px;border-radius:50%;border:0;background:#fffd;font-size:20px;box-shadow:0 2px 8px #0002;cursor:pointer}
+.muestra{position:absolute;z-index:4;top:calc(12px + env(safe-area-inset-top));left:10px;background:#5d4358dd;color:#fff;font-size:15px;padding:3px 12px;border-radius:20px}
+/* sobre */
+.sobre{position:fixed;inset:0;z-index:20;max-width:480px;margin:auto;background:#eaddf3 url(img/fondo.webp) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;border:0;width:100%;font:inherit;color:inherit;cursor:pointer;transition:opacity .9s 1.7s;overflow:hidden}
+.sobre p{font-size:29px;color:#6b4a80;text-shadow:0 0 9px #fff,0 0 9px #fff;transition:.4s}.env{position:relative;width:min(80vw,350px);aspect-ratio:3/2;animation:late 2.4s ease-in-out infinite;perspective:900px}
+.env>*{position:absolute}.atras{inset:0;background:#d9c3e9;border-radius:12px}
+.carta{left:6%;right:6%;top:7%;height:86%;background:#fffaf0;border-radius:8px;border:2px solid #ecd9b8;transition:transform 1.1s .75s cubic-bezier(.3,1.3,.6,1);display:flex;align-items:flex-start;justify-content:center;padding-top:12px;font:400 25px Pac,cursive;color:#c9667f}
+.frente{inset:0;filter:drop-shadow(0 12px 14px #6b4a7044)}.frente svg,.solapa svg{width:100%;height:100%;display:block}
+.solapa{left:0;top:0;width:100%;height:62%;transform-origin:50% 0;transition:transform .75s,z-index 0s .4s;z-index:3}.sello{z-index:4;width:25%;left:37.5%;top:41%;transition:.35s;filter:drop-shadow(0 3px 3px #0003)}
+.carta{z-index:1}.frente{z-index:2}
+.abre .env{animation:none}.abre .sello{opacity:0;transform:scale(1.6)}.abre .solapa{transform:rotateX(178deg);z-index:0}.abre .carta{transform:translateY(-62%)}.abre p{opacity:0}.abre.sobre{opacity:0;pointer-events:none}
+@keyframes mece{50%{transform:rotate(1deg)}}@keyframes vuela{50%{transform:translateY(-15px) rotate(2deg)}}@keyframes viento{50%{transform:skewX(2.5deg)}}@keyframes aletea{to{transform:scaleX(.35)}}@keyframes salto{50%{transform:translate(-50%,-6px)}}@keyframes late{50%{transform:scale(1.035) rotate(-1deg)}}
+@keyframes paseo{0%{left:-12%;top:62%}25%{left:35%;top:49%}50%{left:80%;top:58%}75%{left:60%;top:43%}100%{left:110%;top:32%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.card{opacity:1;transform:none}}
+@media(max-height:700px){.txt{top:9%}h1{line-height:1.2}.casa{width:52%;left:24%}.h1{width:42%}.h2{width:29%}.cuando{margin-top:6px}}
+</style></head><body class="cerrado">
+<div class="fondo"></div><canvas id="lluvia"></canvas>
+<button class="sobre" id="sobre" aria-label="Abrir la invitación"><span class="env"><span class="atras"></span><span class="carta">¡Hola!</span>
+<span class="frente"><svg viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 12Q0 0 10 8L150 118 290 8Q300 0 300 12V188Q300 200 288 200H12Q0 200 0 188Z" fill="#f0e2f8"/><path d="M4 197L128 100M296 197L172 100" stroke="#cdb2df" stroke-width="2" fill="none"/></svg></span>
+<span class="solapa"><svg viewBox="0 0 300 124" preserveAspectRatio="none"><path d="M10 0H290Q302 2 292 11L160 118Q150 126 140 118L8 11Q-2 2 10 0Z" fill="#e4d0f1" stroke="#cdb2df" stroke-width="2"/></svg></span>
+<span class="sello"><svg viewBox="0 0 80 80"><path d="M40 3Q50 0 56 8 68 8 70 19 80 26 75 38 80 50 70 57 67 70 54 70 45 80 35 73 22 76 17 64 4 58 7 45 0 33 10 25 11 12 24 11 31 2 40 3Z" fill="#d9778e"/><circle cx="40" cy="39" r="25" fill="none" stroke="#f0a9b8" stroke-width="2.5"/><path d="M40 53C22 41 25 27 34 28q5 1 6 6 1-5 6-6c9-1 12 13-6 25Z" fill="#fff0f3"/></svg></span></span><p>Tocá para abrir</p></button>
+<div class="marco"><div class="muestra" id="muestra">Invitación de muestra</div><section class="hero"><img class="gui" src="img/guirnalda.webp" alt="">
+<div class="txt"><div class="sup">¡Te invito a mi cumple!</div><h1 id="nombre"></h1><div class="edad" id="edad"></div><div class="cuando" id="cuando"></div></div>
+<img class="casa" src="img/casa.webp" alt=""><img class="h1" src="img/hada1.webp" alt=""><img class="h2" src="img/hada2.webp" alt="">
+<span class="mari"><img src="img/mari1.webp" alt=""></span><span class="mari b"><img src="img/mari2.webp" alt=""></span><img class="flores" src="img/flores.webp" alt=""><div class="baja">Deslizá ↓</div></section>
+<section class="cards">
+<div class="card" id="cCuenta"><h2 id="tCuenta">Faltan…</h2><div class="cuenta" id="cuenta"></div></div>
+<div class="card"><h2>¿Cuándo?</h2><div class="gr" id="fecha"></div><div id="hora"></div><button class="btn c" id="agendar">Agendar</button></div>
+<div class="card" id="cLugar"><h2>¿Dónde?</h2><div class="gr" id="lugar"></div><div id="direccion"></div><a class="btn" id="mapa" target="_blank" rel="noopener noreferrer">Cómo llegar</a></div>
+<div class="card" id="cMensaje"><img class="h3c" src="img/hada3.webp" alt=""><div class="gr" id="mensaje" style="margin-top:14px"></div></div>
+<div class="card" id="cConf"><h2>¿Venís?</h2><div id="limite"></div><button class="btn v" id="si">¡Sí, voy!</button> <button class="btn c" id="no">No puedo ir</button><div id="avisoTel" style="font-size:17px;margin-top:10px" hidden></div></div>
+</section></div>
+<button class="son" id="son" aria-label="Música" hidden>🔊</button><audio id="mus" src="musica.mp3" loop preload="auto"></audio>
+<script src="../lib.js"></script><script>
+const $=i=>document.getElementById(i);let D;
+function pintar(){
+  D=INV.leer(location.hash.slice(1))||INV.ejemplo();
+  const pon=(i,t)=>{$(i).textContent=t;$(i).style.display=t?'':'none'};
+  pon('nombre',D.nombre);pon('edad',D.edad?`Cumplo ${D.edad}`:'');pon('cuando',[INV.fechaLarga(D.fecha),INV.horario(D)].filter(Boolean).join(' · '));
+  pon('fecha',INV.fechaLarga(D.fecha));pon('hora',INV.horario(D));pon('lugar',D.lugar);pon('direccion',D.direccion);pon('mensaje',D.mensaje);
+  $('cLugar').hidden=!D.lugar&&!D.direccion;$('cMensaje').hidden=!D.mensaje;$('mapa').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(D.direccion||D.lugar);
+  pon('limite',D.limite?`Avisanos antes del ${INV.fechaLarga(D.limite).toLowerCase()}`:'');
+  ajustar();cuenta();
+}
+function ajustar(){const n=$('nombre'),max=n.parentNode.clientWidth;let s=innerHeight<700?62:78;do{n.style.fontSize=s+'px';s-=2}while(n.scrollWidth>max&&s>24)}
+function cuenta(){
+  const t=new Date(`${D.fecha}T${D.desde||'00:00'}:00-03:00`)-Date.now(),c=$('cuenta');
+  if(t<=0){$('tCuenta').textContent=t>-864e5?'¡Es hoy!':'¡Gracias por venir!';c.replaceChildren();return}
+  const s=Math.floor(t/1e3),v=[[Math.floor(s/86400),'días'],[Math.floor(s/3600)%24,'horas'],[Math.floor(s/60)%60,'min'],[s%60,'seg']];$('tCuenta').textContent='Faltan…';
+  if(c.children.length!==4)c.innerHTML='<div><b></b><span></span></div>'.repeat(4);
+  v.forEach(([n,l],i)=>{c.children[i].firstChild.textContent=n;c.children[i].lastChild.textContent=l});
+}
+const mus=$('mus');mus.volume=.6;let quiere=true;
+function musica(){$('son').textContent=quiere?'🔊':'🔇';quiere?mus.play().catch(()=>{}):mus.pause()}
+$('son').onclick=()=>{quiere=!quiere;musica()};document.addEventListener('visibilitychange',()=>document.hidden?mus.pause():(abierto&&musica()));
+let abierto=false;$('sobre').onclick=()=>{if(abierto)return;abierto=true;$('sobre').classList.add('abre');$('son').hidden=false;musica();setTimeout(()=>{fiesta(70)},1500);setTimeout(()=>{document.body.classList.remove('cerrado');$('sobre').remove()},2700)};
+const texto=si=>si?`¡Hola! Confirmo que voy al cumple de ${D.nombre} 🧚💜`:`¡Hola! Gracias por la invitación al cumple de ${D.nombre}. Esta vez no puedo ir 💜`;
+function responder(si){
+  if(si)fiesta(90);const t=INV.telefono(D.tel);
+  if(!t){$('avisoTel').hidden=false;$('avisoTel').textContent='En tu invitación, este botón le abre a cada invitado un WhatsApp con la respuesta lista para mandarte.';return}
+  window.open(`https://wa.me/${t}?text=${encodeURIComponent(texto(si))}`,'_blank','noopener');
+}
+$('si').onclick=()=>responder(true);$('no').onclick=()=>responder(false);
+$('agendar').onclick=()=>{
+  const u=x=>x.toISOString().replace(/[-:]|\.\d+/g,''),a=new Date(`${D.fecha}T${D.desde||'12:00'}:00-03:00`);let b=new Date(`${D.fecha}T${D.hasta||D.desde||'12:00'}:00-03:00`);if(b<a)b=new Date(+b+864e5);if(b<=a)b=new Date(+a+3*36e5);
+  const tit=`Cumple de ${D.nombre}`,donde=[D.lugar,D.direccion].filter(Boolean).join(', ');
+  if(/iPhone|iPad|Macintosh/.test(navigator.userAgent)){
+    const e=s=>s.replace(/([\\,;])/g,'\\$1').replace(/\n/g,' '),x=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//invitacion//ES','BEGIN:VEVENT',`UID:${Date.now()}@invitacion`,`DTSTAMP:${u(new Date())}`,`DTSTART:${u(a)}`,`DTEND:${u(b)}`,`SUMMARY:${e(tit)}`,`LOCATION:${e(donde)}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([x],{type:'text/calendar'}));l.download='cumple.ics';l.click();
+  }else window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(tit)}&dates=${u(a)}/${u(b)}&location=${encodeURIComponent(donde)}`,'_blank','noopener');
+};
+// brillitos y pétalos
+const cv=$('lluvia'),g=cv.getContext('2d');let W,H,P=[];const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function medir(){const r=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0)}
+const COL=['#f3b8c8','#d7c0ec','#fff','#fbe3a2','#bcd8ee'];
+function nace(y,vy,vx=0,x=Math.random()*W,vida=1e9){return{x,y,vx,vy,r:3+Math.random()*4,a:Math.random()*6,va:(Math.random()-.5)*.06,c:COL[Math.random()*5|0],e:Math.random()<.4,vida}}
+function fiesta(n){if(quieto)return;for(let i=0;i<n;i++)P.push(nace(H*.55,-5-Math.random()*7,(Math.random()-.5)*9,W/2,170))}
+function cuadro(){g.clearRect(0,0,W,H);P=P.filter(p=>{p.x+=p.vx+Math.sin(p.a)*.4;p.y+=p.vy;p.a+=p.va+.01;if(p.vida<1e8){p.vy+=.16;p.vx*=.98;if(--p.vida<0)return false}else if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
+  g.save();g.translate(p.x,p.y);g.rotate(p.a);g.globalAlpha=p.vida<30?p.vida/30:.9;g.fillStyle=p.c;g.beginPath();if(p.e){for(let i=0;i<8;i++){const q=i%2?p.r*.38:p.r*1.3,t=i*Math.PI/4;g.lineTo(Math.cos(t)*q,Math.sin(t)*q)}}else g.ellipse(0,0,p.r,p.r*.55,0,0,7);g.fill();g.restore();return true});requestAnimationFrame(cuadro)}
+medir();if(!quieto){for(let i=0;i<24;i++)P.push(nace(Math.random()*H,.35+Math.random()*.6));cuadro()}
+const io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting&&e.target.classList.add('ve')),{threshold:.15});document.querySelectorAll('.card').forEach(c=>io.observe(c));
+addEventListener('resize',()=>{medir();ajustar()});addEventListener('hashchange',pintar);pintar();document.fonts.ready.then(ajustar);setInterval(cuenta,1000);
+</script></body></html>

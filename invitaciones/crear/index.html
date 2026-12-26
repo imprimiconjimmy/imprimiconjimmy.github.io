@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Armá tu invitación · Hadas del Bosque</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:Pac;src:url(../fuentes/pacifico.woff2)}@font-face{font-family:Pat;src:url(../fuentes/patrick-hand.woff2)}
+*{box-sizing:border-box;margin:0}body{font:20px/1.35 Pat,sans-serif;color:#5d4358;background:#f6eefa}
+header{background:url(../hadas/img/fondo.webp) center 42%/cover;text-align:center;padding:26px 16px 24px}header h1{font:400 33px/1.4 Pac,cursive;color:#8d5fb0;text-shadow:0 0 8px #fff,0 0 8px #fff,0 0 8px #fff}header p{text-shadow:0 0 8px #fff,0 0 8px #fff}
+main{max-width:520px;margin:auto;padding:18px 16px 40px}
+label{display:block;margin-bottom:14px}label span{color:#836b7f;font-size:17px}input,textarea{display:block;width:100%;font:20px Pat,sans-serif;color:#43303f;padding:11px 13px;border:2px solid #dcc8ea;border-radius:14px;background:#fff;margin-top:3px;min-height:50px;-webkit-appearance:none;appearance:none;text-align:left}
+input:focus,textarea:focus{outline:3px solid #cbb0de;border-color:#8d5fb0}input:user-invalid,.mal input{border-color:#c9405f}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dos>*{min-width:0}.err{color:#b02f4c;font-size:17px;display:none}.mal .err{display:block}
+button{font:23px Pat,sans-serif;border:0;border-radius:40px;padding:13px 22px 14px;cursor:pointer;width:100%;margin-top:10px}.p{background:#8d5fb0;color:#fff}.v{background:#35784a;color:#fff}.s{background:#fff;color:#7a4f9c;box-shadow:inset 0 0 0 2px #cbb0de}
+.nota{font-size:17px;color:#836b7f;margin-top:14px;text-align:center}
+#listo{position:fixed;inset:0;background:#f6eefa;z-index:10;display:flex;flex-direction:column}#listo[hidden]{display:none}iframe{flex:1;border:0;width:100%;max-width:480px;margin:auto;min-height:0}
+.barra{background:#fff;padding:10px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0001}.barra>div{max-width:480px;margin:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.barra button{margin:0;font-size:18px;padding:10px 4px 11px}.barra .v{grid-column:1/4;font-size:22px}
+#aviso{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#43303f;color:#fff;border-radius:22px;padding:8px 20px;z-index:20;text-align:center}#aviso:empty{display:none}
+</style></head><body><header><h1>Armá tu invitación</h1><p>Hadas del Bosque · en 2 minutos, desde el celu</p></header>
+<main><form id="f" novalidate>
+<div class="dos"><label>¿Quién cumple?<input name="nombre" required autocomplete="off" placeholder="Olivia"><div class="err">Escribí el nombre</div></label><label>¿Cuántos? <span>(opcional)</span><input name="edad" inputmode="numeric" autocomplete="off" placeholder="6"></label></div>
+<label>¿Qué día?<input name="fecha" type="date" required><div class="err">Elegí el día</div></label>
+<div class="dos"><label>Desde las<input name="desde" type="time"></label><label>Hasta las <span>(opcional)</span><input name="hasta" type="time"></label></div>
+<label>¿Dónde?<input name="lugar" autocomplete="off" placeholder="Salón El Jardín, mi casa…"></label>
+<label>Dirección <span>(para el botón «Cómo llegar»)</span><input name="direccion" autocomplete="off" placeholder="Calle, número y ciudad"></label>
+<label>Tu WhatsApp <span>(ahí te confirman)</span><input name="tel" type="tel" autocomplete="off" placeholder="11 2345 6789"><div class="err">Escribilo con código de área, sin 0 ni 15</div></label>
+<label>¿Hasta qué día pueden confirmar? <span>(opcional)</span><input name="limite" type="date"></label>
+<label>Un mensaje <span>(opcional)</span><textarea name="mensaje" rows="3" placeholder="Vení con ropa cómoda, ¡vamos a jugar!"></textarea></label>
+<button class="p">Ver mi invitación</button><p class="nota">Lo que escribís no queda guardado en ningún sitio: viaja solo dentro del link que vos mandás.</p></form></main>
+<div id="listo" hidden><iframe id="v" title="Tu invitación" allow="autoplay"></iframe><div class="barra"><div><button class="v" id="wa">Mandar por WhatsApp</button><button class="s" id="cambiar">Cambiar</button><button class="s" id="copiar">Copiar link</button><button class="s" id="imagen">Imagen</button></div></div></div><div id="aviso" role="status"></div>
+<script src="../lib.js"></script><script>
+const $=i=>document.getElementById(i),f=$('f');let D,LINK;
+INV.CAMPOS.forEach(k=>{f.elements[k].maxLength=INV.LARGO[k]});
+const hoy=new Date();f.elements.fecha.min=f.elements.limite.min=new Date(hoy-hoy.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const previo=INV.leer(location.hash.slice(1));if(previo)INV.CAMPOS.forEach(k=>{f.elements[k].value=previo[k]});
+const mal=(k,x)=>{f.elements[k].closest('label').classList.toggle('mal',x);return x};
+f.addEventListener('input',e=>e.target.closest('label').classList.remove('mal'));
+f.onsubmit=e=>{e.preventDefault();const d={};INV.CAMPOS.forEach(k=>{d[k]=f.elements[k].value});D=INV.limpiar(d);
+  const malos=['nombre','fecha','tel'].filter(k=>mal(k,k==='tel'?!!D.tel&&!INV.telefono(D.tel):!D[k]));if(malos.length){f.elements[malos[0]].focus();return}
+  const c=INV.codificar(D);LINK=new URL('../hadas/',location.href).href.split('#')[0]+'#'+c;history.replaceState(null,'','#'+c); // si se recarga, no se pierde nada
+  $('v').replaceWith(Object.assign($('v').cloneNode(),{src:LINK}));$('listo').hidden=false;document.body.style.overflow='hidden'};
+$('cambiar').onclick=()=>{$('listo').hidden=true;$('v').src='about:blank';document.body.style.overflow=''};
+let reloj;const avisar=t=>{$('aviso').textContent=t;clearTimeout(reloj);reloj=setTimeout(()=>$('aviso').textContent='',3500)};
+$('wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(`¡${D.nombre} te invita a su cumple! 🧚💜\nTocá el link para abrir la invitación:\n${LINK}`),'_blank','noopener');
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(LINK);avisar('¡Link copiado!')}catch(e){prompt('Copiá el link:',LINK)}};
+const img=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='../hadas/img/'+s+'.webp'});
+async function dibujar(){
+  const [fo,gu,ca,h1,h2,fl]=await Promise.all(['fondo','guirnalda','casa','hada1','hada2','flores'].map(img));await Promise.all([document.fonts.load('100px Pac'),document.fonts.load('60px Pat')]);
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d'),pon=(i,x,y,w)=>g.drawImage(i,x,y,w,w*i.height/i.width);
+  g.drawImage(fo,0,-420);pon(gu,-40,10,1160);pon(ca,250,1110,600);pon(h1,-10,1180,540);pon(h2,690,1170,370);pon(fl,-20,1662,1120);
+  g.textAlign='center';g.lineJoin='round';
+  const t=(s,y,tam,fam,col,borde=16)=>{let z=tam;do{g.font=`${z}px ${fam}`;z-=4}while(g.measureText(s).width>980&&z>30);g.strokeStyle='#fff';g.lineWidth=borde;g.strokeText(s,540,y);g.fillStyle=col;g.fillText(s,540,y)};
+  t('¡Te invito a mi cumple!',300,84,'Pat','#7a5a8e');t(D.nombre,500,190,'Pac','#a273c4',22);let y=590;
+  if(D.edad){const s=`Cumplo ${D.edad}`;g.font='72px Pat';const w=g.measureText(s).width+110;g.fillStyle='#e58fa3';g.strokeStyle='#fff';g.lineWidth=8;g.beginPath();g.roundRect(540-w/2,y,w,104,52);g.fill();g.stroke();g.fillStyle='#fff';g.fillText(s,540,y+75);y+=104}
+  const r=[INV.fechaLarga(D.fecha),INV.horario(D),D.lugar,D.direccion].filter(Boolean);y+=90;r.forEach((s,i)=>{t(s,y,i<1?74:62,'Pat','#5d4358',14);y+=82});
+  g.font='34px Pat';g.fillStyle='#5d4358dd';g.beginPath();g.roundRect(24,24,330,54,27);g.fill();g.fillStyle='#fff';g.fillText('Invitación de muestra',189,62);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.92));
+}
+$('imagen').onclick=async()=>{avisar('Preparando la imagen…');try{const b=await dibujar(),a=new File([b],'invitacion.jpg',{type:'image/jpeg'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[a]})){try{await navigator.share({files:[a]});avisar('');return}catch(e){if(e.name==='AbortError'){avisar('');return}}}
+  const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='invitacion.jpg';l.click();avisar('¡Imagen descargada!')}catch(e){console.error(e);avisar('No pudimos armar la imagen. Probá de nuevo.')}};
+</script></body></html>
