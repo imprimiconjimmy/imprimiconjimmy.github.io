@@ -1,7 +1,7 @@
 /* Invitaciones: los datos viajan dentro del link (después del #), nunca pasan por un servidor. */
 const INV = (() => {
-  const CAMPOS = ['nombre', 'edad', 'fecha', 'desde', 'hasta', 'lugar', 'direccion', 'tel', 'limite', 'mensaje'];
-  const LARGO = { nombre: 24, edad: 3, fecha: 10, desde: 5, hasta: 5, lugar: 50, direccion: 90, tel: 20, limite: 10, mensaje: 160 };
+  const CAMPOS = ['nombre', 'edad', 'fecha', 'desde', 'hasta', 'lugar', 'direccion', 'tel', 'limite', 'mensaje', 'titulo'];
+  const LARGO = { nombre: 40, edad: 3, fecha: 10, desde: 5, hasta: 5, lugar: 50, direccion: 90, tel: 20, limite: 10, mensaje: 160, titulo: 34 };
   const ABC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'; // sin - ni _ para que WhatsApp no corte el link
   function limpiar(d) {
     const o = {};
@@ -24,8 +24,8 @@ const INV = (() => {
       for (const c of s) n = n * 62n + BigInt(ABC.indexOf(c));
       while (n > 1n) { b.unshift(Number(n % 256n)); n /= 256n; }
       const v = new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(b)).split('\x1f');
-      if (v.length !== CAMPOS.length) return null;
-      const d = {}; CAMPOS.forEach((k, i) => { d[k] = v[i]; });
+      if (v.length < 10 || v.length > CAMPOS.length) return null; // los primeros links no traían título
+      const d = {}; CAMPOS.forEach((k, i) => { d[k] = v[i] || ''; });
       const o = limpiar(d);
       return o.nombre && o.fecha ? o : null;
     } catch (e) { return null; }
@@ -47,7 +47,11 @@ const INV = (() => {
     const f = new Date(Date.now() + 24 * 864e5); while (f.getDay() !== 6) f.setDate(f.getDate() + 1);
     const iso = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
     const l = new Date(f); l.setDate(l.getDate() - 4);
-    return { nombre: 'Olivia', edad: '6', fecha: iso(f), desde: '16:00', hasta: '19:00', lugar: 'Salón El Jardín', direccion: '', tel: '', limite: iso(l), mensaje: 'Vení con ropa cómoda, ¡vamos a jugar y a buscar hadas en el jardín!' };
+    return { fecha: iso(f), limite: iso(l) };
   }
-  return { CAMPOS, LARGO, limpiar, codificar, leer, fechaLarga, horario, telefono, ejemplo };
+  /* Activación: el servidor firma una huella de la invitación si el número de compra es válido. */
+  const API = '';
+  async function servidor(d) { const r = await fetch(API, { method: 'POST', body: JSON.stringify(d) }); return r.json(); }
+  async function huella(tema, datos) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(tema + '#' + datos)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 40); }
+  return { API, servidor, huella, CAMPOS, LARGO, limpiar, codificar, leer, fechaLarga, horario, telefono, ejemplo };
 })();
