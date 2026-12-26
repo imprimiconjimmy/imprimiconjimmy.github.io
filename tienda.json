@@ -728,6 +728,30 @@
    "precio": 9899,
    "precio_ml": 10999,
    "img": "img/ml/bingo-combo4/1.jpg"
+  },
+  {
+   "id": "kit-casita-annie",
+   "item": "MLA2441060161",
+   "nombre": "La casita de Annie",
+   "precio": 6299,
+   "precio_ml": 6999,
+   "img": "img/ml/casita-annie/1.jpg"
+  },
+  {
+   "id": "kit-abuela-contame",
+   "item": "MLA2440983277",
+   "nombre": "Abuela, contame",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/abuela-contame/1.jpg"
+  },
+  {
+   "id": "kit-ahorro-2027",
+   "item": "MLA4385655040",
+   "nombre": "Mi año de ahorro 2027",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/ahorro-2027/1.jpg"
   }
  ]
 }
