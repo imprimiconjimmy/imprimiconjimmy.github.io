@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mi cartón · Bingo musical</title><meta name="robots" content="noindex"><meta name="theme-color" content="#c936c9"><link rel="stylesheet" href="../../juego.css">
+<meta property="og:title" content="¡Sumate al bingo musical!"><meta property="og:description" content="Tocá y te aparece tu cartón"><style>
+main{max-width:560px;margin:auto;padding:16px 10px calc(24px + env(safe-area-inset-bottom))}h1{font-size:30px}.n{font-size:23px;margin:12px 0}.n b{background:#ffd23f;color:#1b0b3a;border-radius:20px;padding:2px 14px}
+.g{display:grid;gap:7px}.g button{position:relative;border-radius:14px;padding:6px 3px;min-height:92px;box-shadow:0 4px 0 #0003;line-height:1.12;overflow-wrap:anywhere;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}.g small{font-size:.76em;color:#6b5a86;margin-top:3px}
+.g button[aria-pressed=true]{background:#ffd23f}.g button[aria-pressed=true]:after{content:"♪";position:absolute;right:5px;top:-7px;font-size:34px;color:#d6277c;transform:rotate(10deg)}
+.g3 button{font-size:18px;min-height:108px}.g4 button{font-size:14px}#msg{font-size:24px;min-height:1.4em;margin:12px 0}
+</style></head><body><main><h1>Bingo musical</h1><p class="n" id="n"></p><div class="g" id="g"></div><p id="msg" role="status"></p><button class="li" id="otro" hidden>Cartón nuevo</button></main>
+<div class="fondo" id="fin" hidden><div class="caja"><h2 style="font:400 60px/1.2 Shr;color:#d6277c">¡BINGO!</h2><p style="font-size:23px">Gritalo fuerte y decí tu número:</p><p id="nf" style="font:400 84px/1.2 Shr"></p><button class="am" onclick="fin.hidden=true">Volver al cartón</button></div></div>
+<script src="../demo.js"></script><script src="../comun.js"></script><script>
+const fin=$('fin');let C=null,CLAVE;
+async function entrar(nuevo){
+  const h=location.hash.slice(1),d=h.match(/^(\w+)\.(D[A-Z0-9]{6})$/);CLAVE='carton_'+h;C=nuevo?null:guardado(CLAVE);
+  if(!C||!Array.isArray(C.temas)){
+    if(d&&DEMO[d[1]]){const num=1+crypto.getRandomValues(new Uint16Array(1))[0]%999,s=DEMO[d[1]];C={num,nombre:s.nombre,temas:carton(d[2],num,s.canciones.length,9).map(i=>s.canciones[i]),marcas:Array(9).fill(false)}}
+    else if(API&&/^[A-Z0-9]{8}$/.test(h)){$('msg').textContent='Buscando tu cartón…';const r=await servidor({accion:'entrar',sala:h,nuevo:!!nuevo});if(r.error){$('msg').textContent=r.error;$('otro').textContent='Probar de nuevo';$('otro').hidden=false;return}C={num:r.num,nombre:r.nombre,temas:r.temas,marcas:Array(r.temas.length).fill(false)}}
+    else{$('msg').textContent='Este link no está completo. Pedí que te muestren el QR de nuevo.';return}
+    guardar(CLAVE,C);
+  }
+  pintar(true);
+}
+function pintar(primera){
+  const l=Math.sqrt(C.temas.length);$('n').replaceChildren(C.nombre+' · Cartón ',Object.assign(document.createElement('b'),{textContent:C.num}));$('g').className='g g'+l;$('g').style.gridTemplateColumns=`repeat(${l},minmax(0,1fr))`;
+  if(primera)$('g').replaceChildren(...C.temas.map((t,i)=>{const b=document.createElement('button'),s=document.createElement('small');s.textContent=t[1];b.append(t[0],s);b.onclick=()=>{const a=lineas(C.marcas);C.marcas[i]=!C.marcas[i];guardar(CLAVE,C);pintar();if(C.marcas.every(Boolean)){$('nf').textContent=C.num;fin.hidden=false;festejo()}else if(lineas(C.marcas)>a)festejo()};return b}));
+  C.marcas.forEach((m,i)=>$('g').children[i].setAttribute('aria-pressed',m));const f=C.marcas.filter(x=>!x).length,n=lineas(C.marcas);$('msg').textContent=f===C.marcas.length?'Tocá las canciones que vayan sonando':!f?'¡Cartón completo!':(n?`¡${n===1?'Una línea':n+' líneas'}! `:'')+(f===1?'¡Te falta una!':`Te faltan ${f}`);
+  $('otro').textContent='Cartón nuevo';$('otro').hidden=false;
+}
+let seguro=0;$('otro').onclick=()=>{if(C&&C.marcas.some(Boolean)&&Date.now()-seguro>4000){seguro=Date.now();$('otro').textContent='¿Seguro? Tocá otra vez';setTimeout(()=>{if(C)$('otro').textContent='Cartón nuevo'},4000);return}seguro=0;entrar(!!C)};
+addEventListener('hashchange',()=>entrar());entrar();
+</script></body></html>

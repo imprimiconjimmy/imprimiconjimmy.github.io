@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bingo musical en pantalla · Imprimí con Jimmy</title><meta name="robots" content="noindex"><meta name="theme-color" content="#c936c9"><link rel="stylesheet" href="../juego.css">
+<style>
+main{max-width:1240px;margin:auto;padding:20px 16px 50px}.amigos{width:min(620px,100%);display:block;margin:22px auto -14px;-webkit-mask:linear-gradient(#000 80%,#0000);mask:linear-gradient(#000 80%,#0000)}
+.eds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:760px;margin:16px auto}.eds button{padding:18px 8px;border-radius:22px;font-size:21px}
+.pasos{max-width:560px;margin:22px auto 0;text-align:left;background:#ffffff1f;border-radius:22px;padding:16px 20px 16px 42px}.pasos li{margin:5px 0}
+.sala{display:grid;gap:16px;margin-top:20px}.qr{width:min(210px,56vw);margin:10px auto;display:block}.qr svg{width:100%;height:auto;display:block}
+.num{font-size:20px;color:#7b2ff7}.tema{font:400 clamp(30px,8vw,62px)/1.15 Shr,serif;min-height:2.3em;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}.quien{font-size:24px;min-height:1.4em}
+.bts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}.bts .am{font-size:24px;padding:17px 30px}
+.son{text-align:left;list-style:none;padding:0;max-height:300px;overflow:auto}.son li{padding:7px 0;border-bottom:1px solid #0001}.son small{color:#6b5a86}
+.rev{display:grid;gap:6px;margin-top:14px;font-size:15px;line-height:1.15}.rev div{border-radius:12px;padding:9px 4px;background:#eee7fa;display:flex;align-items:center;justify-content:center;min-height:62px;overflow-wrap:anywhere}.rev .s{background:#17826f;color:#fff}
+.reja{display:grid;gap:16px;align-content:start}
+@media(min-width:900px){.sala{grid-template-columns:1.7fr 1fr}.qr{width:260px}.izq{min-height:470px;display:flex;flex-direction:column;justify-content:center}}
+</style></head><body><main>
+<h1>Bingo musical</h1>
+<section id="inicio"><img class="amigos" src="amigos.svg" alt="Cinco amigos riéndose con sus cartones en la mano">
+<h2 id="tituloEd">Elegí la música y probalo gratis</h2><div class="eds" id="eds"></div>
+<button class="tu" id="conCodigo" hidden>Tengo mi código de compra</button>
+<ol class="pasos"><li>Abrí esta página en la tele, la compu o un celu.</li><li>Cada invitado escanea el QR y le aparece su cartón.</li><li>Sacás una canción y la ponés a sonar.</li><li>¿La reconocés y la tenés? ¡La marcás! Gana quien completa el cartón.</li></ol></section>
+<section id="juego" hidden><p id="ed" style="margin-top:14px;font-size:22px"></p><div class="sala">
+<div class="caja izq"><div class="num" id="num"></div><div class="tema" id="tema"></div><div class="quien" id="quien"></div><div class="bts"><button class="am" id="sacar">Sacar canción</button><a class="bt tu" id="oir" target="_blank" rel="noopener noreferrer" hidden>▶ Ponerla en YouTube</a><button id="ver" hidden>Ver el nombre</button></div></div>
+<div class="reja"><div class="caja"><b>Escaneá y jugá</b><div class="qr" id="qr"></div><button class="tu" id="mandar">Mandar el link</button><p class="ch" id="cupo" style="margin-top:10px"></p></div>
+<div class="caja"><button class="am" id="revisar">¡Alguien cantó bingo!</button></div></div>
+<div class="caja"><b id="tSon">Todavía no sonó ninguna</b><ol class="son" id="son"></ol></div>
+</div><div class="bts"><button class="li" id="otra">Partida nueva</button><button class="li" id="salir">Cambiar la música</button></div></section>
+</main>
+<div class="fondo" id="modal" hidden><div class="caja" id="mCaja" role="dialog" aria-modal="true"></div></div>
+<script src="demo.js"></script><script src="comun.js"></script><script src="../qrcode.js"></script><script>
+let P=null; // partida: {codigo?, sala, ed, nombre, canciones, casillas, sacadas:[], visto}
+const el=(t,p={},...h)=>{const e=Object.assign(document.createElement(t),p);e.append(...h);return e};
+function modal(...h){$('mCaja').replaceChildren(...h);$('modal').hidden=false;const f=$('mCaja').querySelector('input,button');f&&f.focus()}
+const cerrar=()=>{$('modal').hidden=true};$('modal').onclick=e=>{if(e.target===$('modal'))cerrar()};addEventListener('keydown',e=>e.key==='Escape'&&cerrar());
+const recordar=()=>guardar('bingo_partida',P);
+Object.entries(DEMO).forEach(([k,d])=>$('eds').append(el('button',{textContent:d.nombre,onclick(){
+  P={sala:'D'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join(''),ed:k,nombre:d.nombre,canciones:d.canciones,casillas:9,sacadas:[],visto:false};recordar();mostrar()}})));
+$('conCodigo').hidden=!API;$('conCodigo').onclick=pedirCodigo;
+function pedirCodigo(){
+  const i=el('input',{inputMode:'numeric',maxLength:24,autocomplete:'off',value:guardado('bingo_codigo')||'',ariaLabel:'Número de compra'}),er=el('p',{className:'error'}),ok=el('button',{className:'am',textContent:'Entrar'});
+  const ir=async()=>{const c=i.value.replace(/\D/g,'');if(c.length<6){er.textContent='Escribí el número completo, sin letras.';return}ok.disabled=true;er.textContent='Un segundo…';const r=await servidor({accion:'abrir',codigo:c});ok.disabled=false;
+    if(r.error){er.textContent=r.error;return}guardar('bingo_codigo',c);elegir(r,c)};
+  ok.onclick=ir;i.onkeydown=e=>e.key==='Enter'&&ir();modal(el('h2',{textContent:'Tu número de compra'}),el('p',{textContent:'Está abajo de cada hoja del PDF: «Compra N.º…»',style:'margin:8px 0'}),i,er,ok);
+}
+function elegir(r,c){
+  if(r.lista){recibir(r,c);return}
+  const nueva=async(ed,modo,b)=>{b.disabled=true;const x=await servidor({accion:'abrir',codigo:c,ed,modo});if(x.error){b.disabled=false;alerta(x.error);return}recibir(x,c)};
+  const musicas=el('div',{className:'eds'},...r.ediciones.map(e=>el('button',{textContent:e.nombre,className:'tu',onclick(){nueva(e.id,'nueva',this)}})));
+  if(r.ocupada)modal(el('h2',{textContent:'Ya hay una partida abierta'}),el('p',{style:'margin:8px 0',textContent:`Con este código están jugando en otro aparato (${r.nombre}, ${r.sonaron} canciones, última actividad hace ${r.minutos<1?'menos de un minuto':r.minutos+' min'}).`}),
+    el('button',{className:'am',textContent:'Seguir esa partida acá',onclick(){nueva(r.ed,'seguir',this)}}),el('p',{className:'ch',style:'margin-top:18px',textContent:'Si empezás otra, la partida abierta se corta para todos:'}),el('button',{textContent:'Cortarla y empezar otra',onclick(){modal(el('h2',{textContent:'¿Qué música ponemos?'}),musicas)}}),el('button',{textContent:'Volver',onclick:cerrar}));
+  else modal(el('h2',{textContent:'¿Qué música ponemos?'}),musicas);
+}
+const alerta=t=>modal(el('p',{textContent:t,style:'font-size:22px'}),el('button',{className:'am',textContent:'Entendido',onclick:cerrar}));
+function recibir(r,c){P={codigo:c,sala:r.sala,ed:r.ed,nombre:r.nombre,canciones:r.canciones,casillas:16,sacadas:r.sacadas,cupo:r.cupo,visto:false};recordar();cerrar();mostrar()}
+function link(){return new URL('carton/',location.href.split(/[?#]/)[0]).href+'#'+(P.codigo?'':P.ed+'.')+P.sala}
+function mostrar(){
+  $('inicio').hidden=true;$('juego').hidden=false;$('ed').textContent=P.nombre+(P.codigo?'':' · versión corta de prueba');
+  const q=qrcode(0,'M');q.addData(link());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});$('qr').firstElementChild.setAttribute('role','img');
+  $('cupo').textContent=P.codigo?`Entran hasta ${P.cupo} celulares`:'Prueba: 12 canciones, cartones de 9';pintar();
+}
+function pintar(){
+  const n=P.sacadas.length,c=n?P.canciones[P.sacadas[n-1]]:null,fin=n===P.canciones.length;
+  $('num').textContent=n?`Canción ${n} de ${P.canciones.length}`:'';$('tema').textContent=!c?'¿Arrancamos?':P.visto?c[0]:'¿Cuál es?';$('quien').textContent=c&&P.visto?c[1]:c?'Ponela a sonar y que la adivinen':'';
+  $('sacar').textContent=n?'Sacar otra':'Sacar canción';$('sacar').disabled=fin;$('oir').hidden=!c;$('ver').hidden=!c||P.visto;if(c)$('oir').href='https://www.youtube.com/results?search_query='+encodeURIComponent(c.join(' '));
+  const ya=P.visto?P.sacadas:P.sacadas.slice(0,-1);$('tSon').textContent=ya.length?`Ya sonaron ${ya.length}`:'Todavía no sonó ninguna';
+  $('son').replaceChildren(...[...ya].reverse().map(i=>el('li',{},P.canciones[i][0]+' ',el('small',{textContent:P.canciones[i][1]}))));
+}
+$('ver').onclick=()=>{P.visto=true;recordar();pintar()};
+$('sacar').onclick=async()=>{
+  if(P.codigo){$('sacar').disabled=true;const r=await servidor({accion:'sacar',sala:P.sala,n:P.sacadas.length});if(r.cerrada){terminada();return}if(r.error){$('sacar').disabled=false;alerta(r.error);return}P.sacadas=r.sacadas}
+  else{const q=P.canciones.map((_,i)=>i).filter(i=>!P.sacadas.includes(i));P.sacadas.push(q[Math.floor(Math.random()*q.length)])}
+  P.visto=false;recordar();pintar();
+};
+function terminada(){const c=P.codigo;P=null;recordar();$('juego').hidden=true;$('inicio').hidden=false;modal(el('h2',{textContent:'Esta partida se cerró'}),el('p',{style:'margin:8px 0',textContent:'Alguien abrió otra con el mismo código. Solo puede haber una a la vez.'}),el('button',{className:'am',textContent:'Entrar de nuevo',onclick(){guardar('bingo_codigo',c);pedirCodigo()}}))}
+$('mandar').onclick=async()=>{const u=link();try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'Bingo musical',text:'¡Sumate al bingo musical! Este es tu cartón:',url:u});return}await navigator.clipboard.writeText(u);alerta('Link copiado. Pegalo en el grupo de WhatsApp.')}catch(e){if(e.name!=='AbortError')alerta(u)}};
+$('revisar').onclick=()=>{
+  const i=el('input',{inputMode:'numeric',maxLength:3,autocomplete:'off',ariaLabel:'Número de cartón'}),er=el('p',{className:'error'}),r=el('div',{className:'rev',style:`grid-template-columns:repeat(${Math.sqrt(P.casillas)},1fr)`}),ok=el('button',{className:'am',textContent:'Revisar'});
+  const ir=()=>{const n=+i.value;if(!(n>=1&&n<=999)){er.textContent='Escribí el número que aparece en su cartón.';return}
+    const c=carton(P.sala,n,P.canciones.length,P.casillas),m=c.map(x=>P.sacadas.includes(x)),f=m.filter(x=>!x).length,l=lineas(m);r.replaceChildren(...c.map((x,k)=>el('div',{className:m[k]?'s':'',textContent:P.canciones[x][0]})));
+    er.style.cssText='font-size:23px;color:'+(f?'#1b0b3a':'#17826f');er.textContent=f?`${l?`Tiene ${l===1?'una línea':l+' líneas'}. `:''}Para el bingo le ${f===1?'falta 1':'faltan '+f}.`:'¡BINGO! Ganó de verdad.';if(!f)festejo()};
+  ok.onclick=ir;i.onkeydown=e=>e.key==='Enter'&&ir();modal(el('h2',{textContent:'¿Qué número de cartón tiene?'}),el('div',{style:'margin-top:10px'},i),er,r,ok,el('button',{textContent:'Seguir jugando',onclick:cerrar}));
+};
+$('otra').onclick=()=>modal(el('h2',{textContent:'¿Empezamos otra?'}),el('p',{style:'margin:8px 0',textContent:'Se borran las canciones que ya sonaron. No hace falta volver a escanear: cada uno toca «Cartón nuevo» en su celu.'}),el('button',{className:'am',textContent:'Sí, partida nueva',async onclick(){
+  if(P.codigo){this.disabled=true;const r=await servidor({accion:'reiniciar',sala:P.sala});if(r.cerrada){terminada();return}if(r.error){alerta(r.error);return}}P.sacadas=[];P.visto=false;recordar();cerrar();pintar()}}),el('button',{textContent:'No, seguir',onclick:cerrar}));
+$('salir').onclick=()=>modal(el('h2',{textContent:'¿Cambiamos la música?'}),el('p',{style:'margin:8px 0',textContent:'Se termina esta partida y hay que escanear el QR nuevo.'}),el('button',{className:'am',textContent:'Sí, cambiar',async onclick(){
+  const c=P.codigo;if(c){this.disabled=true;const r=await servidor({accion:'abrir',codigo:c,modo:'cambiar'});if(r.error){alerta(r.error);return}cerrar();elegir(r,c);return}P=null;recordar();cerrar();$('juego').hidden=true;$('inicio').hidden=false}}),el('button',{textContent:'No, seguir',onclick:cerrar}));
+const g=guardado('bingo_partida');if(g&&g.sala&&Array.isArray(g.canciones)&&Array.isArray(g.sacadas)){P=g;mostrar()}
+if(navigator.wakeLock){const w=()=>document.hidden||navigator.wakeLock.request('screen').catch(()=>{});w();document.addEventListener('visibilitychange',w)}
+</script></body></html>
