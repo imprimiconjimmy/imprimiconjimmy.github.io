@@ -680,6 +680,54 @@
    "precio": 9999,
    "precio_ml": 10999,
    "img": "img/ml/diario-habitos-2027-las-dos/1.jpg"
+  },
+  {
+   "id": "kit-bingo-cumbia",
+   "item": "MLA4385653548",
+   "nombre": "Bingo musical Cumbia y Cuarteto",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/bingo-cumbia/1.jpg"
+  },
+  {
+   "id": "kit-bingo-rock",
+   "item": "MLA4385062846",
+   "nombre": "Bingo musical Rock Nacional",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/bingo-rock/1.jpg"
+  },
+  {
+   "id": "kit-bingo-hits2000",
+   "item": "MLA4385653718",
+   "nombre": "Bingo musical Hits de los 2000",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/bingo-hits2000/1.jpg"
+  },
+  {
+   "id": "kit-bingo-infantil",
+   "item": "MLA4385653820",
+   "nombre": "Bingo musical Infantil",
+   "precio": 3599,
+   "precio_ml": 3999,
+   "img": "img/ml/bingo-infantil/1.jpg"
+  },
+  {
+   "id": "kit-bingo-combo3",
+   "item": "MLA4385653972",
+   "nombre": "Bingo musical Combo x3",
+   "precio": 8099,
+   "precio_ml": 8999,
+   "img": "img/ml/bingo-combo3/1.jpg"
+  },
+  {
+   "id": "kit-bingo-combo4",
+   "item": "MLA4385654064",
+   "nombre": "Bingo musical Combo x4",
+   "precio": 9899,
+   "precio_ml": 10999,
+   "img": "img/ml/bingo-combo4/1.jpg"
   }
  ]
 }
