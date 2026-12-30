@@ -50,7 +50,7 @@ const INV = (() => {
     return { fecha: iso(f), limite: iso(l) };
   }
   /* Activación: el servidor firma una huella de la invitación si el número de compra es válido. */
-  const API = '';
+  const API = 'https://script.google.com/macros/s/AKfycbzSiVwZQIY6q-6s69mKwDqDL1k0qU9mfZB2YlycLJl1MFBLyzIrCSmiTZGbjw5QhoUt/exec';
   async function servidor(d) { const r = await fetch(API, { method: 'POST', body: JSON.stringify(d) }); return r.json(); }
   async function huella(tema, datos) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(tema + '#' + datos)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 40); }
   return { API, servidor, huella, CAMPOS, LARGO, limpiar, codificar, leer, fechaLarga, horario, telefono, ejemplo };

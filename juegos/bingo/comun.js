@@ -1,5 +1,5 @@
 /* Lo que comparten la pantalla de quien dirige y el cartón de cada invitado. */
-const API = ''; // URL del servidor de juegos. Vacía = solo versión corta.
+const API = 'https://script.google.com/macros/s/AKfycbzSiVwZQIY6q-6s69mKwDqDL1k0qU9mfZB2YlycLJl1MFBLyzIrCSmiTZGbjw5QhoUt/exec'; // URL del servidor de juegos. Vacía = solo versión corta.
 const $ = i => document.getElementById(i);
 function azar(s) { // mismo texto, mismo cartón en cualquier celular
   let h = 1779033703; for (const c of s) { h = Math.imul(h ^ c.charCodeAt(0), 3432918353); h = h << 13 | h >>> 19; }
