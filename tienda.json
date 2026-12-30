@@ -752,6 +752,46 @@
    "precio": 5399,
    "precio_ml": 5999,
    "img": "img/ml/ahorro-2027/1.jpg"
+  },
+  {
+   "id": "kit-loteria-argentina",
+   "item": "MLA2456800521",
+   "nombre": "La Lotería Argentina",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/loteria-argentina/1.jpg"
+  },
+  {
+   "id": "kit-notitas-vianda",
+   "item": "MLA2456827217",
+   "nombre": "Notitas para la vianda",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/notitas-vianda/1.jpg"
+  },
+  {
+   "id": "kit-raton-perez",
+   "item": "MLA2456826849",
+   "nombre": "Ratón Pérez",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/raton-perez/1.jpg"
+  },
+  {
+   "id": "kit-busqueda-tesoro",
+   "item": "MLA2456736965",
+   "nombre": "La búsqueda del tesoro en casa",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/busqueda-tesoro/1.jpg"
+  },
+  {
+   "id": "kit-san-valentin",
+   "item": "MLA2456826681",
+   "nombre": "San Valentín",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/san-valentin/1.jpg"
   }
  ]
 }
