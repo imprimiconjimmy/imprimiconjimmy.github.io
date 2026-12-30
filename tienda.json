@@ -808,6 +808,30 @@
    "precio": 4499,
    "precio_ml": 4999,
    "img": "img/ml/abri-cuando/1.jpg"
+  },
+  {
+   "id": "kit-dibujo-sorpresa",
+   "item": "MLA2456828473",
+   "nombre": "Dibujo sorpresa por números",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/dibujo-sorpresa/1.jpg"
+  },
+  {
+   "id": "kit-recorto-y-pego",
+   "item": "MLA2456790177",
+   "nombre": "Recorto y pego con Jimmy",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/recorto-y-pego/1.jpg"
+  },
+  {
+   "id": "kit-misterio-empanada",
+   "item": "MLA2456700349",
+   "nombre": "¿Quién se comió la última empanada?",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/misterio-empanada/1.jpg"
   }
  ]
 }

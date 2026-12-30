@@ -73,7 +73,8 @@
   "txt": [
    "La hoja está llena de números. Pintás cada uno con su color y aparece un dibujo escondido. Trae 20 láminas en 3 niveles, con pistas, soluciones, hojas para inventar el tuyo y diploma.",
    "Color each number and a hidden picture appears. 20 sheets in 3 levels, with clues in Spanish, solutions, blank sheets to invent your own and a diploma."
-  ]
+  ],
+  "item": "MLA2456828473"
  },
  {
   "slug": "recorto-y-pego",
@@ -92,7 +93,8 @@
   "txt": [
    "28 hojas para cortar, pegar y pensar jugando: la peluquería de Carmela, la pizza de Tito, títeres de dedo, rompecabezas, series, letras y emociones. En 4 niveles, con diploma.",
    "28 cut and paste activities (in Spanish) in 4 levels: hair salon, pizza, finger puppets, puzzles, patterns, letters and feelings, with a diploma."
-  ]
+  ],
+  "item": "MLA2456790177"
  },
  {
   "slug": "misterio-empanada",
@@ -100,8 +102,8 @@
   "sku": "MISTERIO-EMP",
   "modelo": "¿Quién se comió la última empanada?",
   "piezas": 23,
-  "precio": 5999,
-  "precio_sitio": 5399,
+  "precio": 4999,
+  "precio_sitio": 4499,
   "nombre": "¿Quién se comió la última empanada? (misterio en familia)",
   "desc": "PRODUCTO DIGITAL · KIT IMPRIMIBLE EN PDF\nTe llega por la MENSAJERÍA INTERNA DE MERCADO LIBRE a los pocos minutos de comprar. No se envía nada físico.\n\n¿QUIÉN SE COMIÓ LA ÚLTIMA EMPANADA? UN MISTERIO PARA RESOLVER EN FAMILIA\nDomingo, tres de la tarde. Quedaba una empanada en la heladera y desapareció. Hay 8 sospechosos, 9 pruebas y alguien que no dice la verdad.\n\nQUÉ LO HACE DIFERENTE\n- Un misterio con humor bien argentino: sin sangre ni sustos, para jugar con chicos y abuelos.\n- Se juega por sobres, así que quien organiza también puede jugar.\n- Nadie tiene que actuar ni prepararse antes.\n\nQUÉ TRAE\n- 8 fichas de sospechosos.\n- 9 pruebas en 3 sobres: plano de la casa, fotos, una pisada de harina, declaraciones, un chat, una nota manchada, un mensaje en clave y más.\n- Hoja de detective para anotar y tachar.\n- Ayudas por si se traban.\n- Solución paso a paso y confesión para leer en voz alta.\n- Etiquetas para los sobres, credenciales, invitaciones y diplomas.\n- La receta de las empanadas de la abuela.\n- 23 páginas A4 en 1 archivo PDF.\n\nDe 2 a 8 personas, desde los 8 años. Dura entre 45 y 60 minutos. Necesitás imprimir, tijera y 4 sobres. Como todo misterio, sorprende la primera vez: después se lo podés preparar a otro grupo.\n\nCÓMO FUNCIONA\n1. Comprás.\n2. Te mandamos el PDF por la mensajería de esta compra.\n3. Descargás, imprimís en casa o en una librería y listo.\n\nEs para uso personal: podés imprimirlo todas las veces que quieras, pero no revenderlo ni compartir el archivo.\n\n¿Dudas? Escribinos en Preguntas y te respondemos.",
   "sub": [
@@ -111,6 +113,7 @@
   "txt": [
    "Quedaba una empanada en la heladera y desapareció. Hay 8 sospechosos, 9 pruebas y 3 sobres para abrir de a uno. De 2 a 8 personas, desde los 8 años, unos 45 a 60 minutos.",
    "The last empanada is gone! 8 suspects, 9 clues and 3 envelopes to open one by one (in Spanish). For 2 to 8 players, ages 8 and up."
-  ]
+  ],
+  "item": "MLA2456700349"
  }
 ]
