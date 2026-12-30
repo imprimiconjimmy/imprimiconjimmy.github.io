@@ -832,6 +832,78 @@
    "precio": 4499,
    "precio_ml": 4999,
    "img": "img/ml/misterio-empanada/1.jpg"
+  },
+  {
+   "id": "inv-hadas",
+   "item": "MLA4404904088",
+   "nombre": "Invitación digital Hadas del Bosque",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/invitacion-hadas/1.jpg"
+  },
+  {
+   "id": "inv-dinos",
+   "item": "MLA4404943152",
+   "nombre": "Invitación digital Dinosaurios",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/invitacion-dinos/1.jpg"
+  },
+  {
+   "id": "inv-espacio",
+   "item": "MLA4405007346",
+   "nombre": "Invitación digital Espacio",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/invitacion-espacio/1.jpg"
+  },
+  {
+   "id": "inv-perritos",
+   "item": "MLA4404878912",
+   "nombre": "Invitación digital Perrito Salchicha",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/invitacion-perritos/1.jpg"
+  },
+  {
+   "id": "inv-flores",
+   "item": "MLA4404995026",
+   "nombre": "Invitación digital Flores en acuarela",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/invitacion-flores/1.jpg"
+  },
+  {
+   "id": "inv-noche",
+   "item": "MLA4405007698",
+   "nombre": "Invitación digital Noche de Fiesta",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/invitacion-noche/1.jpg"
+  },
+  {
+   "id": "inv-asado",
+   "item": "MLA4404879230",
+   "nombre": "Invitación digital Asado",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/invitacion-asado/1.jpg"
+  },
+  {
+   "id": "inv-empresa",
+   "item": "MLA4404918138",
+   "nombre": "Invitación digital Evento de empresa",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/invitacion-empresa/1.jpg"
+  },
+  {
+   "id": "inv-inauguracion",
+   "item": "MLA4404918194",
+   "nombre": "Invitación digital Inauguración",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/invitacion-inauguracion/1.jpg"
   }
  ]
 }
