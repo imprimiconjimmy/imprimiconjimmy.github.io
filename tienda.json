@@ -792,6 +792,22 @@
    "precio": 5399,
    "precio_ml": 5999,
    "img": "img/ml/san-valentin/1.jpg"
+  },
+  {
+   "id": "kit-cuentos-armar",
+   "item": "MLA2456789527",
+   "nombre": "Cuentos para armar",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/cuentos-armar/1.jpg"
+  },
+  {
+   "id": "kit-abri-cuando",
+   "item": "MLA4387867442",
+   "nombre": "Abrí cuando… + 365 frases",
+   "precio": 4499,
+   "precio_ml": 4999,
+   "img": "img/ml/abri-cuando/1.jpg"
   }
  ]
 }
