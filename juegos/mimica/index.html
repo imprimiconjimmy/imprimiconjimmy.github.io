@@ -111,11 +111,7 @@ function pintar(){const J=S.J;pintarTablero('tablero');for(const p of[1,2,3])$('
  if(J.paso===3){$('era').textContent=titulo(J.cual);portada(J.cual);$('res').textContent=J.gano?'¡+'+J.gano+' para '+S.eqs[J.turno]+'!':'¡No salió!'}
 }
 let reloj=null,yaTapa='';
-// Portada: la busca en el catálogo de iTunes (sin cuenta). Si no hay, no se muestra nada.
-function portada(x){const im=$('tapa');if(yaTapa===x)return;yaTapa=x;im.hidden=true;im.removeAttribute('src');if(x[0]==='f')return;
- const cb='tapa'+Date.now(),sc=document.createElement('script');const tv=x[0]==='s'||(x[0]==='d');
- window[cb]=r=>{delete window[cb];sc.remove();const t=(r.results||[]).find(z=>z.artworkUrl100);if(t&&S.J&&S.J.cual===x){im.onload=()=>{im.hidden=false};im.src=t.artworkUrl100.replace(/\d+x\d+bb/,'600x600bb')}};
- sc.src='https://itunes.apple.com/search?country=ar&limit=3&media='+(tv?'tvShow&entity=tvSeason':'movie')+'&term='+encodeURIComponent(titulo(x))+'&callback='+cb;sc.onerror=()=>sc.remove();document.head.append(sc)}
+function portada(x){const im=$('tapa');if(yaTapa===x)return;yaTapa=x;im.hidden=true;im.removeAttribute('src');buscarTapa(x).then(u=>{if(u&&S.J&&S.J.cual===x){im.onload=()=>{im.hidden=false};im.src=u}})}
 function arrancar(){parar();reloj=setInterval(()=>{const J=S.J;J.resta--;if(J.resta<=5&&J.resta>0)bip(660,.12);if(J.resta<=0){parar();bip(330,.7);terminar(0);return}guardar();pintar()},1000)}
 function parar(){clearInterval(reloj);reloj=null}
 $('actuar').onclick=()=>{S.J.paso=2;S.J.resta=S.t;guardar();arrancar();pintar()};
