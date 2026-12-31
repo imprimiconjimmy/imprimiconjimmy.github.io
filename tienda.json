@@ -938,6 +938,22 @@
    "img": "img/ml/mimica/1.jpg"
   },
   {
+   "id": "juego-kit-musical",
+   "item": "MLA2460051479",
+   "nombre": "Kit musical: Bingo + Adiviná la canción (juegos en pantalla)",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/kit-musical/1.jpg"
+  },
+  {
+   "id": "juego-kit-noche",
+   "item": "MLA2459936329",
+   "nombre": "Kit noche de juegos: Mímica + Adiviná la canción (juegos en pantalla)",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/kit-noche/1.jpg"
+  },
+  {
    "id": "planilla-cuentas-27",
    "item": "MLA4408152518",
    "nombre": "Mis cuentas 2027",
