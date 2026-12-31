@@ -938,6 +938,22 @@
    "img": "img/ml/mimica/1.jpg"
   },
   {
+   "id": "juego-dibuja",
+   "item": "MLA2459936163",
+   "nombre": "Dibujá y adiviná (juego en pantalla)",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/dibuja/1.jpg"
+  },
+  {
+   "id": "juego-telefono",
+   "item": "MLA2460038513",
+   "nombre": "Teléfono descompuesto dibujado (juego en pantalla)",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/telefono/1.jpg"
+  },
+  {
    "id": "juego-kit-musical",
    "item": "MLA2460051479",
    "nombre": "Kit musical: Bingo + Adiviná la canción (juegos en pantalla)",
