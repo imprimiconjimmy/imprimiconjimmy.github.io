@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Camino al Oscar · Mímica · Imprimí con Jimmy</title><meta name="robots" content="noindex"><meta name="theme-color" content="#c936c9"><link rel="stylesheet" href="../juego.css">
+<style>
+main{max-width:1100px;margin:auto;padding:16px 14px 50px}
+h2{font:400 26px Shr,serif;margin:20px 0 10px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:800px;margin:0 auto}
+.op button{border-radius:20px;padding:14px 8px;font-size:19px;background:#ffffff26;color:#fff;box-shadow:none;border:3px solid transparent}
+.op button[aria-pressed=true]{background:#fff;color:#1b0b3a;border-color:#ffd23f;box-shadow:0 5px 0 #ffd23f}
+.op small{display:block;font-size:14px;opacity:.75}
+.eqs{display:grid;gap:8px;max-width:520px;margin:0 auto}.eqs div{display:flex;gap:8px}.eqs input{flex:1;font:20px Fre;border:0;border-radius:16px;padding:12px 14px}
+.eqs button{padding:10px 16px}
+.fila{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.big{font-size:25px!important;padding:17px 38px!important}
+.tip{max-width:680px;margin:14px auto 0;background:#ffffff1f;border-radius:18px;padding:12px 16px;font-size:17px}
+.tablero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.eq{border-radius:20px;padding:10px 8px;color:#1b0b3a;box-shadow:0 5px 0 #0003;opacity:.75;transition:.3s}.eq.ya{opacity:1;transform:scale(1.07);outline:5px solid #fff}
+.eq b{display:block;font-size:19px;overflow-wrap:anywhere}.eq span{font:400 44px/1.1 Shr,serif}
+.turno{font:400 clamp(30px,5vw,52px)/1.15 Shr,serif;margin:8px 0}
+.panel{display:flex;gap:24px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px}
+#qr{background:#fff;border-radius:22px;padding:12px;width:min(300px,70vw)}#qr svg{display:block;width:100%;height:auto}
+.reloj{font:400 clamp(90px,18vw,200px)/1 Shr,serif;text-shadow:0 8px 0 #0004}.reloj.poco{color:#ffd23f;animation:lat .5s infinite alternate}
+@keyframes lat{to{transform:scale(1.08)}}
+.pista{background:#fff;color:#1b0b3a;border-radius:22px;padding:12px 20px;margin:10px auto;max-width:760px;font-size:clamp(22px,3vw,32px)}
+.pista b{color:#d6277c}.letras{letter-spacing:.18em;font-weight:700}
+.vale{display:inline-block;background:#3be8d0;color:#1b0b3a;border-radius:40px;padding:8px 22px;font-size:22px;margin-top:6px}
+.era{max-width:90vw;font:400 clamp(34px,6vw,64px)/1.1 Shr,serif;background:#fff;color:#1b0b3a;border-radius:24px;padding:14px 26px;display:inline-block;margin:12px 0;transform:rotate(-1.5deg);box-shadow:0 8px 0 #ffd23f}
+.chico{font-size:15px;opacity:.8}
+</style></head><body><main>
+<h1>Camino al Oscar</h1><p style="margin-top:8px;font-size:18px">Mímica de películas y series 🎬</p>
+
+<section id="armar">
+<p class="tip">Para jugar en la tele o la compu. Al que le toca actuar escanea el QR con su celu y <b>solo él</b> ve qué tiene que hacer. Su equipo adivina: <b>3 puntos</b> sin pistas, <b>2</b> con una pista y <b>1</b> con dos.</p>
+<h2>1. Equipos o jugadores</h2>
+<div class="eqs" id="eqs"></div>
+<div class="fila"><button id="masEq">+ Sumar otro</button></div>
+<h2>2. ¿Qué se actúa?</h2>
+<div class="op" id="cats"></div>
+<h2>3. Tiempo para actuar</h2>
+<div class="op" id="tiempos"></div>
+<h2>4. ¿Hasta cuántos puntos?</h2>
+<div class="op" id="metas"></div>
+<p class="error" id="errA"></p>
+<div class="fila"><button class="am big" id="empezar">¡Empezar!</button></div>
+</section>
+
+<section id="juego" hidden>
+<div class="tablero" id="tablero"></div>
+<div id="paso1">
+ <div class="turno" id="turno"></div>
+ <div class="panel"><div id="qr"></div><div style="max-width:420px">
+  <p style="font-size:24px">Que pase alguien al frente y <b>escanee el QR</b> con la cámara del celu.</p>
+  <p class="tip">¡Que nadie más mire ese celu! En la pantalla del celu aparece qué actuar.</p>
+  <div class="fila"><button class="am big" id="actuar">Ya lo vio, ¡a actuar!</button></div>
+  <div class="fila"><button id="otra">Cambiar (no la conoce)</button><button id="aca">No puede escanear</button></div>
+ </div></div>
+</div>
+<div id="paso2" hidden>
+ <div class="chico" id="cat2"></div>
+ <div class="reloj" id="reloj"></div>
+ <div id="pistas"></div>
+ <div class="vale" id="vale"></div>
+ <div class="fila"><button class="am big" id="bien">¡Adivinaron!</button><button class="big" id="pistaB">💡 Pista</button></div>
+ <div class="fila"><button id="mal">No salió</button><button id="pausa">Pausa</button></div>
+</div>
+<div id="paso3" hidden>
+ <div class="turno" id="res"></div>
+ <p style="font-size:22px">Era:</p><div class="era" id="era"></div><div><img id="tapa" alt="" hidden style="max-height:42vh;max-width:80vw;border-radius:16px;box-shadow:0 12px 30px #0007;margin-top:6px"></div>
+ <div class="fila"><button class="am big" id="sig">Siguiente turno</button></div>
+</div>
+<div class="fila" style="margin-top:34px"><button id="fin">Terminar</button><button id="ajustes">Cambiar equipos o reglas</button></div>
+</section>
+
+<section id="final" hidden>
+<div class="turno" id="gano"></div>
+<div class="tablero" id="tablero2"></div>
+<div class="fila"><button class="am big" id="otraVez">Jugar de nuevo</button></div>
+</section>
+</main>
+<div class="fondo" id="fondo" hidden><div class="caja" id="caja"></div></div>
+<script src="../qrcode.js"></script><script src="peliculas.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const COL=['#ffd23f','#3be8d0','#ff8fc6','#b9a7ff','#ffb067','#9be86b'];
+let S=leer()||{eqs:['Equipo 1','Equipo 2'],cats:['p','a','s','d'],t:60,meta:15};
+function leer(){try{return JSON.parse(localStorage.getItem('mimica'))}catch(e){return null}}
+function guardar(){try{localStorage.setItem('mimica',JSON.stringify(S))}catch(e){}}
+function opciones(id,lista,activo,elegir){const d=$(id);d.innerHTML='';for(const[v,t,s]of lista){const b=document.createElement('button');b.innerHTML=t+(s?'<small>'+s+'</small>':'');b.setAttribute('aria-pressed',activo(v));b.onclick=()=>{elegir(v);guardar();opciones(id,lista,activo,elegir)};d.append(b)}}
+function pintarArmar(){
+ const e=$('eqs');e.innerHTML='';S.eqs.forEach((n,i)=>{const d=document.createElement('div'),inp=document.createElement('input');inp.value=n;inp.maxLength=24;inp.ariaLabel='Nombre '+(i+1);inp.oninput=()=>{S.eqs[i]=inp.value;guardar()};d.append(inp);if(S.eqs.length>2){const x=document.createElement('button');x.textContent='✕';x.ariaLabel='Quitar';x.onclick=()=>{S.eqs.splice(i,1);guardar();pintarArmar()};d.append(x)}e.append(d)});
+ $('masEq').hidden=S.eqs.length>=6;
+ opciones('cats',Object.entries(MIMICA).map(([k,m])=>[k,m.n,m.c.length+' para actuar']),v=>S.cats.includes(v),v=>{S.cats=S.cats.includes(v)?S.cats.filter(x=>x!==v):[...S.cats,v]});
+ opciones('tiempos',[[45,'45 segundos'],[60,'1 minuto'],[90,'1 minuto y medio'],[120,'2 minutos']],v=>S.t===v,v=>{S.t=v});
+ opciones('metas',[[10,'10 puntos'],[15,'15 puntos'],[25,'25 puntos'],[0,'Sin límite','terminás cuando quieras']],v=>S.meta===v,v=>{S.meta=v});
+}
+$('masEq').onclick=()=>{S.eqs.push('Equipo '+(S.eqs.length+1));guardar();pintarArmar()};
+function mostrar(id){for(const s of['armar','juego','final'])$(s).hidden=s!==id;scrollTo(0,0)}
+$('empezar').onclick=()=>{S.eqs=S.eqs.map((n,i)=>n.trim()||'Equipo '+(i+1));if(!S.cats.length){$('errA').textContent='Elegí al menos una categoría.';return}$('errA').textContent='';
+ S.J={pts:S.eqs.map(()=>0),turno:0,usadas:(S.J&&S.J.usadas)||[]};nueva();S.J.paso=1;guardar();mostrar('juego');pintar()};
+function nueva(){const J=S.J;let todas=S.cats.flatMap(k=>MIMICA[k].c.map((_,i)=>k+i));let libres=todas.filter(x=>!J.usadas.includes(x));if(!libres.length){J.usadas=J.usadas.filter(x=>!todas.includes(x));libres=todas}
+ const x=libres[Math.floor(Math.random()*libres.length)];J.usadas.push(x);J.cual=x;J.pistas=0;J.resta=S.t;J.qid=Math.random().toString(36).slice(2,6)}
+function titulo(x){return MIMICA[x[0]].c[+x.slice(1)]}
+function link(){return new URL('ver/',location.href.split(/[?#]/)[0]).href+'#'+S.J.cual+'.'+S.J.qid}
+function pintarTablero(id){const t=$(id);t.innerHTML='';S.eqs.forEach((n,i)=>{const d=document.createElement('div');d.className='eq'+(i===S.J.turno&&id==='tablero'?' ya':'');d.style.background=COL[i%6];d.innerHTML='<b></b><span>'+S.J.pts[i]+'</span>';d.querySelector('b').textContent=n;t.append(d)})}
+const vale=()=>3-S.J.pistas;
+function pintar(){const J=S.J;pintarTablero('tablero');for(const p of[1,2,3])$('paso'+p).hidden=J.paso!==p;
+ if(J.paso===1){$('turno').textContent='Le toca a '+S.eqs[J.turno];const q=qrcode(0,'M');q.addData(link());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}
+ if(J.paso===2){$('cat2').textContent=S.eqs[J.turno]+' · '+MIMICA[J.cual[0]].n;$('reloj').textContent=J.resta;$('reloj').className='reloj'+(J.resta<=10?' poco':'');
+  const t=titulo(J.cual),pal=t.split(/\s+/).length;let h='';
+  if(J.pistas>=1)h+=`<div class="pista">💡 Tiene <b>${pal} palabra${pal>1?'s':''}</b> y empieza con <b>${t[0].toUpperCase()}</b></div>`;
+  if(J.pistas>=2)h+=`<div class="pista">💡 <span class="letras">${[...t].map((c,i)=>/[\s.,:;!¿?¡'()-]/.test(c)?(c===' '?'&nbsp;&nbsp;':c):(i%2===0?c:'_')).join(' ')}</span></div>`;
+  $('pistas').innerHTML=h;$('vale').textContent='Si adivinan ahora: '+vale()+' punto'+(vale()>1?'s':'');$('pistaB').hidden=J.pistas>=2;$('pistaB').textContent=J.pistas?'💡 Segunda pista (vale 1)':'💡 Pista (vale 2)';$('pausa').textContent=reloj?'Pausa':'Seguir'}
+ if(J.paso===3){$('era').textContent=titulo(J.cual);portada(J.cual);$('res').textContent=J.gano?'¡+'+J.gano+' para '+S.eqs[J.turno]+'!':'¡No salió!'}
+}
+let reloj=null,yaTapa='';
+// Portada: la busca en el catálogo de iTunes (sin cuenta). Si no hay, no se muestra nada.
+function portada(x){const im=$('tapa');if(yaTapa===x)return;yaTapa=x;im.hidden=true;im.removeAttribute('src');if(x[0]==='f')return;
+ const cb='tapa'+Date.now(),sc=document.createElement('script');const tv=x[0]==='s'||(x[0]==='d');
+ window[cb]=r=>{delete window[cb];sc.remove();const t=(r.results||[]).find(z=>z.artworkUrl100);if(t&&S.J&&S.J.cual===x){im.onload=()=>{im.hidden=false};im.src=t.artworkUrl100.replace(/\d+x\d+bb/,'600x600bb')}};
+ sc.src='https://itunes.apple.com/search?country=ar&limit=3&media='+(tv?'tvShow&entity=tvSeason':'movie')+'&term='+encodeURIComponent(titulo(x))+'&callback='+cb;sc.onerror=()=>sc.remove();document.head.append(sc)}
+function arrancar(){parar();reloj=setInterval(()=>{const J=S.J;J.resta--;if(J.resta<=5&&J.resta>0)bip(660,.12);if(J.resta<=0){parar();bip(330,.7);terminar(0);return}guardar();pintar()},1000)}
+function parar(){clearInterval(reloj);reloj=null}
+$('actuar').onclick=()=>{S.J.paso=2;S.J.resta=S.t;guardar();arrancar();pintar()};
+$('otra').onclick=()=>{nueva();guardar();pintar()};
+$('aca').onclick=()=>{const c=$('caja');c.innerHTML='';const p=document.createElement('p');p.style.fontSize='22px';p.textContent='Que los demás se den vuelta. Solo el que actúa mira la pantalla.';const b=document.createElement('button');b.className='am big';b.textContent='Ver qué actuar';
+ b.onclick=()=>{c.innerHTML='';const k=document.createElement('p');k.textContent=MIMICA[S.J.cual[0]].n;const t=document.createElement('div');t.className='era';t.textContent=titulo(S.J.cual);const s=document.createElement('p');s.className='chico';s.style.color='#1b0b3a';s.textContent='Seña para arrancar: '+MIMICA[S.J.cual[0]].s.toLowerCase();const o=document.createElement('button');o.className='am big';o.textContent='Listo, tapar';o.onclick=()=>{$('fondo').hidden=true};c.append(k,t,s,o);setTimeout(()=>{$('fondo').hidden=true},7000)};
+ const v=document.createElement('button');v.textContent='Volver';v.onclick=()=>{$('fondo').hidden=true};c.append(p,b,v);$('fondo').hidden=false};
+$('pistaB').onclick=()=>{S.J.pistas++;guardar();pintar()};
+$('bien').onclick=()=>terminar(vale());
+$('mal').onclick=()=>terminar(0);
+$('pausa').onclick=()=>{reloj?parar():arrancar();pintar()};
+function terminar(p){parar();const J=S.J;J.gano=p;J.pts[J.turno]+=p;J.paso=3;guardar();if(p){festejo();bip(880,.15);setTimeout(()=>bip(1175,.25),160)}pintar();
+ if(S.meta&&J.pts[J.turno]>=S.meta)setTimeout(final,2600)}
+$('sig').onclick=()=>{const J=S.J;J.turno=(J.turno+1)%S.eqs.length;nueva();J.paso=1;guardar();pintar()};
+function final(){parar();const m=Math.max(...S.J.pts),g=S.eqs.filter((_,i)=>S.J.pts[i]===m);$('gano').textContent=g.length>1?'¡Empate! '+g.join(' y '):'¡Ganó '+g[0]+'!';pintarTablero('tablero2');mostrar('final');festejo()}
+$('fin').onclick=()=>{if(confirmar('¿Terminar el juego y ver quién ganó?'))final()};
+function confirmar(t){return window.confirm(t)}
+$('ajustes').onclick=()=>{parar();pintarArmar();mostrar('armar')};
+$('otraVez').onclick=()=>{S.J=null;guardar();pintarArmar();mostrar('armar')};
+let ac;function bip(f,d){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function festejo(){for(let i=0;i<70;i++){const p=document.createElement('i');p.className='papel';p.style.cssText=`left:${Math.random()*100}vw;background:${COL[i%6]};animation-delay:${Math.random()*1.3}s`;document.body.append(p);setTimeout(()=>p.remove(),4600)}}
+if(navigator.wakeLock){const w=()=>document.hidden||navigator.wakeLock.request('screen').catch(()=>{});w();document.addEventListener('visibilitychange',w)}
+pintarArmar();
+if(S.J&&S.J.paso){mostrar('juego');if(S.J.paso===2){S.J.paso=2;arrancar()}pintar()}
+</script></body></html>
