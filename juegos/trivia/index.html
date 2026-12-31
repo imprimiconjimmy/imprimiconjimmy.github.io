@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>¡La sé, la sé! Trivia argentina · Imprimí con Jimmy</title><meta name="robots" content="noindex"><meta name="theme-color" content="#c936c9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="stylesheet" href="../juego.css"><link rel="stylesheet" href="../fiesta.css"></head><body><main><h1>¡La sé, la sé!</h1><div id="app"></div></main>
+<script src="../qrcode.js"></script><script src="../bingo/comun.js"></script><script src="preguntas.js"></script>
+<script>
+window.JUEGO={clave:'trivia',titulo:'¡La sé, la sé! Trivia argentina',minimo:1,
+ pasos:['Abrí esta página en la tele o en la compu.','Elegí los temas y tocá «Crear la partida».','Cada uno escanea el QR con su celu y escribe su nombre.','La pregunta sale en la tele. Respondé en tu celu.','El que contesta bien y más rápido suma más puntos.'],
+ opciones:[{id:'cats',t:'¿Qué temas?',multi:1,def:Object.keys(TRIVIA),items:Object.entries(TRIVIA).map(([k,c])=>[k,c.n,c.p.length+' preguntas'])},
+  {id:'cuantas',t:'¿Cuántas preguntas?',def:15,items:[[10,'10'],[15,'15'],[20,'20'],[30,'30']]},
+  {id:'segs',t:'Segundos para responder',def:20,items:[[12,'12 s','Rapidísimo'],[20,'20 s','Normal'],[35,'35 s','Tranquilo']]}],
+ armar(H,jug,J){const m=J.memo;if(!m.fila||!m.fila.length)m.fila=revolver(H.op.cats);const k=m.fila.shift(),c=TRIVIA[k],p=sinRepetir(H,c.p,x=>x[0]),ops=revolver(p.slice(1));return{cat:c.n,txt:p[0],ops,ok:ops.indexOf(p[1]),dur:H.op.segs}},
+ /* Bien = 500, más hasta 500 por rapidez */
+ puntos(q,resp){const suma={};Object.entries(resp).forEach(([id,r])=>{if(r.o===q.ok)suma[id]=Math.round((500+500*(1-r.ms/(q.dur*1000)))/10)*10});return{ok:[q.ok],suma}},
+ veredicto:(q,R,voto,p)=>p?'¡Bien! Sumaste '+p:(voto===null?'No llegaste. ':'¡Uy, no! ')+'Era «'+q.ops[R.ok[0]]+'»'};
+</script><script src="../fiesta.js"></script></body></html>

@@ -1,0 +1,39 @@
+/* Juegos de fiesta con la tele de "madre" y los celus con QR (trivia, probable, famoso) */
+main{max-width:1240px;margin:auto;padding:16px 14px 50px}
+h2{font:400 26px Shr,serif;margin:20px 0 10px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;max-width:860px;margin:0 auto}
+.op button{border-radius:20px;padding:14px 8px;font-size:19px;background:#ffffff26;color:#fff;box-shadow:none;border:3px solid transparent}
+.op button[aria-pressed=true]{background:#fff;color:#1b0b3a;border-color:#ffd23f;box-shadow:0 5px 0 #ffd23f}
+.op small{display:block;font-size:14px;opacity:.8}
+.fila{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.big{font-size:25px!important;padding:17px 38px!important}
+.tip{max-width:700px;margin:16px auto 0;background:#ffffff1f;border-radius:18px;padding:14px 18px 14px 40px;font-size:18px;text-align:left}.tip li{margin:5px 0}
+.nom{width:min(360px,100%);background:#eee7fa;border:0;padding:14px}
+.err{color:#ffd23f;margin-top:10px;min-height:1.3em}.caja .err{color:#c01f55}
+.sala{display:grid;gap:14px;margin-top:16px}@media(min-width:800px){.sala{grid-template-columns:1fr 1fr}}
+.qr{width:min(320px,64vw);margin:10px auto;display:block}.qr svg{width:100%;height:auto;display:block}
+.cod{font:400 44px Shr,serif;letter-spacing:4px;color:#7b2ff7}
+.lista{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}.lista li{background:#eee7fa;border-radius:20px;padding:6px 14px;font-size:21px}.lista .si{background:#2fd17d;color:#fff}.lista button{font-size:14px;padding:2px 9px;margin-left:6px;box-shadow:none}
+.c0{background:#ffd23f}.c1{background:#3be8d0}.c2{background:#ff9bd2}.c3{background:#b9a6ff}.c4{background:#ffb86b}.c5{background:#9be86b}
+.arriba{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:clamp(17px,1.8vw,24px)}.arriba b{background:#ffffff26;border-radius:30px;padding:6px 18px}
+.txt{font:400 clamp(28px,4.4vw,60px)/1.15 Shr,serif;margin:14px auto;max-width:1100px;overflow-wrap:anywhere}
+.barra{height:14px;border-radius:9px;background:#ffffff26;overflow:hidden;margin:12px 0}.barra i{display:block;height:100%;background:#ffd23f;border-radius:9px}.barra i.poco{background:#ff5c7a}
+.ops{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:14px}.ops.muchas{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.o{border-radius:22px;color:#1b0b3a;padding:16px 14px;font-size:clamp(20px,2.7vw,36px);line-height:1.15;box-shadow:0 6px 0 #0003;position:relative;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;gap:10px;min-height:70px}
+.muchas .o{font-size:clamp(20px,2.2vw,30px)}
+.o.apagada{opacity:.35}.o.ok{outline:6px solid #fff;transform:scale(1.03);z-index:1}.o em{font:400 1em Shr,serif;background:#fff;border-radius:30px;padding:2px 14px}
+.cuenta{font:400 clamp(90px,20vw,220px)/1 Shr,serif}
+.tablero{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:16px 0}
+.eq{border-radius:18px;padding:8px 6px;color:#1b0b3a;box-shadow:0 5px 0 #0003}.eq b{display:block;font-size:19px;overflow-wrap:anywhere}.eq span{font:400 34px/1.1 Shr,serif}.eq small{display:block;font-size:16px;min-height:1.2em}.eq.yo{outline:4px dashed #fff}
+.podio{font:400 clamp(34px,8vw,80px)/1.1 Shr,serif;margin:16px 0}
+.premio{max-width:760px;margin:14px auto;font-size:22px}
+.pistas{list-style:none;padding:0;display:grid;gap:9px;text-align:left}.pistas li{background:#fff;color:#1b0b3a;border-radius:16px;padding:10px 16px;font-size:clamp(18px,2.1vw,28px)}
+.fam{display:grid;gap:18px;align-items:center;margin-top:10px}@media(min-width:760px){.fam.cf{grid-template-columns:minmax(220px,30%) 1fr}}
+.foto{border-radius:24px;overflow:hidden;background:#fff3;max-width:360px;margin:auto;box-shadow:0 10px 26px #0005}.foto img{display:block;width:100%;max-height:46vh;object-fit:cover;object-position:50% 20%;transition:filter 1.5s}
+.adulto{display:inline-block;background:#c01f55;color:#fff;border-radius:30px;padding:4px 14px;font-size:17px}
+.sale{animation:sale .45s cubic-bezier(.2,1.6,.4,1)}@keyframes sale{from{transform:scale(.6);opacity:0}}
+#cel{max-width:560px;margin:auto}#cel .txt{font-size:clamp(23px,6.4vw,34px);margin:12px 0}#cel .ops{grid-template-columns:1fr}#cel .ops.muchas{grid-template-columns:1fr 1fr}#cel .o{width:100%;border:0;font-size:23px;min-height:64px;padding:12px}#cel .cuenta{font-size:110px}.ico{font-size:66px;line-height:1.1}
+.lista li{color:#1b0b3a}.lista .si{color:#06331c}
+body.jugando h1{display:none}
+.ops.seis{grid-template-columns:repeat(3,1fr)}#cel .ops.seis{grid-template-columns:1fr 1fr}#cel .ops.seis .o{font-size:20px}
+#cel .pistas{margin-top:16px}

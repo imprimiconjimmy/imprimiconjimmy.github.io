@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>¿Quién es más probable que…? · Imprimí con Jimmy</title><meta name="robots" content="noindex"><meta name="theme-color" content="#c936c9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="stylesheet" href="../juego.css"><link rel="stylesheet" href="../fiesta.css"></head><body><main><h1>¿Quién es más probable que…?</h1><div id="app"></div></main>
+<script src="../qrcode.js"></script><script src="../bingo/comun.js"></script><script src="frases.js"></script>
+<script>
+window.JUEGO={clave:'probable',titulo:'¿Quién es más probable que…?',minimo:2,sinCelu:1,adulto:op=>(op.packs||[]).some(k=>PROBABLE[k]&&PROBABLE[k].adulto),
+ pasos:['Abrí esta página en la tele o en la compu.','Elegí las preguntas y tocá «Crear la partida».','Cada uno escanea el QR con su celu y escribe su nombre.','La frase sale en la tele. Votá a alguien desde tu celu: el voto es secreto.','Si votaste igual que la mayoría, sumás 1 punto.'],
+ opciones:[{id:'packs',t:'¿Qué preguntas?',multi:1,def:['fiesta','clasicas'],items:Object.entries(PROBABLE).map(([k,c])=>[k,c.n,c.p.length+' preguntas'+(c.adulto?' · solo adultos':''),c.adulto])},
+  {id:'cuantas',t:'¿Cuántas rondas?',def:15,items:[[10,'10'],[15,'15'],[20,'20'],[30,'30']]},
+  {id:'segs',t:'Segundos para votar',def:30,items:[[20,'20 s'],[30,'30 s'],[60,'60 s']]}],
+ armar(H,jug,J){const m=J.memo;if(!m.fila||!m.fila.length)m.fila=revolver(H.op.packs);const k=m.fila.shift(),c=PROBABLE[k],p=sinRepetir(H,c.p,x=>k+':'+x);return{cat:c.n,txt:'¿Quién es más probable que '+p+'?',ops:jug.map(j=>j.n),ids:jug.map(j=>j.id),dur:H.op.segs}},
+ puntos(q,resp,conteo){const max=Math.max(0,...conteo),ok=max?conteo.map((c,i)=>c===max?i:-1).filter(i=>i>=0):[],suma={};if(ok.length&&ok.length<=2)Object.entries(resp).forEach(([id,r])=>{if(ok.includes(r.o))suma[id]=1});
+  const n=ok.map(i=>q.ops[i]);return{ok,suma,nota:!max?'Nadie votó. ¡Qué callados!':ok.length>2?'¡Empate múltiple! Nadie suma.':(ok.length>1?'¡Empate entre ':'¡El grupo eligió a ')+n.join(' y ')+'!'}},
+ icono:(q,R)=>R.ok.some(i=>q.ids?q.ids[i]===yo:q.ops[i]===$('yoN').textContent)?'👑':'🗳️',
+ veredicto(q,R,voto,p){const n=R.ok.map(i=>q.ops[i]);if(!n.length)return'Nadie votó esta vez';const yoFui=n.includes($('yoN').textContent);return(yoFui?'¡Te eligieron a vos!':n.length>2?'Empate múltiple':'Eligieron a '+n.join(' y '))+(p?' Sumás 1 punto.':'')},
+ premios(J,jug){const v={};J.hist.forEach(x=>{if(x.ids)x.conteo.forEach((c,i)=>v[x.ids[i]]=(v[x.ids[i]]||0)+c)});const nom=id=>(jug.find(j=>j.id===id)||{}).n||'Alguien',o=Object.entries(v).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);if(!o.length)return[];
+  const l=o.filter(x=>x[1]===o[0][1]),r=['👑 Con más votos en toda la noche: '+l.map(x=>nom(x[0])).join(' y ')+' ('+o[0][1]+(o[0][1]===1?' voto).':' votos).')];
+  const s=J.hist.filter(x=>x.ids&&x.ok.length===1).sort((a,b)=>Math.max(...b.conteo)-Math.max(...a.conteo))[0];if(s)r.push('🎯 En lo que más coincidieron: '+s.n+' ¡'+nom(s.ok[0])+'!');return r}};
+</script><script src="../fiesta.js"></script></body></html>

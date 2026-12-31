@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Descubrí al famoso · Imprimí con Jimmy</title><meta name="robots" content="noindex"><meta name="theme-color" content="#c936c9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="stylesheet" href="../juego.css"><link rel="stylesheet" href="../fiesta.css"></head><body><main><h1>Descubrí al famoso</h1><div id="app"></div></main>
+<script src="../qrcode.js"></script><script src="../bingo/comun.js"></script><script src="famosos.js"></script>
+<script>
+const FOTOS={};
+async function fotoDe(f){if(FOTOS[f[0]])return FOTOS[f[0]];try{const r=await fetch('https://es.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent((f[3]||f[0]).replace(/ /g,'_')));const j=await r.json();const u=j.type==='standard'&&j.thumbnail&&j.thumbnail.source;return u?FOTOS[f[0]]=u:null}catch(e){return null}}
+const VALE=[1000,800,600,400,200];
+window.JUEGO={clave:'famoso',titulo:'Descubrí al famoso',minimo:1,
+ pasos:['Abrí esta página en la tele o en la compu.','Elegí los famosos y tocá «Crear la partida».','Cada uno escanea el QR con su celu y escribe su nombre.','En la tele van apareciendo 5 pistas y una foto borrosa.','Tocá el nombre en tu celu apenas lo descubras. ¡Hay una sola chance!','Con la primera pista vale 1000 puntos y con la última, 200.'],
+ opciones:[{id:'grupos',t:'¿Qué famosos?',multi:1,def:Object.keys(GRUPOS),items:Object.entries(GRUPOS).map(([k,n])=>[k,n,FAMOSOS.filter(f=>f[1]===k).length+' famosos'])},
+  {id:'cuantas',t:'¿Cuántos por partida?',def:10,items:[[6,'6'],[10,'10'],[15,'15'],[20,'20']]},
+  {id:'cada',t:'Segundos por pista',def:9,items:[[6,'6 s','Rapidísimo'],[9,'9 s','Normal'],[14,'14 s','Tranquilo']]}],
+ armar(H,jug,J){const f=sinRepetir(H,FAMOSOS.filter(x=>H.op.grupos.includes(x[1])),x=>x[0]);const otros=[...revolver(FAMOSOS.filter(x=>x!==f&&x[1]===f[1]&&x[2]===f[2])),...revolver(FAMOSOS.filter(x=>x!==f&&x[1]!==f[1]&&x[2]===f[2]))].slice(0,5),ops=revolver([f,...otros].map(x=>x[0]));
+  return{cat:GRUPOS[f[1]],txt:'¿Quién es?',ops,ok:ops.indexOf(f[0]),pasos:f[4],cada:H.op.cada,dur:H.op.cada*5+5,foto:()=>fotoDe(f)}},
+ puntos(q,resp){const suma={};Object.entries(resp).forEach(([id,r])=>{if(r.o===q.ok)suma[id]=VALE[Math.min(4,Math.floor(r.ms/1000/q.cada))]});return{ok:[q.ok],suma}},
+ veredicto:(q,R,voto,p)=>p?'¡Lo descubriste! Sumaste '+p:(voto===null?'Te quedaste sin elegir. ':'¡No era! ')+'Era '+q.ops[R.ok[0]]};
+</script><script src="../fiesta.js"></script></body></html>
