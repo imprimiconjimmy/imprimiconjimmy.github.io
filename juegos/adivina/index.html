@@ -41,6 +41,7 @@ input.nom{font:24px Fre,sans-serif;border:0;border-radius:16px;padding:14px;widt
 <h2>1. ¿Qué música?</h2><div class="op" id="listas"></div>
 <h2>2. ¿Cuántas vueltas?</h2><div class="op" id="cuantas"></div>
 <h2>3. Segundos por desafío</h2><div class="op" id="segs"></div>
+<h2>4. Tu número de compra</h2><p style="margin-bottom:10px">Está abajo de cada hoja del PDF: «Compra N.º…»</p><input class="nom" id="codigo" inputmode="numeric" maxlength="24" autocomplete="off" placeholder="Número de compra" aria-label="Número de compra">
 <div class="fila" style="margin-top:24px"><button class="am big" id="crear">Crear la partida</button></div><p class="err" id="errA"></p>
 </section>
 
@@ -124,7 +125,8 @@ function publico(){const J=H.J;if(!J)return{fase:'sala',jug:(H.jug||[]).map(j=>(
  return e}
 let subiendo=false,otraVez=false;
 async function subir(limpiar){if(!H.sala)return;if(subiendo){otraVez=true;return}subiendo=true;try{await servidor({accion:'adv_poner',sala:H.sala,est:JSON.stringify(publico()),limpiar:!!limpiar})}finally{subiendo=false;if(otraVez){otraVez=false;subir()}}}
-$('crear').onclick=async()=>{$('crear').disabled=true;$('errA').textContent='Creando…';const r=await servidor({accion:'adv_crear',est:'{"fase":"sala","jug":[],"pts":{}}'});$('crear').disabled=false;
+$('codigo').value=guardado('adivina-codigo')||'';
+$('crear').onclick=async()=>{const cod=$('codigo').value.replace(/\D/g,'');if(cod.length<6){$('errA').textContent='Escribí tu número de compra completo, sin letras.';$('codigo').focus();return}$('crear').disabled=true;$('errA').textContent='Creando…';const r=await servidor({accion:'adv_crear',codigo:cod,est:'{"fase":"sala","jug":[],"pts":{}}'});if(r.ok)guardar('adivina-codigo',cod);$('crear').disabled=false;
  if(!r.ok){$('errA').textContent=r.error||'No pudimos crear la partida.';return}$('errA').textContent='';H.sala=r.sala;H.jug=[];delete H.J;guardarH();irSala()};
 function irSala(){mostrar('sala');$('cod').textContent=H.sala;const q=qrcode(0,'M');q.addData(linkSala());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});pintarSala();escuchar()}
 $('mandar').onclick=async()=>{try{if(navigator.share)await navigator.share({text:'¡Sumate a Adiviná la canción! '+linkSala()});else{await navigator.clipboard.writeText(linkSala());$('mandar').textContent='¡Link copiado!'}}catch(e){}};
