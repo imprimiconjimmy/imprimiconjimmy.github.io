@@ -986,6 +986,22 @@
    "img": "img/ml/kit-noche/1.jpg"
   },
   {
+   "id": "juego-kit-dibujo",
+   "item": "MLA2459924015",
+   "nombre": "Kit actuá y dibujá: Mímica + Dibujá y adiviná (juegos en pantalla)",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/kit-dibujo/1.jpg"
+  },
+  {
+   "id": "juego-kit-trivia",
+   "item": "MLA2459988355",
+   "nombre": "Kit trivia y votos: Trivia + ¿Quién es más probable? (juegos en pantalla)",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/kit-trivia/1.jpg"
+  },
+  {
    "id": "planilla-cuentas-27",
    "item": "MLA4408152518",
    "nombre": "Mis cuentas 2027",
