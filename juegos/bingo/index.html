@@ -37,7 +37,7 @@ function pedirCodigo(){
   const i=el('input',{inputMode:'numeric',maxLength:24,autocomplete:'off',value:guardado('bingo_codigo')||'',ariaLabel:'Número de compra'}),er=el('p',{className:'error'}),ok=el('button',{className:'am',textContent:'Entrar'});
   const ir=async()=>{const c=i.value.replace(/\D/g,'');if(c.length<6){er.textContent='Escribí el número completo, sin letras.';return}ok.disabled=true;er.textContent='Un segundo…';const r=await servidor({accion:'abrir',codigo:c});ok.disabled=false;
     if(r.error){er.textContent=r.error;return}guardar('bingo_codigo',c);elegir(r,c)};
-  ok.onclick=ir;i.onkeydown=e=>e.key==='Enter'&&ir();modal(el('h2',{textContent:'Tu número de compra'}),el('p',{textContent:'Está abajo de cada hoja del PDF: «Compra N.º…»',style:'margin:8px 0'}),i,er,ok);
+  ok.onclick=ir;i.onkeydown=e=>{if(e.key==='Enter')ir()};modal(el('h2',{textContent:'Tu número de compra'}),el('p',{textContent:'Está abajo de cada hoja del PDF: «Compra N.º…»',style:'margin:8px 0'}),i,er,ok);
 }
 function elegir(r,c){
   if(r.lista){recibir(r,c);return}
@@ -75,7 +75,7 @@ $('revisar').onclick=()=>{
   const ir=()=>{const n=+i.value;if(!(n>=1&&n<=999)){er.textContent='Escribí el número que aparece en su cartón.';return}
     const c=carton(P.sala,n,P.canciones.length,P.casillas),m=c.map(x=>P.sacadas.includes(x)),f=m.filter(x=>!x).length,l=lineas(m);r.replaceChildren(...c.map((x,k)=>el('div',{className:m[k]?'s':'',textContent:P.canciones[x][0]})));
     er.style.cssText='font-size:23px;color:'+(f?'#1b0b3a':'#17826f');er.textContent=f?`${l?`Tiene ${l===1?'una línea':l+' líneas'}. `:''}Para el bingo le ${f===1?'falta 1':'faltan '+f}.`:'¡BINGO! Ganó de verdad.';if(!f)festejo()};
-  ok.onclick=ir;i.onkeydown=e=>e.key==='Enter'&&ir();modal(el('h2',{textContent:'¿Qué número de cartón tiene?'}),el('div',{style:'margin-top:10px'},i),er,r,ok,el('button',{textContent:'Seguir jugando',onclick:cerrar}));
+  ok.onclick=ir;i.onkeydown=e=>{if(e.key==='Enter')ir()};modal(el('h2',{textContent:'¿Qué número de cartón tiene?'}),el('div',{style:'margin-top:10px'},i),er,r,ok,el('button',{textContent:'Seguir jugando',onclick:cerrar}));
 };
 $('otra').onclick=()=>modal(el('h2',{textContent:'¿Empezamos otra?'}),el('p',{style:'margin:8px 0',textContent:'Se borran las canciones que ya sonaron. No hace falta volver a escanear: cada uno toca «Cartón nuevo» en su celu.'}),el('button',{className:'am',textContent:'Sí, partida nueva',async onclick(){
   if(P.codigo){this.disabled=true;const r=await servidor({accion:'reiniciar',sala:P.sala});if(r.cerrada){terminada();return}if(r.error){alerta(r.error);return}}P.sacadas=[];P.visto=false;recordar();cerrar();pintar()}}),el('button',{textContent:'No, seguir',onclick:cerrar}));
