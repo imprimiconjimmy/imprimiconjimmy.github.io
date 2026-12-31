@@ -20,14 +20,14 @@ function pintar(cv, d, tope) { // tope: cuántos puntos mostrar (para ir dibujá
 }
 /* Muestra un dibujo que va llegando de a pedazos, como si se dibujara ahí mismo. */
 function enVivo(cv, ms) {
-  let d = '', n = 0, tot = 0, paso = 1, anda = false;
-  const cuadro = () => { n = Math.min(tot, n + paso); pintar(cv, d, n); if (n < tot) requestAnimationFrame(cuadro); else anda = false; };
+  let d = '', n = 0, tot = 0, paso = 1, anda = false, ult = 0; // paso: puntos por milisegundo
+  const cuadro = t => { n = Math.min(tot, n + paso * Math.min(400, Math.max(1, t - (ult || t - 16)))); ult = t; pintar(cv, d, n); if (n < tot) requestAnimationFrame(cuadro); else { anda = false; ult = 0; } };
   pintar(cv, '');
   return { poner(nuevo) {
     if (nuevo === d) return;
     let i = 0; while (i < d.length && d[i] === nuevo[i]) i++;
     if (i < d.length) n = Math.min(n, puntos(d.slice(0, i)));
-    d = nuevo; tot = puntos(d); n = Math.min(n, tot); paso = Math.max(.4, (tot - n) / (ms / 16));
+    d = nuevo; tot = puntos(d); n = Math.min(n, tot); paso = Math.max(.025, (tot - n) / ms);
     if (!anda) { anda = true; requestAnimationFrame(cuadro); }
   } };
 }

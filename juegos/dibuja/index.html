@@ -3,13 +3,15 @@
 <script>
 const TITULO = 'Dibujá y adiviná';
 if (esCelular) {
-  let cx, hoja, enviado = 0, timer = null;
+  let cx, hoja, enviado = 0, timer = null, finTurno = 0;
   const mio = {}; // lo que este celu hizo en el turno: se manda siempre completo
   const mandar = ya => { clearTimeout(timer); const falta = 700 - (Date.now() - enviado); if (ya || falta <= 0) { enviado = Date.now(); if (hoja && mio.on) mio.d = hoja.texto(); cx.decir(Object.assign({}, mio)); } else timer = setTimeout(() => mandar(true), falta); };
   const turno = r => { if (mio.r !== r) { Object.keys(mio).forEach(k => delete mio[k]); mio.r = r; hoja = null; } };
   cx = celular({
     titulo: TITULO,
-    clave: (e, yo) => e.fase + '-' + e.r + '-' + (e.de === yo),
+    // Para quien dibuja la pantalla no se rearma cuando arranca el reloj: así no se corta el trazo.
+    clave: (e, yo) => e.de === yo && (e.fase === 'elige' || e.fase === 'dibuja') ? 'mio-' + e.r : e.fase + '-' + e.r,
+    retocar(z, e) { if (e.fase === 'dibuja') finTurno = e.fin; },
     falta: (e, sec, yo) => e.fase === 'elige' && e.de === yo && (!sec || sec.r !== e.r),
     pintar(z, e, sec, yo) {
       if (e.fase === 'sala') { z.append(el('h1', '', TITULO), el('p', 'turno', '¡Ya estás adentro!'), el('p', '', 'Mirá la pantalla grande. El juego arranca cuando estén todos.')); return; }
@@ -36,7 +38,7 @@ if (esCelular) {
     }
     const ba = el('div', 'barra'), rl = el('span', 'reloj'), ho = el('div'), f = el('div', 'fila'); ba.append(el('b', '', sec.ops[mio.p || 0]), rl); z.append(ba, ho);
     mio.on = 1; const antes = mio.d; hoja = tablero(ho, () => mandar()); if (antes) hoja.cargar(antes);
-    const local = ahora() + e.seg * 1000; relojear(rl, () => e.fase === 'dibuja' ? e.fin : local);
+    finTurno = e.fase === 'dibuja' ? e.fin : ahora() + e.seg * 1000; relojear(rl, () => finTurno);
     f.append(boton('🙌 Lo dijeron en voz alta', 'tu', () => {
       const q = el('div', 'fondo'), c = el('div', 'caja'); c.append(el('p', '', '¿Quién lo adivinó?')); e.jug.filter(j => j.id !== e.de).forEach(j => c.append(boton(j.n, 'c' + e.jug.indexOf(j) % 6 + ' tu', () => { mio.gano = j.id; mandar(true); q.remove(); })));
       c.append(boton('Volver', '', () => q.remove())); q.append(c); document.body.append(q);
