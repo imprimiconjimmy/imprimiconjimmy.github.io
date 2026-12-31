@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dibujá y adiviná · Imprimí con Jimmy</title><meta name="robots" content="noindex"><meta name="theme-color" content="#c936c9"><link rel="stylesheet" href="../juego.css"><link rel="stylesheet" href="../dibujo.css"></head><body><main></main>
+<script src="../qrcode.js"></script><script src="../bingo/comun.js"></script><script src="../dibujo.js"></script><script src="palabras.js"></script>
+<script>
+const TITULO = 'Dibujá y adiviná';
+if (esCelular) {
+  let cx, hoja, enviado = 0, timer = null;
+  const mio = {}; // lo que este celu hizo en el turno: se manda siempre completo
+  const mandar = ya => { clearTimeout(timer); const falta = 700 - (Date.now() - enviado); if (ya || falta <= 0) { enviado = Date.now(); if (hoja && mio.on) mio.d = hoja.texto(); cx.decir(Object.assign({}, mio)); } else timer = setTimeout(() => mandar(true), falta); };
+  const turno = r => { if (mio.r !== r) { Object.keys(mio).forEach(k => delete mio[k]); mio.r = r; hoja = null; } };
+  cx = celular({
+    titulo: TITULO,
+    clave: (e, yo) => e.fase + '-' + e.r + '-' + (e.de === yo),
+    falta: (e, sec, yo) => e.fase === 'elige' && e.de === yo && (!sec || sec.r !== e.r),
+    pintar(z, e, sec, yo) {
+      if (e.fase === 'sala') { z.append(el('h1', '', TITULO), el('p', 'turno', '¡Ya estás adentro!'), el('p', '', 'Mirá la pantalla grande. El juego arranca cuando estén todos.')); return; }
+      const J = { jug: e.jug, pts: e.pts }, tab = puntaje(J, yo, e.fase === 'fin' ? null : e.de); turno(e.r);
+      if (e.fase === 'fin') { z.append(el('p', 'turno', ganadores(J)), tab); return; }
+      if (e.fase === 'res') { z.append(el('p', 'turno', e.gano ? (e.gano === yo ? '¡La adivinaste vos! +2' : '¡La adivinó ' + nombre(J, e.gano) + '!') : '¡No salió!'), el('p', '', 'Era:'), el('div', 'era', e.pal), tab, el('p', '', 'Ahora viene el turno siguiente…')); return; }
+      if (e.de === yo && sec && sec.r === e.r) return dibujar(z, e, sec, J, tab);
+      if (e.fase === 'elige') { z.append(el('p', 'turno', 'Va a dibujar ' + nombre(J, e.de)), el('p', '', 'Preparate para adivinar.'), tab); return; }
+      const ba = el('div', 'barra'), rl = el('span', 'reloj'), c = el('div', 'caja'), n = el('input', 'nom'), l = el('ul', 'lista'), f = el('div', 'fila');
+      ba.append(el('span', '', 'Dibuja ' + nombre(J, e.de)), rl); n.placeholder = '¿Qué es?'; n.maxLength = 40; n.autocomplete = 'off'; n.setAttribute('aria-label', 'Tu respuesta');
+      const ver = () => l.replaceChildren(...(mio.g || []).slice().reverse().map(x => el('li', '', x)));
+      const b = boton('¡Es eso!', 'am big', () => { const t = n.value.trim(); if (!t) return; mio.g = (mio.g || []).concat(t).slice(-12); n.value = ''; n.focus(); ver(); mandar(true); });
+      n.onkeydown = ev => { if (ev.key === 'Enter') b.click(); }; f.append(b); c.append(n, f, l); ver();
+      z.append(ba, c, el('p', 'ch', 'Mirá el dibujo en la pantalla grande. Probá todas las veces que quieras.'), tab); relojear(rl, () => e.fin); setTimeout(() => n.focus(), 50);
+    }
+  });
+  function dibujar(z, e, sec, J, tab) {
+    z.replaceChildren();
+    if (!mio.on && e.fase === 'elige') {
+      let i = mio.p || 0; const p = el('div', 'era', sec.ops[i]), f = el('div', 'fila');
+      const otra = boton('Cambiar palabra', '', () => { i = (i + 1) % sec.ops.length; p.textContent = sec.ops[i]; });
+      f.append(boton('¡Empezar a dibujar!', 'am big', () => { mio.on = 1; mio.p = i; bip(700, .1); mandar(true); dibujar(z, e, sec, J, tab); }), otra);
+      z.append(el('p', 'turno', '¡Te toca dibujar!'), el('p', '', 'Que nadie mire. Tenés que dibujar:'), p, f, el('p', 'ch', 'No vale escribir letras ni números.'), tab); return;
+    }
+    const ba = el('div', 'barra'), rl = el('span', 'reloj'), ho = el('div'), f = el('div', 'fila'); ba.append(el('b', '', sec.ops[mio.p || 0]), rl); z.append(ba, ho);
+    mio.on = 1; const antes = mio.d; hoja = tablero(ho, () => mandar()); if (antes) hoja.cargar(antes);
+    const local = ahora() + e.seg * 1000; relojear(rl, () => e.fase === 'dibuja' ? e.fin : local);
+    f.append(boton('🙌 Lo dijeron en voz alta', 'tu', () => {
+      const q = el('div', 'fondo'), c = el('div', 'caja'); c.append(el('p', '', '¿Quién lo adivinó?')); e.jug.filter(j => j.id !== e.de).forEach(j => c.append(boton(j.n, 'c' + e.jug.indexOf(j) % 6 + ' tu', () => { mio.gano = j.id; mandar(true); q.remove(); })));
+      c.append(boton('Volver', '', () => q.remove())); q.append(c); document.body.append(q);
+    })); z.append(f);
+  }
+} else {
+  const P = pantallaPrincipal({
+    juego: 'dibuja', titulo: TITULO, min: 2, max: 16,
+    pasos: ['Dejá esta pantalla en la tele o la compu.', 'Cada uno escanea el QR con su celu y pone su nombre.', 'Al que le toca le sale una palabra secreta y la dibuja con el dedo.', 'El dibujo se ve acá. Los demás escriben en su celu qué es, o lo gritan.', 'El que adivina gana 2 puntos y el que dibujó gana 1.'],
+    ajustes: [
+      { k: 'cats', t: '¿Qué se dibuja?', multi: true, def: ['facil', 'arg', 'fin'], ops: Object.keys(PALABRAS).map(k => [k, PALABRAS[k].n, PALABRAS[k].c.length + ' palabras']) },
+      { k: 'seg', t: 'Tiempo para dibujar', def: 90, ops: [[60, '1 minuto'], [90, '1 minuto y medio'], [120, '2 minutos']] },
+      { k: 'vueltas', t: '¿Cuántas veces dibuja cada uno?', def: 2, ops: [[1, '1 vez'], [2, '2 veces'], [3, '3 veces'], [5, '5 veces']] }],
+    rapido: J => J.fase === 'dibuja',
+    publico: J => ({ fase: J.fase, r: J.r, jug: J.jug, pts: J.pts, de: J.de, fin: J.fin, seg: P.H.ops.seg, pal: J.fase === 'res' ? J.pal : undefined, gano: J.gano }),
+    secretos: J => J.fase === 'elige' ? { [J.de]: { r: J.r, ops: J.ops } } : {},
+    empezar(H, jug) { const J = { jug, pts: {}, cola: jug.map(j => j.id), vuelta: 1, r: Date.now() % 1e6 }; turnoNuevo(J); return J; },
+    entro(j) { const J = P.H.J; if (J.fase === 'fin') return; const x = J.jug.find(y => y.id === j.id); if (!x) { J.jug.push(j); J.cola.push(j.id); } P.cambio(); },
+    salio(id) { const J = P.H.J; J.jug = J.jug.filter(j => j.id !== id); J.cola = J.cola.filter(x => x !== id); if (J.jug.length < 2) J.fase = 'fin'; else if (J.de === id && J.fase !== 'res') turnoNuevo(J); P.cambio(true); },
+    llego(id, m, t) {
+      const J = P.H.J; if (m.r !== J.r) return;
+      if (id === J.de) {
+        if (m.on && J.fase === 'elige') { J.pal = J.ops[m.p] || J.ops[0]; J.fase = 'dibuja'; J.fin = ahora() + P.H.ops.seg * 1000; J.mal = []; J.d = m.d || ''; bip(880, .15); P.cambio(); if (m.gano) gana(m.gano); return; }
+        if (J.fase !== 'dibuja') return; J.d = m.d || ''; if (vivo) vivo.poner(J.d); if (m.gano) gana(m.gano);
+      } else if (J.fase === 'dibuja' && m.g) {
+        const ya = J.vistas[id] || []; J.vistas[id] = m.g;
+        if (m.g.some(x => parecida(x, J.pal))) return gana(id);
+        m.g.filter(x => !ya.includes(x)).forEach(x => { J.mal.push(nombre(J, id) + ': ' + x); bip(300, .05); }); J.mal = J.mal.slice(-14); globos();
+      }
+    },
+    pintar: (z, H) => pantalla(z, H)
+  });
+  let vivo = null, glo = null, cuenta = null;
+  function turnoNuevo(J) {
+    if (!J.cola.length) { if (J.vuelta >= P.H.ops.vueltas) { J.fase = 'fin'; return; } J.vuelta++; J.cola = J.jug.map(j => j.id); }
+    J.de = J.cola.shift(); J.r++; J.fase = 'elige'; J.gano = null; J.d = ''; J.mal = []; J.vistas = {}; J.ops = [];
+    const H = P ? P.H : null, us = H.usadas = H.usadas || [], todas = H.ops.cats.filter(k => PALABRAS[k]).flatMap(k => PALABRAS[k].c);
+    for (let i = 0; i < 3; i++) { let l = todas.filter(p => !us.includes(p)); if (!l.length) { us.length = 0; l = todas.filter(p => !J.ops.includes(p)); } const p = l[Math.floor(Math.random() * l.length)]; J.ops.push(p); us.push(p); }
+  }
+  function gana(id) { const J = P.H.J; if (J.fase !== 'dibuja' || !J.jug.some(j => j.id === id)) return; J.gano = id; J.pts[id] = (J.pts[id] || 0) + 2; J.pts[J.de] = (J.pts[J.de] || 0) + 1; J.fase = 'res'; bip(880, .15); setTimeout(() => bip(1175, .3), 160); festejo(); P.cambio(); }
+  function noSalio() { const J = P.H.J; if (J.fase !== 'dibuja') return; J.fase = 'res'; bip(330, .6); P.cambio(); }
+  function seguir() { clearInterval(cuenta); const J = P.H.J; if (J.fase === 'fin') return; turnoNuevo(J); if (J.fase === 'fin') festejo(); P.cambio(true); }
+  const globos = () => { if (glo) glo.replaceChildren(...P.H.J.mal.slice().reverse().map(x => el('span', '', x))); };
+  function pista(J) { const q = (J.fin - ahora()) / 1000 < P.H.ops.seg / 2; return [...J.pal].map((c, i) => c === ' ' ? '  ' : q && i === 0 ? c.toUpperCase() : '_').join(' '); }
+  function pantalla(z, H) {
+    const J = H.J; clearInterval(cuenta); vivo = glo = null;
+    const tab = puntaje(J, null, J.fase === 'fin' ? null : J.de); tab.querySelectorAll('.eq').forEach(d => { d.style.cursor = 'pointer'; d.title = 'Tocá para sacarlo del juego'; d.onclick = () => { if (J.fase !== 'fin' && confirm('¿Sacar a ' + nombre(J, d.dataset.id) + ' del juego?')) P.quitar(d.dataset.id); }; });
+    const terminar = boton('Terminar el juego', 'li', () => { if (confirm('¿Terminar y ver quién ganó?')) { J.fase = 'fin'; festejo(); P.cambio(); } });
+    if (J.fase === 'fin') { const f = el('div', 'fila'); f.append(boton('Jugar otra vez', 'am big', () => P.sala()), boton('Partida nueva', 'li', () => P.nueva())); z.append(el('h1', '', '¡Terminó!'), el('p', 'turno', ganadores(J)), tab, f); return; }
+    z.append(tab);
+    if (J.fase === 'elige') { z.append(el('p', 'ch', 'Vuelta ' + J.vuelta + ' de ' + H.ops.vueltas), el('p', 'turno', '✏️ Le toca dibujar a ' + nombre(J, J.de)), el('p', 'era', 'Mirá tu celu: ahí está tu palabra')); z.append(el('p', '', 'El reloj arranca cuando toque «¡Empezar a dibujar!».'), P.pie(boton('Saltear turno', 'li', seguir), terminar)); return; }
+    const dos = el('div', 'dos'), cv = el('canvas', 'hoja'), la = el('div'); cv.width = cv.height = 900; dos.append(cv, la); z.append(dos);
+    if (J.fase === 'dibuja') {
+      vivo = enVivo(cv, 1300); vivo.poner(J.d); const rl = el('div', 'reloj'), pi = el('div', 'letras', pista(J)); glo = el('div', 'globos'); globos();
+      const f = el('div', 'fila'); f.append(boton('🙌 Lo dijeron en voz alta', 'tu', () => { f.replaceChildren(el('span', '', '¿Quién?'), ...J.jug.filter(j => j.id !== J.de).map(j => boton(j.n, 'c' + J.jug.indexOf(j) % 6, () => gana(j.id)))); }));
+      la.append(el('p', '', 'Dibuja ' + nombre(J, J.de)), rl, pi, f, glo); let cerrando = false;
+      relojear(rl, () => J.fin, () => { if (!cerrando) { cerrando = true; setTimeout(noSalio, 2500); } }); // 2,5 s para lo que esté llegando
+      cuenta = setInterval(() => { pi.textContent = pista(J); }, 1000);
+    } else {
+      pintar(cv, J.d); let q = 9; const f = el('div', 'fila'), b = boton('', 'am big', seguir), pa = boton('Pausa', 'li', () => { clearInterval(cuenta); b.textContent = 'Siguiente ➜'; pa.remove(); });
+      b.textContent = 'Siguiente (' + q + ')'; cuenta = setInterval(() => { q--; b.textContent = 'Siguiente (' + q + ')'; if (q <= 0) seguir(); }, 1000); f.append(b, pa);
+      la.append(el('p', 'turno', J.gano ? '¡La adivinó ' + nombre(J, J.gano) + '!' : '¡No salió!'), el('p', '', 'Era:'), el('div', 'era', J.pal), el('p', '', J.gano ? '+2 para ' + nombre(J, J.gano) + ' y +1 para ' + nombre(J, J.de) : 'Nadie suma en este turno.'), f);
+    }
+    z.append(P.pie(terminar));
+  }
+  P.listo();
+}
+</script></body></html>

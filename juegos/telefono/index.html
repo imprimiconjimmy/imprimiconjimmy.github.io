@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Teléfono descompuesto dibujado · Imprimí con Jimmy</title><meta name="robots" content="noindex"><meta name="theme-color" content="#c936c9"><link rel="stylesheet" href="../juego.css"><link rel="stylesheet" href="../dibujo.css">
+<style>.cadena{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}.cadena div{background:#fff;color:#1b0b3a;border-radius:14px;padding:8px;width:170px;font-size:15px;overflow-wrap:anywhere}.cadena canvas{width:100%;display:block}.cadena small{display:block;color:#7b2ff7}</style></head><body><main></main>
+<script src="../qrcode.js"></script><script src="../bingo/comun.js"></script><script src="../dibujo.js"></script><script src="frases.js"></script>
+<script>
+const TITULO = 'Teléfono descompuesto dibujado';
+/* J: r = número de paso (cambia siempre), s = paso dentro de la ronda, cad[k] = cadena k: [{id,t:'f'|'d',c}]. En el paso s, el jugador i sigue la cadena i-s. */
+if (esCelular) {
+  let cx, guardada = null, enviado = false;
+  cx = celular({
+    titulo: TITULO,
+    clave: (e, yo) => e.fase === 'paso' ? 'p' + e.r : e.fase + e.r + '-' + (e.fase === 'ver' ? e.k + '.' + e.i : ''),
+    falta: (e, sec, yo) => e.fase === 'paso' && e.jug.some(j => j.id === yo) && (!sec || sec.r !== e.r),
+    retocar(z, e) { const p = z.querySelector('.faltan'); if (p && e.faltan) p.textContent = e.faltan.length ? 'Faltan: ' + e.faltan.join(', ') : ''; if (e.fin) finPaso = e.fin; },
+    pintar(z, e, sec, yo) {
+      const J = { jug: e.jug || [], pts: e.pts || {} };
+      if (e.fase === 'sala') { z.append(el('h1', '', TITULO), el('p', 'turno', '¡Ya estás adentro!'), el('p', '', 'Mirá la pantalla grande. El juego arranca cuando estén todos.')); return; }
+      const tab = puntaje(J, yo);
+      if (!J.jug.some(j => j.id === yo)) { z.append(el('p', 'turno', 'Ya arrancaron'), el('p', '', 'Entrás solo en la próxima ronda. No cierres esta página.'), tab); return; }
+      if (e.fase === 'fin') { z.append(el('p', 'turno', ganadores(J)), tab); return; }
+      if (e.fase === 'ver') {
+        z.append(el('p', 'turno', '👀 Mirá la pantalla grande'));
+        if (e.de === yo) { const b = boton('Mostrar lo que sigue ➜', 'am big', () => { b.disabled = true; cx.decir({ r: e.r, av: e.k * 100 + e.i }); }), f = el('div', 'fila'); f.append(b); z.append(el('p', '', 'Esta cadena empezó con tu frase: la vas mostrando vos.'), f); }
+        else z.append(el('p', '', 'La cadena de ' + nombre(J, e.de)));
+        z.append(tab); return;
+      }
+      if (e.fase === 'voto') {
+        z.append(el('p', 'turno', '¿Quién te hizo reír más en esta cadena?')); const f = el('div', 'fila'), li = el('p', '');
+        e.cand.filter(id => id !== yo).forEach(id => f.append(boton(nombre(J, id), 'c' + J.jug.findIndex(j => j.id === id) % 6, ev => { f.querySelectorAll('button').forEach(b => { b.style.outline = ''; }); ev.currentTarget.style.outline = '5px solid #fff'; li.textContent = '¡Voto enviado! Lo podés cambiar.'; cx.decir({ r: e.r, voto: id }); }))); z.append(f, li, tab); return;
+      }
+      paso(z, e, sec, tab);
+    }
+  });
+  let finPaso = 0;
+  function paso(z, e, sec, tab) {
+    finPaso = e.fin; enviado = false; const ba = el('div', 'barra'), rl = el('span', 'reloj'), f = el('div', 'fila'); let dar, valor;
+    const mem = guardado('telefono-borrador'), previo = mem && mem.r === e.r ? mem.c : ''; let tb = null;
+    const borrador = c => guardar('telefono-borrador', { r: e.r, c }), mandar = listo => cx.decir({ r: e.r, listo, c: valor() });
+    let sucio = false; const cada = setInterval(() => { if (!rl.isConnected && !enviado) return clearInterval(cada); if (sucio && !enviado) { sucio = false; borrador(valor()); mandar(0); } }, 8000);
+    const entregar = () => { if (enviado) return; if (!valor() && finPaso > ahora()) { av.textContent = sec.tipo === 'd' ? 'Dibujá algo primero.' : 'Escribí algo primero.'; return; } enviado = true; borrador(valor()); mandar(1); bip(880, .1); z.replaceChildren(el('p', 'turno', '¡Listo! 👍'), el('p', '', 'Esperando a los demás…'), el('p', 'faltan'), tab); };
+    const av = el('p', 'err');
+    if (sec.tipo === 'd') {
+      ba.append(el('b', '', 'Dibujá: ' + sec.de)); z.append(ba); ba.after(rl); rl.style.fontSize = '30px'; const ho = el('div'); z.append(ho); tb = tablero(ho, () => { sucio = true; }); valor = tb.texto; if (previo) tb.cargar(previo);
+      dar = 'Entregar el dibujo';
+    } else {
+      const c = el('div', 'caja'), t = el('textarea'); t.rows = 3; t.maxLength = 90; t.value = previo; t.oninput = () => { sucio = true; }; valor = () => t.value.trim().replace(/\s+/g, ' '); t.setAttribute('aria-label', 'Tu frase');
+      if (sec.tipo === 'f0') { ba.append(el('b', '', 'Escribí una frase divertida'), rl); t.placeholder = 'Ejemplo: ' + FRASES[Math.floor(Math.random() * FRASES.length)]; z.append(ba, c); c.append(t, boton('🎲 Dame una idea', '', () => { t.value = FRASES[Math.floor(Math.random() * FRASES.length)]; sucio = true; })); }
+      else { ba.append(el('b', '', '¿Qué ves en este dibujo?'), rl); const cv = el('canvas', 'hoja'); cv.width = cv.height = 800; cv.style.width = 'min(100%, 46vh)'; pintar(cv, sec.de); t.rows = 2; t.placeholder = 'Escribí lo que ves'; c.style.marginTop = '10px'; c.append(t); z.append(ba, cv, c); }
+      dar = 'Listo';
+    }
+    f.append(boton(dar, 'am big', entregar)); z.append(av, f);
+    relojear(rl, () => finPaso); const t = setInterval(() => { if (enviado || !rl.isConnected) return clearInterval(t); if (finPaso <= ahora()) { clearInterval(t); entregar(); } }, 300);
+  }
+} else {
+  let lista = null, cuenta = null;
+  const P = pantallaPrincipal({
+    juego: 'telefono', titulo: TITULO, min: 3, max: 12,
+    pasos: ['Dejá esta pantalla en la tele o la compu.', 'Cada uno escanea el QR con su celu y pone su nombre.', 'Todos escriben una frase divertida, al mismo tiempo.', 'La frase le llega a otro, que la dibuja.', 'El dibujo le llega a otro, que escribe lo que ve. Y así sigue.', 'Al final se ve acá cómo se fue deformando cada frase, y votan quién los hizo reír más.'],
+    ajustes: [
+      { k: 'largo', t: 'Largo de cada cadena', def: 6, ops: [[4, 'Corta', 'hasta 4 pasos'], [6, 'Media', 'hasta 6 pasos'], [12, 'Larga', 'pasa por todos']] },
+      { k: 'seg', t: 'Tiempo para dibujar', def: 90, ops: [[60, '1 minuto'], [90, '1 minuto y medio'], [120, '2 minutos']] }],
+    publico: J => ({ fase: J.fase, r: J.r, jug: J.jug, pts: J.pts, fin: J.fin, faltan: J.fase === 'paso' ? J.jug.filter(j => !J.listo[j.id]).map(j => j.n) : undefined, k: J.k, i: J.i, de: J.fase === 'ver' ? J.cad[J.k][0].id : undefined, cand: J.fase === 'voto' ? J.cad[J.k].map(x => x.id) : undefined }),
+    secretos(J) { if (J.fase !== 'paso') return {}; const o = {}; J.jug.forEach((j, i) => { const c = J.cad[cadena(J, i)], u = c[c.length - 1]; o[j.id] = { r: J.r, tipo: tipo(J.s), de: u ? u.c : '' }; }); return o; },
+    empezar(H, jug) { const J = { jug, pts: H.puntos && H.puntos.sala === H.sala ? H.puntos.pts : {}, r: Date.now() % 1e6 }; J.pasos = Math.min(jug.length, H.ops.largo); J.cad = jug.map(() => []); J.s = -1; proximo(J); return J; },
+    entro() { lineaEntro(); },
+    salio() {},
+    llego(id, m) {
+      const J = P.H.J; if (m.r !== J.r) return;
+      if (J.fase === 'paso') { const x = String(m.c || ''); if (!J.listo[id]) J.borr[id] = x; if (m.listo && !J.listo[id]) { J.listo[id] = 1; bip(660, .08); if (J.jug.every(j => J.listo[j.id])) cerrar(); else { P.grabar(); marcar(); P.subir(); } } }
+      else if (J.fase === 'ver' && id === J.cad[J.k][0].id && m.av === J.k * 100 + J.i) avanzar();
+      else if (J.fase === 'voto' && m.voto && m.voto !== id && J.cad[J.k].some(x => x.id === m.voto)) { J.votos[id] = m.voto; bip(660, .08); P.grabar(); if (J.jug.every(j => J.votos[j.id])) contar(); else marcar(); }
+    },
+    pintar: (z, H) => pantalla(z, H)
+  });
+  const tipo = s => s === 0 ? 'f0' : s % 2 ? 'd' : 'f', cadena = (J, i) => (((i - J.s) % J.jug.length) + J.jug.length) % J.jug.length;
+  const segs = s => s === 0 ? 75 : s % 2 ? P.H.ops.seg : 60;
+  function proximo(J) { J.s++; J.r++; J.fase = 'paso'; J.listo = {}; J.borr = {}; J.fin = ahora() + (segs(J.s) + 3) * 1000; }
+  function cerrar() { // junta lo de todos y pasa cada cadena al siguiente
+    const J = P.H.J; if (J.fase !== 'paso') return;
+    J.jug.forEach((j, i) => { let c = J.borr[j.id] || ''; const t = tipo(J.s) === 'd' ? 'd' : 'f'; if (!c && t === 'f') c = J.s ? 'No sé qué es esto' : FRASES[Math.floor(Math.random() * FRASES.length)]; J.cad[cadena(J, i)].push({ id: j.id, t, c }); });
+    if (J.s + 1 < J.pasos) proximo(J); else { J.fase = 'ver'; J.r++; J.k = 0; J.i = 0; }
+    bip(880, .15); P.cambio(true);
+  }
+  function avanzar() { const J = P.H.J; if (J.fase !== 'ver') return; if (J.i + 1 < J.cad[J.k].length) J.i++; else { J.fase = 'voto'; J.votos = {}; J.r++; } bip(560, .08); P.cambio(); }
+  function contar() { const J = P.H.J; if (J.fase !== 'voto') return; Object.keys(J.votos).forEach(v => { const q = J.votos[v]; J.pts[q] = (J.pts[q] || 0) + 1; }); J.r++; J.i = 0; if (J.k + 1 < J.cad.length) { J.k++; J.fase = 'ver'; } else { J.fase = 'fin'; P.H.puntos = { sala: P.H.sala, pts: J.pts }; } festejo(); P.cambio(); }
+  function marcar() { const J = P.H.J; if (!lista) return; const ok = J.fase === 'voto' ? J.votos : J.listo; lista.replaceChildren(...J.jug.map(j => el('li', ok[j.id] ? 'ok' : '', (ok[j.id] ? '✓ ' : '') + j.n))); }
+  function lineaEntro() { bip(740, .1); }
+  function lamina(x, J) { const d = el('div'); d.append(el('small', '', nombre(J, x.id))); if (x.t === 'd') { const c = el('canvas'); c.width = c.height = 300; pintar(c, x.c); d.append(c); } else d.append(el('span', '', x.c)); return d; }
+  function pantalla(z, H) {
+    const J = H.J; clearInterval(cuenta); lista = null; const tab = puntaje(J);
+    const terminar = boton('Terminar el juego', 'li', () => { if (confirm('¿Terminar y ver los puntos?')) { J.fase = 'fin'; J.r++; H.puntos = { sala: H.sala, pts: J.pts }; P.cambio(); } });
+    if (J.fase === 'fin') { const f = el('div', 'fila'); f.append(boton('Otra ronda (siguen los puntos)', 'am big', () => { if (P.jug().length >= 3) P.arrancar(); else P.sala(); }), boton('Sumar o sacar gente', 'tu', () => P.sala()), boton('Partida nueva', 'li', () => P.nueva())); z.append(el('h1', '', '¡Terminó!'), el('p', 'turno', ganadores(J)), tab, f); return; }
+    if (J.fase === 'paso') {
+      const T = { f0: '✍️ Escriban una frase en su celu', d: '🎨 ¡A dibujar la frase que les llegó!', f: '🔎 ¿Qué ven en el dibujo? Escríbanlo' }, rl = el('div', 'reloj'); lista = el('ul', 'lista'); marcar();
+      z.append(el('p', 'ch', 'Paso ' + (J.s + 1) + ' de ' + J.pasos), el('p', 'turno', T[tipo(J.s)]), rl, lista, el('p', 'ch', '¡Que nadie muestre su celu!')); let c = false;
+      relojear(rl, () => J.fin, () => { if (!c) { c = true; const r = J.r; setTimeout(() => { if (P.H.J && P.H.J.r === r && J.fin <= ahora()) cerrar(); }, 6000); } }); // 6 s para que llegue lo último
+      z.append(P.pie(boton('+30 segundos', 'tu', () => { J.fin = Math.max(J.fin, ahora()) + 30000; P.cambio(); }), boton('Seguir sin esperar', 'li', () => { if (confirm('¿Seguir? Lo que no se entregó queda como esté.')) cerrar(); }), terminar)); return;
+    }
+    const cad = J.cad[J.k];
+    if (J.fase === 'ver') {
+      const x = cad[J.i], f = el('div', 'fila'); z.append(el('p', 'ch', 'Cadena ' + (J.k + 1) + ' de ' + J.cad.length + ' · empezó ' + nombre(J, cad[0].id)), el('p', 'turno', nombre(J, x.id) + (x.t === 'd' ? ' dibujó:' : J.i ? ' vio:' : ' escribió:')));
+      if (x.t === 'd') { const cv = el('canvas', 'hoja'); cv.width = cv.height = 900; cv.style.width = 'min(100%,56vh)'; z.append(cv); if (x.c) enVivo(cv, 3000).poner(x.c); else z.append(el('p', '', 'No llegó a dibujar nada 🤷')), pintar(cv, ''); } else z.append(el('div', 'era', '«' + x.c + '»'));
+      f.append(boton(J.i + 1 < cad.length ? 'Siguiente ➜' : '¡A votar!', 'am big', avanzar)); z.append(f, el('p', 'ch', nombre(J, cad[0].id) + ' también lo puede pasar desde su celu.'));
+    } else { z.append(el('p', 'turno', '🗳️ ¿Quién los hizo reír más?'), el('p', '', 'Voten desde el celu. Cada voto es un punto.')); lista = el('ul', 'lista'); marcar(); const f = el('div', 'fila'); f.append(boton('Seguir', 'am', contar)); z.append(lista, f); }
+    const ant = el('div', 'cadena'); cad.slice(0, J.fase === 'voto' ? cad.length : J.i).forEach(x => ant.append(lamina(x, J))); z.append(ant, tab, P.pie(terminar));
+  }
+  P.listo();
+}
+</script></body></html>
