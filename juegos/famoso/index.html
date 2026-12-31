@@ -2,7 +2,7 @@
 <script src="../qrcode.js"></script><script src="../bingo/comun.js"></script><script src="famosos.js"></script>
 <script>
 const FOTOS={};
-async function fotoDe(f){if(FOTOS[f[0]])return FOTOS[f[0]];try{const r=await fetch('https://es.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent((f[3]||f[0]).replace(/ /g,'_')));const j=await r.json();const u=j.type==='standard'&&j.thumbnail&&j.thumbnail.source;return u?FOTOS[f[0]]=u:null}catch(e){return null}}
+async function fotoDe(f){if(f[3]==='-')return null;if(FOTOS[f[0]])return FOTOS[f[0]];try{const r=await fetch('https://es.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent((f[3]||f[0]).replace(/ /g,'_')));const j=await r.json();const u=j.type==='standard'&&j.thumbnail&&j.thumbnail.source;return u?FOTOS[f[0]]=u:null}catch(e){return null}}
 const VALE=[1000,800,600,400,200];
 window.JUEGO={clave:'famoso',titulo:'Descubrí al famoso',minimo:1,
  pasos:['Abrí esta página en la tele o en la compu.','Elegí los famosos y tocá «Crear la partida».','Cada uno escanea el QR con su celu y escribe su nombre.','En la tele van apareciendo 5 pistas y una foto borrosa.','Tocá el nombre en tu celu apenas lo descubras. ¡Hay una sola chance!','Con la primera pista vale 1000 puntos y con la última, 200.'],

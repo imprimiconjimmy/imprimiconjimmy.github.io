@@ -14,7 +14,7 @@ const FAMOSOS=[
 ['Rafael Nadal','deporte','m','',['Nació en la isla de Mallorca.','Escribe con la derecha, pero juega con la izquierda.','Acomodaba sus botellitas siempre igual.','Ganó catorce veces el mismo torneo en París.','Es el rey del polvo de ladrillo.']],
 ['Usain Bolt','deporte','m','',['Nació en Jamaica.','Festejaba haciendo un gesto de arquero.','Ganó ocho oros olímpicos.','Corrió los 100 metros en 9 segundos 58.','Es el hombre más rápido del mundo.']],
 ['Gilda','musica','f','Gilda (cantante)',['Antes de cantar trabajaba en un jardín de infantes.','Su nombre real era Miriam.','Natalia Oreiro la interpretó en el cine.','Es ídola de la cumbia.','Cantaba «No me arrepiento de este amor».']],
-['Rodrigo','musica','m','Rodrigo Bueno',['Nació en Córdoba en 1973.','Llenó el Luna Park muchas noches seguidas.','Usaba el pelo de colores.','Le decían «el Potro».','Cantaba «Lo mejor del amor» y «Soy cordobés».']],
+['Rodrigo','musica','m','-',['Nació en Córdoba en 1973.','Llenó el Luna Park muchas noches seguidas.','Usaba el pelo de colores.','Le decían «el Potro».','Cantaba «Lo mejor del amor» y «Soy cordobés».']],
 ['Charly García','musica','m','',['Tiene oído absoluto.','De chico estudió piano clásico.','Su bigote tiene dos colores.','Formó Sui Generis y Serú Girán.','Canta «Los dinosaurios» y «Demoliendo hoteles».']],
 ['Gustavo Cerati','musica','m','',['Nació en Buenos Aires en 1959.','Su disco solista «Bocanada» es de los más queridos.','Su hijo Benito también es músico.','Dijo «¡Gracias totales!».','Fue la voz de Soda Stereo.']],
 ['Mercedes Sosa','musica','f','',['Nació en Tucumán un 9 de julio.','Usaba ponchos en el escenario.','Le decían «la Negra».','Cantaba «Gracias a la vida».','Es la gran voz del folklore argentino.']],
