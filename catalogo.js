@@ -1,6 +1,11 @@
 // Temas y buscador de los imprimibles. En "Todo" se ven todos los productos (pedido de Yani: nada escondido).
 (function () {
-  var grupos = [].slice.call(document.querySelectorAll('.grupo')), chips = [].slice.call(document.querySelectorAll('.temas button'));
+  var grupos = [].slice.call(document.querySelectorAll('.grupo')), temas = document.querySelector('.temas');
+  // Barra finita con los mismos temas: aparece arriba cuando los cuadros grandes ya quedaron atrás.
+  var barra = document.createElement('div'); barra.className = 'barra';
+  barra.appendChild(temas.querySelector('.wrap').cloneNode(true)); barra.querySelectorAll('small').forEach(function (s) { s.remove() });
+  document.body.appendChild(barra);
+  var chips = [].slice.call(document.querySelectorAll('.temas button, .barra button'));
   var buscar = document.getElementById('buscar'), nada = document.getElementById('nada'), perso = document.querySelector('#pdf .perso');
   var cat = '';
   var limpio = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') };
@@ -25,13 +30,23 @@
     // Con un tema elegido, los productos van primero y el aviso de personalizados al final.
     var lugar = cat ? nada : document.getElementById('cumples'); if (perso.nextElementSibling !== lugar) lugar.before(perso);
   }
+  // Se mueve solo la fila de la barra, no la página.
+  function centrar() {
+    var w = barra.firstChild, a = w.querySelector('[aria-pressed=true]');
+    if (a) w.scrollLeft = a.offsetLeft - w.offsetLeft - (w.clientWidth - a.offsetWidth) / 2;
+  }
+  function verBarra() {
+    var fin = document.getElementById('pdf').getBoundingClientRect().bottom;
+    barra.classList.toggle('ver', temas.getBoundingClientRect().bottom < barra.offsetHeight && fin > 80);
+  }
+  addEventListener('scroll', verBarra, { passive: true }); addEventListener('resize', verBarra);
   function elegir(c) { cat = c; buscar.value = ''; pintar() }
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
       elegir(c.dataset.cat);
-      c.scrollIntoView({ block: 'nearest', inline: 'center' });
-      var barra = document.querySelector('.temas'), y = barra.nextElementSibling.getBoundingClientRect().top + scrollY - barra.offsetHeight - 14;
-      if (scrollY > y) scrollTo({ top: y, behavior: 'instant' });
+      var y = temas.nextElementSibling.getBoundingClientRect().top + scrollY - barra.offsetHeight - 14;
+      if (scrollY > y || temas.contains(c)) scrollTo({ top: y, behavior: 'instant' });
+      centrar();
     });
   });
   buscar.addEventListener('input', pintar);
@@ -41,5 +56,5 @@
     var g = e && e.closest('.grupo'); if (!g) return;
     elegir(''); e.scrollIntoView({ behavior: 'instant' });
   }
-  pintar(); hash(); addEventListener('hashchange', hash);
+  pintar(); hash(); verBarra(); addEventListener('hashchange', hash);
 })();
