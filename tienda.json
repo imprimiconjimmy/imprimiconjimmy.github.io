@@ -660,7 +660,7 @@
   {
    "id": "diario-habitos-color",
    "item": "MLA2432177709",
-   "nombre": "Diario de Hábitos y Bienestar 2027 a color",
+   "nombre": "Diario de Hábitos y Bienestar 2027 · Versión imprimible a color",
    "precio": 7999,
    "precio_ml": 8799,
    "img": "img/ml/diario-habitos-2027-color/1.jpg"
@@ -668,7 +668,7 @@
   {
    "id": "diario-habitos-bn",
    "item": "MLA4375079406",
-   "nombre": "Diario de Hábitos y Bienestar 2027 en blanco y negro",
+   "nombre": "Diario de Hábitos y Bienestar 2027 · Versión imprimible en blanco y negro",
    "precio": 6999,
    "precio_ml": 7799,
    "img": "img/ml/diario-habitos-2027-bn/1.jpg"
@@ -676,7 +676,7 @@
   {
    "id": "diario-habitos-las-dos",
    "item": "MLA2432152265",
-   "nombre": "Diario de Hábitos y Bienestar 2027 (las dos ediciones)",
+   "nombre": "Diario de Hábitos y Bienestar 2027 · Versión imprimible (las dos ediciones)",
    "precio": 9999,
    "precio_ml": 10999,
    "img": "img/ml/diario-habitos-2027-las-dos/1.jpg"
@@ -908,7 +908,7 @@
   {
    "id": "diario-pantalla",
    "item": "MLA4408075368",
-   "nombre": "Diario de Hábitos 2027 · Versión digital",
+   "nombre": "Diario de Hábitos y Bienestar 2027 · Versión digital",
    "precio": 8999,
    "precio_ml": 9999,
    "img": "img/ml/diario-pantalla-2027/1.jpg"
