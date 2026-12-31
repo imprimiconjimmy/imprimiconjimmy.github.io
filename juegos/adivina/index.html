@@ -61,6 +61,7 @@ input.nom{font:24px Fre,sans-serif;border:0;border-radius:16px;padding:14px;widt
   <div class="ico" id="ico"></div><div class="dt" id="dt"></div><div class="dd" id="dd"></div><div class="vale" id="vale"></div>
   <div class="cancion" id="cancion"><div class="tit" id="tit"></div><div class="art" id="art"></div></div>
   <p id="secTxt" style="margin-top:12px;font-size:19px;color:#7b2ff7" hidden></p>
+  <div class="fila"><button class="li" style="color:#7b2ff7;background:#eee7fa" id="comprobar" hidden>🔊 Escuchar la canción para comprobar</button></div>
   <div id="musica" hidden><div class="disco"><div id="yt"></div><div class="tapa" id="tapa"><span>💿</span></div></div><div class="onda" id="onda"></div>
    <div class="fila"><button class="tu" id="play">▶ Escuchar</button><button class="li" style="color:#7b2ff7;background:#eee7fa" id="otraParte">🔀 Otra parte</button><button class="li" style="color:#7b2ff7;background:#eee7fa" id="pausa">⏸ Pausa</button></div></div>
   <div class="reloj" id="reloj"></div><div class="fila"><button class="am" id="arrancar">⏱ Arrancar reloj</button></div>
@@ -146,16 +147,17 @@ function pintarJuego(){const J=H.J;if(J.fase==='fin')return pintarFin();pintarTa
  $('turno').innerHTML='Le toca a <span></span>';$('turno').lastChild.textContent=nombreDe(J,turnoId());$('antes').hidden=!!J.d;$('desafio').hidden=!J.d;$('otroDes').hidden=!J.d||!!J.juzgado;if(J.d&&!girando)pintarDesafio()}
 function cancionNueva(){const J=H.J,todas=H.listas.flatMap(k=>LISTAS[k].c);let lib=todas.filter(c=>!J.hecho.includes(c[0]));if(!lib.length){J.hecho=[];lib=todas}return lib[Math.floor(Math.random()*lib.length)]}
 function desafioNuevo(){const J=H.J,bolsa=DES.flatMap((d,k)=>k===J.ult?[]:Array(d.peso).fill(k));return bolsa[Math.floor(Math.random()*bolsa.length)]}
-function sacar(){const J=H.J;pararTodo();robando=false;J.d={k:desafioNuevo(),c:cancionNueva()};J.ult=J.d.k;J.rev=false;J.juzgado=false;guardarH();subir(true);
+function sacar(){const J=H.J;pararTodo();robando=false;J.d={k:desafioNuevo(),c:cancionNueva()};J.ult=J.d.k;J.rev=false;J.juzgado=false;J.oir=false;guardarH();subir(true);
  girando=true;$('antes').hidden=true;$('desafio').hidden=false;['cancion','secTxt','musica','juzgar','robo','sigue','arrancar','vale','dd'].forEach(x=>$(x).hidden=true);$('reloj').textContent='';$('dt').textContent='';let n=0;
  const g=setInterval(()=>{$('ico').textContent=DES[n++%DES.length].ico;bip(400+n*40,.05);if(n>12){clearInterval(g);girando=false;pintarJuego()}},70)}
 function pintarDesafio(){const J=H.J,D=DES[J.d.k],[c,a]=J.d.c;$('ico').textContent=D.ico;$('dt').textContent=D.t;$('dd').textContent=D.d;$('dd').hidden=false;$('vale').hidden=false;$('vale').textContent=(D.todos?'Para todos · ':'')+(D.pts===1?'1 punto':D.pts+' puntos');
  const ver=J.rev?'ambas':D.ver;$('tit').textContent=ver==='artista'?a:(ver==='nada'||ver==='secreto')?'':c;$('art').textContent=ver==='ambas'?a:'';$('cancion').hidden=!['titulo','artista','ambas'].includes(ver);
  const local=!!(J.jug.find(j=>j.id===turnoId())||{}).local,sec=D.ver==='secreto'&&!J.rev;$('secTxt').hidden=!sec;$('secTxt').textContent=local?'🤫 No tiene celu: que se acerque solo a mirar la canción.':'🤫 La canción le aparece en secreto en su celu.';
  if(sec&&local){$('cancion').hidden=false;$('tit').textContent=c;$('art').textContent=a}
- $('musica').hidden=!D.sonar||!!J.juzgado;$('arrancar').hidden=!H.segs||!!J.juzgado;$('arrancar').disabled=!!reloj;if(!reloj)$('reloj').textContent=J.juzgado?'':(H.segs||'');
+ $('musica').hidden=!(D.sonar||J.juzgado||J.oir);$('comprobar').hidden=!!(D.sonar||J.juzgado||J.oir);$('arrancar').hidden=!H.segs||!!J.juzgado;$('arrancar').disabled=!!reloj;if(!reloj)$('reloj').textContent=J.juzgado?'':(H.segs||'');
  $('juzgar').hidden=!!D.todos||!!J.juzgado||robando;$('robo').hidden=!((D.todos&&!J.juzgado)||robando);if(D.todos&&!J.juzgado)robo('¿Quién lo gritó primero?',D.pts,true);$('sigue').hidden=!J.juzgado;
  $('siguiente').textContent=J.turno+1>=J.total?'🏆 Ver quién ganó':'Siguiente turno ➜';$('desafio').classList.remove('sale');void $('desafio').offsetWidth;$('desafio').classList.add('sale')}
+$('comprobar').onclick=()=>{H.J.oir=true;guardarH();pintarDesafio();escucharParte()};
 $('sacar').onclick=sacar;$('otroDes').onclick=sacar;
 $('arrancar').onclick=()=>{if(reloj)return;let q=H.segs;$('arrancar').disabled=true;reloj=setInterval(()=>{q--;$('reloj').textContent=q;$('reloj').classList.toggle('poco',q<=5);if(q<=5&&q>0)bip(880,.12);if(q<=0){clearInterval(reloj);reloj=null;bip(330,.7);$('reloj').textContent='¡Tiempo!';pausar()}},1000)};
 function pararReloj(){clearInterval(reloj);reloj=null;$('reloj').classList.remove('poco')}
