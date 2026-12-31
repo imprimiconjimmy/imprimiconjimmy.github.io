@@ -30,7 +30,9 @@ f.onsubmit = e => {
   e.preventDefault(); const d = {}; INV.CAMPOS.forEach(k => { d[k] = f.elements[k].value; });
   if (cumple) d.titulo = ''; else d.edad = '';
   D = INV.limpiar(d);
-  const malos = ['nombre', 'fecha', 'tel'].filter(k => mal(k, k === 'tel' ? !!D.tel && !INV.telefono(D.tel) : !D[k]));
+  if (!D.desde && D.hasta) { D.desde = D.hasta; D.hasta = ''; } // si solo pusieron una hora, es la de inicio
+  const incompleta = k => f.elements[k].validity.badInput; // hora a medio escribir (falta minutos o a. m./p. m.)
+  const malos = ['nombre', 'fecha', 'desde', 'hasta', 'tel'].filter(k => mal(k, k === 'tel' ? !!D.tel && !INV.telefono(D.tel) : k === 'hasta' ? incompleta(k) : k === 'desde' ? !D.desde || incompleta(k) : !D[k]));
   if (malos.length) { f.elements[malos[0]].focus(); return; }
   const nuevos = INV.codificar(D); if (nuevos !== DATOS) FIRMA = ''; DATOS = nuevos; mostrar();
 };
