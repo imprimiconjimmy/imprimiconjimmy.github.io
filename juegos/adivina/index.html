@@ -116,7 +116,7 @@ function pintarTablero(el,J,yo){const orden=[...J.jug].sort((a,b)=>(J.pts[b.id]|
 let H=guardado(CLAVE)||{listas:['cumbia','rock','hits2000'],cuantas:3,segs:30};
 const guardarH=()=>guardar(CLAVE,H);
 const opciones=(id,items,get,set)=>{$(id).replaceChildren(...items.map(([v,t,s])=>{const b=document.createElement('button');b.type='button';b.innerHTML=t+(s?`<small>${s}</small>`:'');b.setAttribute('aria-pressed',get(v));b.onclick=()=>{set(v);armar()};return b}))};
-function armar(){opciones('listas',Object.entries(LISTAS).map(([k,l])=>[k,l.nombre,l.c.length+' canciones']),k=>H.listas.includes(k),k=>{H.listas=H.listas.includes(k)?H.listas.filter(x=>x!==k):[...H.listas,k]});
+function armar(){opciones('listas',Object.entries(LISTAS).map(([k,l])=>[k,l.nombre,l.c.length+' canciones'+(l.c.some(c=>c[2]&&c[2].length)?'':' · solo Spotify')]),k=>H.listas.includes(k),k=>{H.listas=H.listas.includes(k)?H.listas.filter(x=>x!==k):[...H.listas,k]});
  opciones('cuantas',[[2,'2'],[3,'3'],[5,'5'],[8,'8']],v=>H.cuantas===v,v=>{H.cuantas=v});
  opciones('fuentes',[['sp','Spotify','Entera si tenés Spotify abierto en esta compu'],['yt','YouTube','Puede tener publicidad']],v=>(H.fuente||'sp')===v,v=>{H.fuente=v});
  opciones('segs',[[20,'20 s'],[30,'30 s'],[45,'45 s'],[0,'Sin reloj']],v=>H.segs===v,v=>{H.segs=v});$('crear').disabled=!H.listas.length;guardarH()}
@@ -147,7 +147,8 @@ const turnoId=()=>H.J.jug[H.J.turno%H.J.jug.length].id;
 let girando=false,robando=false,reloj=null;
 function pintarJuego(){const J=H.J;if(J.fase==='fin')return pintarFin();pintarTablero($('tablero'),J);$('ronda').textContent=`Vuelta ${Math.floor(J.turno/J.jug.length)+1} de ${H.cuantas}`;
  $('turno').innerHTML='Le toca a <span></span>';$('turno').lastChild.textContent=nombreDe(J,turnoId());$('antes').hidden=!!J.d;$('desafio').hidden=!J.d;$('otroDes').hidden=!J.d||!!J.juzgado;if(J.d&&!girando)pintarDesafio()}
-function cancionNueva(){const J=H.J,todas=H.listas.flatMap(k=>LISTAS[k].c);let lib=todas.filter(c=>!J.hecho.includes(c[0]));if(!lib.length){J.hecho=[];lib=todas}return lib[Math.floor(Math.random()*lib.length)]}
+const suena=c=>H.fuente==='yt'?!!(c[2]&&c[2].length):!!((typeof SPOT!=='undefined'&&SPOT[c[0]])||(c[2]&&c[2].length));
+function cancionNueva(){const J=H.J,todas=H.listas.filter(k=>LISTAS[k]).flatMap(k=>LISTAS[k].c).filter(suena);let lib=todas.filter(c=>!J.hecho.includes(c[0]));if(!lib.length){J.hecho=[];lib=todas}return lib[Math.floor(Math.random()*lib.length)]}
 function desafioNuevo(){const J=H.J,bolsa=DES.flatMap((d,k)=>k===J.ult?[]:Array(d.peso).fill(k));return bolsa[Math.floor(Math.random()*bolsa.length)]}
 function sacar(){const J=H.J;pararTodo();robando=false;J.d={k:desafioNuevo(),c:cancionNueva()};J.ult=J.d.k;J.rev=false;J.juzgado=false;J.oir=false;guardarH();subir(true);
  girando=true;$('antes').hidden=true;$('desafio').hidden=false;['cancion','secTxt','musica','juzgar','robo','sigue','arrancar','vale','dd'].forEach(x=>$(x).hidden=true);$('reloj').textContent='';$('dt').textContent='';let n=0;
