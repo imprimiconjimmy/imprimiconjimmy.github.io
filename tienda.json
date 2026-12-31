@@ -904,6 +904,14 @@
    "precio": 8999,
    "precio_ml": 9999,
    "img": "img/ml/invitacion-inauguracion/1.jpg"
+  },
+  {
+   "id": "diario-pantalla",
+   "item": "MLA4408075368",
+   "nombre": "Diario de Hábitos 2027 para pintar en pantalla",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/diario-pantalla-2027/1.jpg"
   }
  ]
 }
