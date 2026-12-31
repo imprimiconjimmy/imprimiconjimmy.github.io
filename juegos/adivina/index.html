@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Adiviná la canción · Imprimí con Jimmy</title><meta name="robots" content="noindex"><meta name="theme-color" content="#c936c9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="stylesheet" href="../juego.css">
+<style>
+main{max-width:1000px;margin:auto;padding:16px 14px 50px}
+h2{font:400 26px Shr,serif;margin:18px 0 10px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:760px;margin:0 auto}
+.op button{border-radius:20px;padding:15px 8px;font-size:19px;background:#ffffff26;color:#fff;box-shadow:none;border:3px solid transparent}
+.op button[aria-pressed=true]{background:#fff;color:#1b0b3a;border-color:#ffd23f;box-shadow:0 5px 0 #ffd23f}
+.op small{display:block;font-size:14px;opacity:.75}
+.fila{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.big{font-size:25px!important;padding:17px 38px!important}
+.tip{max-width:640px;margin:14px auto 0;background:#ffffff1f;border-radius:18px;padding:12px 16px;font-size:16px}
+.tablero{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin:12px 0}
+.eq{border-radius:18px;padding:8px 6px;color:#1b0b3a;box-shadow:0 5px 0 #0003;position:relative}.eq b{display:block;font-size:17px;overflow-wrap:anywhere}.eq span{font:400 38px/1.1 Shr,serif}.eq.yo{outline:4px dashed #fff}.eq.ahora{outline:5px solid #fff;transform:scale(1.04)}
+.c0{background:#ffd23f}.c1{background:#3be8d0}.c2{background:#ff9bd2}.c3{background:#b9a6ff}.c4{background:#ffb86b}.c5{background:#9be86b}
+.ronda{font-size:19px;opacity:.9}
+.turno{font:400 clamp(26px,7vw,44px)/1.15 Shr,serif;margin-top:4px}.turno span{background:#fff;color:#1b0b3a;border-radius:16px;padding:0 14px 4px;display:inline-block;transform:rotate(-1.5deg)}
+.reloj{font:400 clamp(60px,18vw,120px)/1 Shr,serif;margin:4px 0;color:#1b0b3a}.reloj.poco{color:#d6277c;animation:late .5s infinite alternate}@keyframes late{to{transform:scale(1.08)}}
+.ico{font-size:60px;line-height:1}.dt{font:400 clamp(30px,8vw,50px)/1.1 Shr,serif;color:#d6277c;margin-top:4px}.dd{font-size:21px;margin:8px auto 0;max-width:620px}.vale{display:inline-block;margin-top:10px;background:#ffd23f;border-radius:30px;padding:4px 16px;font-size:18px}
+.cancion{margin-top:14px}.tit{font:400 clamp(28px,7.5vw,54px)/1.12 Shr,serif;overflow-wrap:anywhere}.art{font-size:25px;margin-top:6px;color:#7b2ff7}
+.si{background:#2fd17d;color:#fff}.no{background:#ff5c7a;color:#fff}.rq{margin-top:14px;font-size:20px}
+.quien{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}.quien button{font-size:19px}
+.sale{animation:sale .5s cubic-bezier(.2,1.6,.4,1)}@keyframes sale{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.podio{font:400 clamp(34px,9vw,64px)/1.1 Shr,serif;margin:14px 0}
+.sala{display:grid;gap:14px;margin-top:14px}@media(min-width:800px){.sala{grid-template-columns:1fr 1fr}}
+.qr{width:min(240px,60vw);margin:10px auto;display:block}.qr svg{width:100%;height:auto;display:block}
+.cod{font:400 40px Shr,serif;letter-spacing:4px;color:#7b2ff7}
+.lista{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}.lista li{background:#eee7fa;border-radius:20px;padding:6px 14px;font-size:19px}.lista button{font-size:14px;padding:2px 9px;margin-left:6px;box-shadow:none;background:#fff}
+input.nom{font:24px Fre,sans-serif;border:0;border-radius:16px;padding:14px;width:min(360px,100%);text-align:center}
+.disco{position:relative;width:min(300px,80vw);height:150px;margin:12px auto 0;border-radius:22px;overflow:hidden;background:#1b0b3a}
+.disco #yt,.disco iframe{position:absolute;inset:0;width:100%;height:100%}
+.tapa{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#7b2ff7,#1b0b3a);display:flex;align-items:center;justify-content:center;font-size:58px;color:#fff;z-index:2}
+.tapa.gira span{animation:gira2 1.6s linear infinite;display:inline-block}@keyframes gira2{to{transform:rotate(1turn)}}
+.onda{font-size:16px;margin-top:6px;color:#6b5a86;min-height:1.3em}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:9}
+.err{color:#ffd23f;margin-top:10px;min-height:1.3em}
+</style></head><body><canvas id="conf"></canvas><main>
+<h1>Adiviná la canción</h1>
+
+<section id="armar" hidden>
+<p class="tip" style="margin-top:16px">Se juega por turnos: a cada uno le sale un desafío al azar con una canción. Adivinarla, decir quién la canta, cantarla, seguirla, tararearla, mímica… ¡Gana el que suma más puntos! La música suena en esta pantalla y cada uno ve los puntos en su celu.</p>
+<h2>1. ¿Qué música?</h2><div class="op" id="listas"></div>
+<h2>2. ¿Cuántas vueltas?</h2><div class="op" id="cuantas"></div>
+<h2>3. Segundos por desafío</h2><div class="op" id="segs"></div>
+<div class="fila" style="margin-top:24px"><button class="am big" id="crear">Crear la partida</button></div><p class="err" id="errA"></p>
+</section>
+
+<section id="sala" hidden>
+<div class="sala"><div class="caja"><b style="font-size:22px">Escaneá para sumarte</b><div class="qr" id="qr"></div><div>Código de la partida</div><div class="cod" id="cod"></div><button class="tu" id="mandar" style="margin-top:8px">Mandar el link</button></div>
+<div class="caja"><b style="font-size:22px">Jugadores</b><p id="cuantosJ" style="margin-top:6px"></p><ul class="lista" id="jugs"></ul>
+<div class="fila"><input class="nom" id="sinCelu" placeholder="Alguien sin celu" maxlength="18" style="font-size:18px;padding:10px;width:220px;background:#eee7fa"><button class="li" style="color:#7b2ff7;background:#eee7fa" id="sumarSin">+ Sumar</button></div>
+<div class="fila" style="margin-top:18px"><button class="am big" id="empezar" disabled>¡Empezar!</button></div></div></div>
+</section>
+
+<section id="juego" hidden>
+<div class="tablero" id="tablero"></div>
+<div class="ronda" id="ronda"></div><div class="turno" id="turno"></div>
+<div class="caja" style="margin-top:10px">
+ <div id="antes"><button class="am big" id="sacar">🎲 Sacar desafío</button><p style="margin-top:10px;color:#6b5a86">También lo puede sacar desde su celu.</p></div>
+ <div id="desafio" hidden>
+  <div class="ico" id="ico"></div><div class="dt" id="dt"></div><div class="dd" id="dd"></div><div class="vale" id="vale"></div>
+  <div class="cancion" id="cancion"><div class="tit" id="tit"></div><div class="art" id="art"></div></div>
+  <p id="secTxt" style="margin-top:12px;font-size:19px;color:#7b2ff7" hidden></p>
+  <div id="musica" hidden><div class="disco"><div id="yt"></div><div class="tapa" id="tapa"><span>💿</span></div></div><div class="onda" id="onda"></div>
+   <div class="fila"><button class="tu" id="play">▶ Escuchar</button><button class="li" style="color:#7b2ff7;background:#eee7fa" id="otraParte">🔀 Otra parte</button><button class="li" style="color:#7b2ff7;background:#eee7fa" id="pausa">⏸ Pausa</button></div></div>
+  <div class="reloj" id="reloj"></div><div class="fila"><button class="am" id="arrancar">⏱ Arrancar reloj</button></div>
+  <div class="fila" id="juzgar"><button class="si" id="bien">✅ ¡Lo logró!</button><button class="no" id="mal">❌ No</button></div>
+  <div id="robo" hidden><p class="rq" id="rq"></p><div class="quien" id="quien"></div></div>
+  <div id="sigue" hidden class="fila"><button class="am big" id="siguiente">Siguiente turno ➜</button></div>
+ </div>
+</div>
+<div class="fila" style="margin-top:16px"><button class="li" id="otroDes">🔄 Cambiar desafío</button><button class="li" id="terminar">Terminar el juego</button></div>
+</section>
+
+<section id="fin" hidden>
+<div class="podio" id="podio"></div><div class="tablero" id="tabFin"></div>
+<div class="fila"><button class="am big" id="otra">Jugar otra vez</button><button class="li" id="nueva">Partida nueva</button></div>
+</section>
+
+<section id="unirse" hidden>
+<div class="caja" style="margin-top:18px"><b style="font-size:24px">¡Sumate a la partida!</b><p style="margin:8px 0 12px">Código <b id="codJ"></b></p>
+<input class="nom" id="nombre" placeholder="Tu nombre" maxlength="18" autocomplete="off" style="background:#eee7fa"><div class="fila"><button class="am big" id="entrar">Entrar</button></div><p class="err" id="errJ" style="color:#d6277c"></p></div>
+</section>
+<section id="cel" hidden>
+<div class="ronda" id="yoTxt" style="margin-top:8px"></div>
+<div class="tablero" id="tabCel"></div>
+<div class="turno" id="turnoCel"></div>
+<div class="caja" id="cajaCel" style="margin-top:10px"></div>
+</section>
+</main>
+<script src="../qrcode.js"></script><script src="../bingo/comun.js"></script><script src="canciones.js"></script>
+<script>
+const CLAVE='adivina-host',SALA_URL=location.hash.slice(1).toUpperCase().replace(/[^A-Z2-9]/g,'');
+/* Desafíos. ver: qué se muestra (nada / titulo / artista / ambas / secreto). sonar: suena en la pantalla. todos: cualquiera puede ganar. */
+const DES=[
+ {ico:'🎧',t:'¿Qué canción es?',d:'Escuchá y decí cómo se llama.',ver:'nada',sonar:1,pts:2,peso:3},
+ {ico:'🎤',t:'¿Quién la canta?',d:'Decí quién canta esta canción.',ver:'titulo',pts:1,peso:3},
+ {ico:'🏷️',t:'Nombrá otra',d:'Decí OTRA canción de este artista. Los demás deciden si vale.',ver:'artista',pts:1,peso:2},
+ {ico:'🎶',t:'¡A cantar!',d:'Cantá el estribillo de esta canción. Los demás deciden si vale.',ver:'ambas',pts:2,peso:2},
+ {ico:'⏯️',t:'Seguila',d:'Suena una parte. Cuando se pausa, seguí cantando vos donde quedó.',ver:'ambas',sonar:1,pts:2,peso:2},
+ {ico:'😗',t:'Tarareala',d:'Mirá la canción en secreto en tu celu y tarareala sin letra. Los demás tienen que adivinar.',ver:'secreto',pts:2,peso:2},
+ {ico:'🙊',t:'Mímica',d:'Mirá la canción en secreto en tu celu y actuala sin hablar. Los demás tienen que adivinarla.',ver:'secreto',pts:3,peso:1},
+ {ico:'💃',t:'¡A bailar!',d:'Suena la canción: bailala con todo hasta que termine el reloj.',ver:'ambas',sonar:1,pts:1,peso:1},
+ {ico:'⚡',t:'¡Duelo!',d:'Suena para TODOS. El primero que grite el nombre se lleva los puntos.',ver:'nada',sonar:1,pts:2,todos:1,peso:2},
+ {ico:'🗣️',t:'¿Quién la canta?',d:'Escuchá y decí quién la canta.',ver:'nada',sonar:1,pts:1,peso:2}
+];
+const nombreDe=(J,id)=>(J.jug.find(j=>j.id===id)||{}).n||'?';
+let ac;const bip=(f,d)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+function mostrar(s){['armar','sala','juego','fin','unirse','cel'].forEach(x=>$(x).hidden=x!==s);scrollTo(0,0)}
+function pintarTablero(el,J,yo){const orden=[...J.jug].sort((a,b)=>(J.pts[b.id]||0)-(J.pts[a.id]||0));const ahora=J.fase==='juego'&&J.jug.length?J.jug[J.turno%J.jug.length].id:null;
+ el.replaceChildren(...orden.map(j=>{const d=document.createElement('div');d.className='eq c'+(J.jug.indexOf(j)%6)+(j.id===yo?' yo':'')+(j.id===ahora?' ahora':'');d.innerHTML='<b></b><span></span>';d.firstChild.textContent=j.n;d.lastChild.textContent=J.pts[j.id]||0;return d}))}
+
+/* ================= PANTALLA PRINCIPAL ================= */
+let H=guardado(CLAVE)||{listas:['cumbia','rock','hits2000'],cuantas:3,segs:30};
+const guardarH=()=>guardar(CLAVE,H);
+const opciones=(id,items,get,set)=>{$(id).replaceChildren(...items.map(([v,t,s])=>{const b=document.createElement('button');b.type='button';b.innerHTML=t+(s?`<small>${s}</small>`:'');b.setAttribute('aria-pressed',get(v));b.onclick=()=>{set(v);armar()};return b}))};
+function armar(){opciones('listas',Object.entries(LISTAS).map(([k,l])=>[k,l.nombre,l.c.length+' canciones']),k=>H.listas.includes(k),k=>{H.listas=H.listas.includes(k)?H.listas.filter(x=>x!==k):[...H.listas,k]});
+ opciones('cuantas',[[2,'2'],[3,'3'],[5,'5'],[8,'8']],v=>H.cuantas===v,v=>{H.cuantas=v});
+ opciones('segs',[[20,'20 s'],[30,'30 s'],[45,'45 s'],[0,'Sin reloj']],v=>H.segs===v,v=>{H.segs=v});$('crear').disabled=!H.listas.length;guardarH()}
+const linkSala=()=>location.href.split('#')[0]+'#'+H.sala;
+/* Lo que ven los celulares. La canción va solo cuando se puede mostrar (o en secreto para quien juega). */
+function publico(){const J=H.J;if(!J)return{fase:'sala',jug:(H.jug||[]).map(j=>({id:j.id,n:j.n})),pts:{}};
+ const e={fase:J.fase,jug:J.jug,pts:J.pts,turno:J.turno,total:J.total,saco:!!J.d,rev:!!J.rev};
+ if(J.d){const D=DES[J.d.k],[c,a]=J.d.c;let m=null;if(J.rev||D.ver==='ambas'||D.ver==='secreto')m=[c,a];else if(D.ver==='titulo')m=[c,''];else if(D.ver==='artista')m=[a,''];e.d={k:J.d.k,c:m}}
+ return e}
+let subiendo=false,otraVez=false;
+async function subir(limpiar){if(!H.sala)return;if(subiendo){otraVez=true;return}subiendo=true;try{await servidor({accion:'adv_poner',sala:H.sala,est:JSON.stringify(publico()),limpiar:!!limpiar})}finally{subiendo=false;if(otraVez){otraVez=false;subir()}}}
+$('crear').onclick=async()=>{$('crear').disabled=true;$('errA').textContent='Creando…';const r=await servidor({accion:'adv_crear',est:'{"fase":"sala","jug":[],"pts":{}}'});$('crear').disabled=false;
+ if(!r.ok){$('errA').textContent=r.error||'No pudimos crear la partida.';return}$('errA').textContent='';H.sala=r.sala;H.jug=[];delete H.J;guardarH();irSala()};
+function irSala(){mostrar('sala');$('cod').textContent=H.sala;const q=qrcode(0,'M');q.addData(linkSala());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});pintarSala();escuchar()}
+$('mandar').onclick=async()=>{try{if(navigator.share)await navigator.share({text:'¡Sumate a Adiviná la canción! '+linkSala()});else{await navigator.clipboard.writeText(linkSala());$('mandar').textContent='¡Link copiado!'}}catch(e){}};
+const quitados=[];
+function pintarSala(){const L=H.jug||[];$('cuantosJ').textContent=L.length?`${L.length} ${L.length===1?'jugador':'jugadores'}`:'Todavía no se sumó nadie';
+ $('jugs').replaceChildren(...L.map(j=>{const li=document.createElement('li');li.textContent=j.n;const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','Sacar a '+j.n);x.onclick=()=>{H.jug=H.jug.filter(y=>y.id!==j.id);quitados.push(j.id);guardarH();pintarSala();servidor({accion:'adv_poner',sala:H.sala,est:JSON.stringify(publico()),quitar:[j.id]})};li.append(x);return li}));$('empezar').disabled=L.length<2}
+$('sumarSin').onclick=()=>{const n=$('sinCelu').value.trim();if(!n)return;H.jug.push({id:'local'+Date.now(),n,local:1});$('sinCelu').value='';guardarH();pintarSala();subir()};
+/* Escucha quién se suma y si alguien tocó "Sacar desafío" en su celu */
+let oyendo=null;
+function escuchar(){clearInterval(oyendo);oyendo=setInterval(async()=>{const r=await servidor({accion:'adv_ver',sala:H.sala});if(!r.ok)return;
+ if(!H.J){const locales=(H.jug||[]).filter(j=>j.local),antes=JSON.stringify(H.jug);H.jug=[...r.jug.filter(j=>!quitados.includes(j.id)),...locales];if(JSON.stringify(H.jug)!==antes){guardarH();pintarSala();subir()}}
+ else if(r.ped&&H.J.fase==='juego'&&!H.J.d&&r.ped.que==='sacar'&&r.ped.de===turnoId()&&r.ped.t!==H.ultPed){H.ultPed=r.ped.t;sacar()}},2000)}
+$('empezar').onclick=()=>{H.J={fase:'juego',jug:H.jug.map(j=>({id:j.id,n:j.n,local:j.local?1:0})),pts:Object.fromEntries(H.jug.map(j=>[j.id,0])),turno:0,total:H.jug.length*H.cuantas,hecho:(H.J0||[]),ult:-1,d:null};guardarH();mostrar('juego');pintarJuego();subir(true)};
+const turnoId=()=>H.J.jug[H.J.turno%H.J.jug.length].id;
+let girando=false,robando=false,reloj=null;
+function pintarJuego(){const J=H.J;if(J.fase==='fin')return pintarFin();pintarTablero($('tablero'),J);$('ronda').textContent=`Vuelta ${Math.floor(J.turno/J.jug.length)+1} de ${H.cuantas}`;
+ $('turno').innerHTML='Le toca a <span></span>';$('turno').lastChild.textContent=nombreDe(J,turnoId());$('antes').hidden=!!J.d;$('desafio').hidden=!J.d;$('otroDes').hidden=!J.d||!!J.juzgado;if(J.d&&!girando)pintarDesafio()}
+function cancionNueva(){const J=H.J,todas=H.listas.flatMap(k=>LISTAS[k].c);let lib=todas.filter(c=>!J.hecho.includes(c[0]));if(!lib.length){J.hecho=[];lib=todas}return lib[Math.floor(Math.random()*lib.length)]}
+function desafioNuevo(){const J=H.J,bolsa=DES.flatMap((d,k)=>k===J.ult?[]:Array(d.peso).fill(k));return bolsa[Math.floor(Math.random()*bolsa.length)]}
+function sacar(){const J=H.J;pararTodo();robando=false;J.d={k:desafioNuevo(),c:cancionNueva()};J.ult=J.d.k;J.rev=false;J.juzgado=false;guardarH();subir(true);
+ girando=true;$('antes').hidden=true;$('desafio').hidden=false;['cancion','secTxt','musica','juzgar','robo','sigue','arrancar','vale','dd'].forEach(x=>$(x).hidden=true);$('reloj').textContent='';$('dt').textContent='';let n=0;
+ const g=setInterval(()=>{$('ico').textContent=DES[n++%DES.length].ico;bip(400+n*40,.05);if(n>12){clearInterval(g);girando=false;pintarJuego()}},70)}
+function pintarDesafio(){const J=H.J,D=DES[J.d.k],[c,a]=J.d.c;$('ico').textContent=D.ico;$('dt').textContent=D.t;$('dd').textContent=D.d;$('dd').hidden=false;$('vale').hidden=false;$('vale').textContent=(D.todos?'Para todos · ':'')+(D.pts===1?'1 punto':D.pts+' puntos');
+ const ver=J.rev?'ambas':D.ver;$('tit').textContent=ver==='artista'?a:(ver==='nada'||ver==='secreto')?'':c;$('art').textContent=ver==='ambas'?a:'';$('cancion').hidden=!['titulo','artista','ambas'].includes(ver);
+ const local=!!(J.jug.find(j=>j.id===turnoId())||{}).local,sec=D.ver==='secreto'&&!J.rev;$('secTxt').hidden=!sec;$('secTxt').textContent=local?'🤫 No tiene celu: que se acerque solo a mirar la canción.':'🤫 La canción le aparece en secreto en su celu.';
+ if(sec&&local){$('cancion').hidden=false;$('tit').textContent=c;$('art').textContent=a}
+ $('musica').hidden=!D.sonar||!!J.juzgado;$('arrancar').hidden=!H.segs||!!J.juzgado;$('arrancar').disabled=!!reloj;if(!reloj)$('reloj').textContent=J.juzgado?'':(H.segs||'');
+ $('juzgar').hidden=!!D.todos||!!J.juzgado||robando;$('robo').hidden=!((D.todos&&!J.juzgado)||robando);if(D.todos&&!J.juzgado)robo('¿Quién lo gritó primero?',D.pts,true);$('sigue').hidden=!J.juzgado;
+ $('siguiente').textContent=J.turno+1>=J.total?'🏆 Ver quién ganó':'Siguiente turno ➜';$('desafio').classList.remove('sale');void $('desafio').offsetWidth;$('desafio').classList.add('sale')}
+$('sacar').onclick=sacar;$('otroDes').onclick=sacar;
+$('arrancar').onclick=()=>{if(reloj)return;let q=H.segs;$('arrancar').disabled=true;reloj=setInterval(()=>{q--;$('reloj').textContent=q;$('reloj').classList.toggle('poco',q<=5);if(q<=5&&q>0)bip(880,.12);if(q<=0){clearInterval(reloj);reloj=null;bip(330,.7);$('reloj').textContent='¡Tiempo!';pausar()}},1000)};
+function pararReloj(){clearInterval(reloj);reloj=null;$('reloj').classList.remove('poco')}
+const revelar=()=>{H.J.rev=true;pausar()};
+$('bien').onclick=()=>{pararReloj();revelar();punto(turnoId(),DES[H.J.d.k].pts)};
+$('mal').onclick=()=>{pararReloj();revelar();robando=true;robo('¿Alguien más la sabía? Se roba 1 punto',1,false);pintarDesafio();subir()};
+function robo(txt,p,todos){const yo=turnoId();$('rq').textContent=txt;
+ $('quien').replaceChildren(...H.J.jug.filter(j=>todos||j.id!==yo).map(j=>{const b=document.createElement('button');b.className='c'+(H.J.jug.indexOf(j)%6);b.textContent=`+${p} ${j.n}`;b.onclick=()=>{pararReloj();revelar();punto(j.id,p)};return b}),
+  Object.assign(document.createElement('button'),{className:'li',style:'color:#7b2ff7;background:#eee7fa',textContent:'Nadie',onclick:()=>{pararReloj();revelar();punto(null,0)}}))}
+function punto(id,p){const J=H.J;robando=false;if(id&&p){J.pts[id]=(J.pts[id]||0)+p;confeti(70);bip(660,.15);setTimeout(()=>bip(990,.25),130)}J.hecho.push(J.d.c[0]);J.juzgado=true;guardarH();pintarJuego();subir()}
+$('siguiente').onclick=()=>{const J=H.J;pararTodo();J.turno++;J.d=null;J.rev=false;J.juzgado=false;if(J.turno>=J.total)J.fase='fin';guardarH();pintarJuego();subir(true)};
+$('terminar').onclick=()=>{if(confirm('¿Terminar el juego y ver quién ganó?')){pararTodo();H.J.fase='fin';guardarH();pintarJuego();subir(true)}};
+function pintarFin(){const J=H.J,max=Math.max(...J.jug.map(j=>J.pts[j.id]||0)),g=J.jug.filter(j=>(J.pts[j.id]||0)===max).map(j=>j.n);
+ $('podio').textContent=max===0?'¡Empate en cero!':g.length>1?'¡Empate! '+g.join(' y '):'¡Ganó '+g[0]+'!';pintarTablero($('tabFin'),J);mostrar('fin');confeti(220)}
+$('otra').onclick=()=>{H.jug=H.J.jug;H.J0=H.J.hecho;delete H.J;$('empezar').onclick()};
+$('nueva').onclick=()=>{clearInterval(oyendo);delete H.J;delete H.sala;H.jug=[];guardarH();mostrar('armar');armar()};
+function pararTodo(){pararReloj();pausar()}
+
+/* Música: YouTube adentro, tapado, arrancando en una parte al azar. Si un video no se deja poner acá, prueba el siguiente. */
+let yt=null,ytListo=false,ytIds=[],ytI=0,ytTimer=null,azarPend=false;
+function cargarYT(){if(document.getElementById('ytapi'))return;const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.append(s)}
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:300,height:150,playerVars:{controls:0,disablekb:1,fs:0,modestbranding:1,playsinline:1,rel:0,iv_load_policy:3},events:{onReady:()=>{ytListo=true},
+ onError:()=>{ytI++;if(ytI<ytIds.length){$('onda').textContent='Buscando otra versión…';azarPend=true;yt.loadVideoById({videoId:ytIds[ytI],startSeconds:40})}else $('onda').textContent='Esta no se puede escuchar acá: tocá «Cambiar desafío».'},
+ onStateChange:e=>{if(e.data===1){$('tapa').classList.add('gira');saltoAzar()}else if(e.data===2||e.data===0)$('tapa').classList.remove('gira')}}})};
+function saltoAzar(){if(!azarPend)return;azarPend=false;const dur=yt.getDuration()||180,ini=Math.floor(dur*(.15+Math.random()*.55));yt.seekTo(ini,true);$('onda').textContent='♪ Sonando una parte al azar ♪';clearTimeout(ytTimer);ytTimer=setTimeout(pausar,20000)}
+function escucharParte(){if(!ytListo){$('onda').textContent='Cargando el reproductor…';cargarYT();setTimeout(escucharParte,800);return}
+ const ids=H.J.d.c[2]||[];azarPend=true;if(ids.join()!==ytIds.join()){ytIds=ids;ytI=0;yt.loadVideoById({videoId:ytIds[0],startSeconds:40})}else{yt.playVideo();if(yt.getPlayerState()===1)saltoAzar()}}
+function pausar(){clearTimeout(ytTimer);try{if(yt&&yt.pauseVideo)yt.pauseVideo()}catch(e){}$('tapa').classList.remove('gira')}
+$('play').onclick=()=>{const st=yt&&yt.getPlayerState?yt.getPlayerState():-1;if(st===2&&ytIds.join()===(H.J.d.c[2]||[]).join()){yt.playVideo();clearTimeout(ytTimer);ytTimer=setTimeout(pausar,20000)}else escucharParte()};
+$('otraParte').onclick=()=>{azarPend=true;if(yt&&yt.getPlayerState&&yt.getPlayerState()===1)saltoAzar();else escucharParte()};
+$('pausa').onclick=pausar;
+
+/* ================= CELULAR DE CADA JUGADOR ================= */
+const C={v:0,yo:disp(),est:null};
+function celular(){$('codJ').textContent=SALA_URL;const yo=guardado('adivina-nombre');if(yo)$('nombre').value=yo;
+ if(guardado('adivina-sala')===SALA_URL&&yo){entrarCel();return}mostrar('unirse')}
+$('entrar').onclick=entrarCel;$('nombre').onkeydown=e=>{if(e.key==='Enter')entrarCel()};
+let latido=null;
+async function entrarCel(){const n=$('nombre').value.trim();if(!n){mostrar('unirse');$('errJ').textContent='Escribí tu nombre';return}$('entrar').disabled=true;$('errJ').textContent='Entrando…';
+ const r=await servidor({accion:'adv_unirse',sala:SALA_URL,nombre:n});$('entrar').disabled=false;if(!r.ok){mostrar('unirse');$('errJ').textContent=r.error||'No pudimos entrar.';return}
+ guardar('adivina-nombre',n);guardar('adivina-sala',SALA_URL);$('errJ').textContent='';mostrar('cel');$('cajaCel').innerHTML='<div class="ico">⏳</div><p style="font-size:22px;margin-top:8px">¡Ya estás! Esperando que empiece el juego…</p>';mirar();clearInterval(latido);latido=setInterval(mirar,2500)}
+let mirando=false,ultTurno=null;
+async function mirar(){if(mirando)return;mirando=true;try{const r=await servidor({accion:'adv_ver',sala:SALA_URL});if(!r.ok){if(!r.red)$('cajaCel').textContent=r.error||'';return}if(r.v===C.v)return;C.v=r.v;
+ const E=JSON.parse(r.est||'{}');if(!E.jug||!E.jug.length)E.jug=r.jug;E.pts=E.pts||{};C.est=E;pintarCel()}finally{mirando=false}}
+function pintarCel(){const E=C.est,yo=C.yo,mio=E.jug.find(j=>j.id===yo);$('yoTxt').innerHTML='<b></b>';$('yoTxt').firstChild.textContent=(mio?mio.n:guardado('adivina-nombre'))+' · '+(E.pts[yo]||0)+((E.pts[yo]||0)===1?' punto':' puntos');
+ pintarTablero($('tabCel'),E,yo);const caja=$('cajaCel');
+ if(E.fase==='sala'){$('turnoCel').textContent='';caja.innerHTML='<div class="ico">⏳</div><p style="font-size:22px;margin-top:8px">¡Ya estás! Esperando que empiece el juego…</p>';return}
+ if(E.fase==='fin'){const max=Math.max(...E.jug.map(j=>E.pts[j.id]||0)),g=E.jug.filter(j=>(E.pts[j.id]||0)===max);$('turnoCel').textContent='';caja.innerHTML='<div class="ico">🏆</div><div class="dt"></div>';caja.querySelector('.dt').textContent=g.some(j=>j.id===yo)?'¡Ganaste!':'Ganó '+g.map(j=>j.n).join(' y ');if(!C.festejo){C.festejo=1;confeti(200)}return}
+ C.festejo=0;const ahora=E.jug[E.turno%E.jug.length],mio2=!!ahora&&ahora.id===yo;$('turnoCel').innerHTML=mio2?'<span>¡Te toca!</span>':'Le toca a <span></span>';if(!mio2)$('turnoCel').lastChild.textContent=ahora?ahora.n:'';
+ if(mio2&&ultTurno!==E.turno){ultTurno=E.turno;try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}bip(880,.15)}
+ if(!E.saco){caja.innerHTML=mio2?'<button class="am big" id="pedir">🎲 Sacar desafío</button>':'<div class="ico">🎲</div><p style="font-size:20px;margin-top:8px">Esperando que saque su desafío…</p>';
+  if(mio2)$('pedir').onclick=async()=>{$('pedir').disabled=true;$('pedir').textContent='¡Ahí va!';await servidor({accion:'adv_pedir',sala:SALA_URL,que:'sacar'})};return}
+ const D=DES[E.d.k];caja.innerHTML='<div class="ico"></div><div class="dt"></div><div class="dd"></div><div class="vale"></div><div class="cancion"><p class="era" hidden style="font-size:18px">La respuesta era:</p><div class="tit"></div><div class="art"></div></div><div class="fila" id="secBox"></div>';
+ caja.querySelector('.ico').textContent=D.ico;caja.querySelector('.dt').textContent=D.t;caja.querySelector('.dd').textContent=D.d;caja.querySelector('.vale').textContent=(D.todos?'Para todos · ':'')+(D.pts===1?'1 punto':D.pts+' puntos');
+ const [c,a]=E.d.c||['',''],t=caja.querySelector('.tit'),ar=caja.querySelector('.art');
+ if(D.ver==='secreto'&&!E.rev){if(mio2){const v=document.createElement('button');v.className='tu';v.textContent='👀 Ver en secreto';let ab=false;v.onclick=()=>{ab=!ab;t.textContent=ab?c:'';ar.textContent=ab?a:'';v.textContent=ab?'🙈 Esconder':'👀 Ver en secreto'};$('secBox').append(v)}else t.textContent='🤫'}
+ else{t.textContent=c||'';ar.textContent=a||'';if(D.ver==='nada'&&!E.rev)t.textContent='♪ ♪ ♪'}
+ caja.querySelector('.era').hidden=!E.rev}
+
+/* Papelitos */
+const cv=$('conf'),cx=cv.getContext('2d');let P=[];
+function confeti(n){cv.width=innerWidth;cv.height=innerHeight;const vacio=!P.length;for(let k=0;k<n;k++)P.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.3,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6.3,c:['#ffd23f','#3be8d0','#ff3d9a','#fff','#b9a6ff'][k%5]});if(vacio)anim()}
+function anim(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.y<cv.height+20);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-5,-3,10,6);cx.restore()});if(P.length)requestAnimationFrame(anim);else cx.clearRect(0,0,cv.width,cv.height)}
+
+/* Arranque: con #CÓDIGO es el celular de un jugador; sin código, la pantalla principal */
+if(SALA_URL.length===5)celular();
+else{if(![2,3,5,8].includes(H.cuantas))H.cuantas=3;armar();cargarYT();
+ if(H.sala&&H.J){mostrar('juego');pintarJuego();escuchar()}else if(H.sala)irSala();else mostrar('armar')}
+</script></body></html>
