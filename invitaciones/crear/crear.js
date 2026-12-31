@@ -15,7 +15,14 @@ $('lNombre').firstElementChild.textContent = cumple ? '¿Quién cumple?' : T.lNo
 ['nombre', 'edad', 'lugar', 'mensaje', 'titulo'].forEach(k => { f.elements[k].placeholder = ej[k] || ''; });
 (T.sugeridos || []).forEach(s => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: s }); b.onclick = () => { f.elements.titulo.value = s; }; $('chips').append(b); });
 if (!cumple && T.sugeridos) f.elements.titulo.value = ej.titulo;
-INV.CAMPOS.forEach(k => { f.elements[k].maxLength = INV.LARGO[k]; });
+/* Música: la del modelo o cualquiera de las otras, con botón para escucharla */
+const NOM = INV.MUSICAS; f.elements.musica.append(new Option(T.musica ? `${NOM[T.musica]} (la del modelo)` : 'Sin música', ''), ...Object.keys(NOM).filter(k => k !== T.musica && (T.musica || k !== 'no')).map(k => new Option(NOM[k], k)));
+const prueba = new Audio(); prueba.loop = true; let oyendo = '';
+const parar = () => { prueba.pause(); oyendo = ''; $('oir').textContent = '▶ Escuchar'; };
+$('oir').onclick = () => { const c = INV.cancion({ musica: f.elements.musica.value }, T); if (!c || oyendo === c) { parar(); return; } prueba.src = `../musica/${c}.mp3`; prueba.play().catch(() => {}); oyendo = c; $('oir').textContent = '■ Parar'; };
+f.elements.musica.onchange = () => { if (oyendo) { oyendo = ''; $('oir').click(); } };
+$('oir').hidden = false; f.addEventListener('submit', parar);
+INV.CAMPOS.filter(k => k !== 'musica').forEach(k => { f.elements[k].maxLength = INV.LARGO[k]; });
 const hoy = new Date(); f.elements.fecha.min = f.elements.limite.min = new Date(hoy - hoy.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const previo = INV.leer(location.hash.slice(1).split('.')[0]); if (previo) INV.CAMPOS.forEach(k => { f.elements[k].value = previo[k]; });
 

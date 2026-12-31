@@ -1,17 +1,21 @@
 /* Invitaciones: los datos viajan dentro del link (después del #), nunca pasan por un servidor. */
 const INV = (() => {
-  const CAMPOS = ['nombre', 'edad', 'fecha', 'desde', 'hasta', 'lugar', 'direccion', 'tel', 'limite', 'mensaje', 'titulo'];
-  const LARGO = { nombre: 40, edad: 3, fecha: 10, desde: 5, hasta: 5, lugar: 50, direccion: 90, tel: 20, limite: 10, mensaje: 160, titulo: 34 };
+  const CAMPOS = ['nombre', 'edad', 'fecha', 'desde', 'hasta', 'lugar', 'direccion', 'tel', 'limite', 'mensaje', 'titulo', 'musica'];
+  const LARGO = { nombre: 40, edad: 3, fecha: 10, desde: 5, hasta: 5, lugar: 50, direccion: 90, tel: 20, limite: 10, mensaje: 160, titulo: 34, musica: 10 };
+  const MUSICAS = { magica: 'Cajita mágica', alegre: 'Alegre acústica', pop: 'Pop para bailar', no: 'Sin música' }; // '' = la del modelo
   const ABC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'; // sin - ni _ para que WhatsApp no corte el link
   function limpiar(d) {
     const o = {};
     CAMPOS.forEach(k => { o[k] = String((d && d[k]) || '').trim().slice(0, LARGO[k]); });
     ['fecha', 'limite'].forEach(k => { if (!/^\d{4}-\d\d-\d\d$/.test(o[k]) || isNaN(new Date(o[k] + 'T12:00'))) o[k] = ''; });
     ['desde', 'hasta'].forEach(k => { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(o[k])) o[k] = ''; });
+    if (!Object.hasOwn(MUSICAS, o.musica)) o.musica = '';
     return o;
   }
+  // La música que suena: la elegida, o la del modelo si no eligieron ('' si no hay)
+  const cancion = (d, t) => d.musica === 'no' ? '' : d.musica || (t && t.musica) || '';
   function codificar(d) {
-    const o = limpiar(d), b = new TextEncoder().encode(CAMPOS.map(k => o[k].replace(/[\x1f]/g, ' ')).join('\x1f'));
+    const o = limpiar(d), b = new TextEncoder().encode(CAMPOS.filter(k => k !== 'musica' || o.musica).map(k => o[k].replace(/[\x1f]/g, ' ')).join('\x1f'));
     let n = 1n, s = '';
     b.forEach(x => { n = n * 256n + BigInt(x); });
     while (n > 0n) { s = ABC[Number(n % 62n)] + s; n /= 62n; }
@@ -53,5 +57,5 @@ const INV = (() => {
   const API = 'https://script.google.com/macros/s/AKfycbzSiVwZQIY6q-6s69mKwDqDL1k0qU9mfZB2YlycLJl1MFBLyzIrCSmiTZGbjw5QhoUt/exec';
   async function servidor(d) { const r = await fetch(API, { method: 'POST', body: JSON.stringify(d) }); return r.json(); }
   async function huella(tema, datos) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(tema + '#' + datos)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 40); }
-  return { API, servidor, huella, CAMPOS, LARGO, limpiar, codificar, leer, fechaLarga, horario, telefono, ejemplo };
+  return { MUSICAS, cancion, API, servidor, huella, CAMPOS, LARGO, limpiar, codificar, leer, fechaLarga, horario, telefono, ejemplo };
 })();

@@ -12,3 +12,6 @@ button{font:19px Mon,sans-serif;border:0;border-radius:40px;padding:14px 20px;cu
 .barra{background:#fff;padding:10px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0001}.barra>*{max-width:480px;margin:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.barra button{margin:0;font-size:16px;padding:12px 4px}.barra .v{grid-column:1/4;font-size:19px}
 #activar{grid-template-columns:1fr 1fr}#activar p{grid-column:1/3;font-size:16px}#activar input{margin:0;grid-column:1/3}#activar .v{grid-column:auto;font-size:17px}
 #aviso{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#43303f;color:#fff;border-radius:22px;padding:9px 20px;z-index:20;text-align:center;width:max-content;max-width:90vw}#aviso:empty{display:none}
+select{display:block;flex:1;min-width:0;font:18px Mon,sans-serif;color:#43303f;padding:12px 13px;border:2px solid var(--cardB);border-radius:14px;background:#fff;min-height:52px}select:focus{outline:3px solid var(--cardB);border-color:var(--btn)}
+.musrow{display:flex;gap:8px;margin-top:4px;align-items:stretch}#oir{flex:none;font:600 16px Mon,sans-serif;padding:0 14px;border-radius:14px;border:2px solid var(--btn);background:#fff;color:var(--btn);cursor:pointer;min-height:52px}
+.musrow select{width:auto;flex:1 1 0;margin:0}.musrow #oir{width:auto;margin:0;flex:0 0 auto}

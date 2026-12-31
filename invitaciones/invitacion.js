@@ -19,7 +19,7 @@ ${T.capas.map(capa).join('')}${T.frente?'<img class="frente" src="img/frente.web
 <div class="card" id="cLugar"><h2>¿Dónde?</h2><div class="gr" id="lugar"></div><div id="direccion"></div><a class="btn" id="mapa" target="_blank" rel="noopener noreferrer"></a></div>
 <div class="card" id="cMensaje">${T.tarjeta?`<img class="h3c" src="img/${T.tarjeta}.webp" alt="">`:''}<div class="gr" id="mensaje" style="margin-top:14px"></div></div>
 <div class="card" id="cConf"><h2>${T.venis}</h2><div id="limite"></div><button class="btn v" id="si">${T.si}</button> <button class="btn c" id="no">${T.no}</button><div id="avisoTel" style="font-size:17px;margin-top:10px" hidden></div></div></section></div>
-<button class="son" id="son" aria-label="Música" hidden>🔊</button><audio id="mus" ${T.musica?`src="../musica/${T.musica}.mp3"`:''} loop preload="auto"></audio>`;
+<button class="son" id="son" aria-label="Música" hidden>🔊</button><audio id="mus" loop preload="auto"></audio>`;
 // La marca de muestra se saca solo si el servidor reconoce la firma. Le mandamos una huella, nunca los datos de la fiesta.
 async function verificar(datos,firma){
   const m=$('muestra');if(!datos||!firma||!INV.API){m.hidden=false;return}
@@ -27,10 +27,10 @@ async function verificar(datos,firma){
 }
 
 // Arreglos de invitaciones ya mandadas (ej. faltó la hora): arreglos.json guarda, por huella, solo los campos corregidos.
-let ARR=null,BUSCADO=false;
+let ARR=null,BUSCADO=false,SON=null;
 async function arreglos(datos){if(BUSCADO)return;BUSCADO=true;try{const j=await fetch(new URL('../arreglos.json',location.href),{cache:'no-store'}).then(r=>r.json());const a=j[await INV.huella(TEMA,datos)];if(a){const ok={};['desde','hasta','lugar','direccion','fecha','limite','mensaje'].forEach(k=>{if(k in a)ok[k]=String(a[k])});ARR=ok;pintar()}}catch(e){}}
 function pintar(){
-  const [datos,firma]=location.hash.slice(1).split('.');const leido=INV.leer(datos);D=leido||{...INV.limpiar({...INV.ejemplo(),desde:'19:00',...T.ej}),...(T.tipo==='cumple'?{desde:'16:00',hasta:'19:00'}:{})};verificar(leido?datos:'',firma);if(leido){if(ARR)Object.assign(D,ARR);else arreglos(datos)}
+  const [datos,firma]=location.hash.slice(1).split('.');const leido=INV.leer(datos);D=leido||{...INV.limpiar({...INV.ejemplo(),desde:'19:00',...T.ej}),...(T.tipo==='cumple'?{desde:'16:00',hasta:'19:00'}:{})};verificar(leido?datos:'',firma);if(leido){if(ARR)Object.assign(D,ARR);else arreglos(datos)}const c=INV.cancion(D,T);if(c!==SON){SON=c;if(c)mus.src=`../musica/${c}.mp3`;else{mus.pause();mus.removeAttribute('src')}if(abierto){$('son').hidden=!SON;if(SON)musica()}}
   const pon=(i,t)=>{$(i).textContent=t;$(i).style.display=t?'':'none'};
   pon('sup',D.titulo||T.sup||'');pon('nombre',D.nombre);pon('edad',D.edad?`Cumplo ${D.edad}`:'');$('cuando').replaceChildren(...[INV.fechaLarga(D.fecha),INV.horario(D)].filter(Boolean).flatMap((s,k)=>[k?' ':'',Object.assign(document.createElement('span'),{textContent:(k?'· ':'')+s})]));const [q1,q2]=$('cuando').querySelectorAll('span');if(q2&&q2.offsetTop>q1.offsetTop)q2.textContent=q2.textContent.slice(2);
   pon('fecha',INV.fechaLarga(D.fecha));pon('hora',INV.horario(D));pon('lugar',D.lugar);pon('direccion',D.direccion);pon('mensaje',D.mensaje);
@@ -50,8 +50,8 @@ function cuenta(){
 }
 const mus=$('mus');mus.volume=.6;let quiere=true;
 function musica(){$('son').textContent=quiere?'🔊':'🔇';quiere?mus.play().catch(()=>{}):mus.pause()}
-$('son').onclick=()=>{quiere=!quiere;musica()};document.addEventListener('visibilitychange',()=>document.hidden?mus.pause():(abierto&&T.musica&&musica()));
-let abierto=false;$('sobre').onclick=()=>{if(abierto)return;abierto=true;$('sobre').classList.add('abre');$('son').hidden=!T.musica;if(T.musica)musica();setTimeout(()=>{fiesta(70)},1500);setTimeout(()=>{document.body.classList.remove('cerrado');$('sobre').remove()},2700)};
+$('son').onclick=()=>{quiere=!quiere;musica()};document.addEventListener('visibilitychange',()=>document.hidden?mus.pause():(abierto&&SON&&musica()));
+let abierto=false;$('sobre').onclick=()=>{if(abierto)return;abierto=true;$('sobre').classList.add('abre');$('son').hidden=!SON;if(SON)musica();setTimeout(()=>{fiesta(70)},1500);setTimeout(()=>{document.body.classList.remove('cerrado');$('sobre').remove()},2700)};
 const texto=si=>{const q=T.tipo==='cumple'?`al cumple de ${D.nombre}`:T.tipo==='evento'?`a «${D.nombre}»`:`al festejo de ${D.nombre}`,e=T.emoji?' '+T.emoji:'';
   return T.tipo==='evento'?(si?`Hola, confirmo mi asistencia ${q}.`:`Hola, gracias por la invitación ${q}. No podré asistir.`):si?`¡Hola! Confirmo que voy ${q}${e}`:`¡Hola! Gracias por la invitación ${q}. Esta vez no puedo ir${e}`};
 function responder(si){
