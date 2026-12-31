@@ -10,7 +10,7 @@ window.JUEGO={clave:'probable',titulo:'¿Quién es más probable que…?',minimo
  puntos(q,resp,conteo){const max=Math.max(0,...conteo),ok=max?conteo.map((c,i)=>c===max?i:-1).filter(i=>i>=0):[],suma={};if(ok.length&&ok.length<=2)Object.entries(resp).forEach(([id,r])=>{if(ok.includes(r.o))suma[id]=1});
   const n=ok.map(i=>q.ops[i]);return{ok,suma,nota:!max?'Nadie votó. ¡Qué callados!':ok.length>2?'¡Empate múltiple! Nadie suma.':(ok.length>1?'¡Empate entre ':'¡El grupo eligió a ')+n.join(' y ')+'!'}},
  icono:(q,R)=>R.ok.some(i=>q.ids?q.ids[i]===yo:q.ops[i]===$('yoN').textContent)?'👑':'🗳️',
- veredicto(q,R,voto,p){const n=R.ok.map(i=>q.ops[i]);if(!n.length)return'Nadie votó esta vez';const yoFui=n.includes($('yoN').textContent);return(yoFui?'¡Te eligieron a vos!':n.length>2?'Empate múltiple':'Eligieron a '+n.join(' y '))+(p?' Sumás 1 punto.':'')},
+ veredicto(q,R,voto,p){const n=R.ok.map(i=>q.ops[i]);if(!n.length)return'Nadie votó esta vez';const yoFui=n.includes($('yoN').textContent);return(yoFui?'¡Te eligieron a vos!':n.length>2?'Empate múltiple':'Eligieron a '+n.join(' y '))+(p?(yoFui||n.length>2?'':'.')+' Sumás 1 punto.':'')},
  premios(J,jug){const v={};J.hist.forEach(x=>{if(x.ids)x.conteo.forEach((c,i)=>v[x.ids[i]]=(v[x.ids[i]]||0)+c)});const nom=id=>(jug.find(j=>j.id===id)||{}).n||'Alguien',o=Object.entries(v).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);if(!o.length)return[];
   const l=o.filter(x=>x[1]===o[0][1]),r=['👑 Con más votos en toda la noche: '+l.map(x=>nom(x[0])).join(' y ')+' ('+o[0][1]+(o[0][1]===1?' voto).':' votos).')];
   const s=J.hist.filter(x=>x.ids&&x.ok.length===1).sort((a,b)=>Math.max(...b.conteo)-Math.max(...a.conteo))[0];if(s)r.push('🎯 En lo que más coincidieron: '+s.n+' ¡'+nom(s.ok[0])+'!');return r}};
