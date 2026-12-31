@@ -26,8 +26,11 @@ async function verificar(datos,firma){
   try{const r=await INV.servidor({accion:'verificar',huella:await INV.huella(TEMA,datos),firma});m.hidden=r.ok!==false}catch(e){m.hidden=true} // sin conexión no castigamos a quien compró
 }
 
+// Arreglos de invitaciones ya mandadas (ej. faltó la hora): arreglos.json guarda, por huella, solo los campos corregidos.
+let ARR=null,BUSCADO=false;
+async function arreglos(datos){if(BUSCADO)return;BUSCADO=true;try{const j=await fetch(new URL('../arreglos.json',location.href),{cache:'no-store'}).then(r=>r.json());const a=j[await INV.huella(TEMA,datos)];if(a){const ok={};['desde','hasta','lugar','direccion','fecha','limite','mensaje'].forEach(k=>{if(k in a)ok[k]=String(a[k])});ARR=ok;pintar()}}catch(e){}}
 function pintar(){
-  const [datos,firma]=location.hash.slice(1).split('.');const leido=INV.leer(datos);D=leido||{...INV.limpiar({...INV.ejemplo(),desde:'19:00',...T.ej}),...(T.tipo==='cumple'?{desde:'16:00',hasta:'19:00'}:{})};verificar(leido?datos:'',firma);
+  const [datos,firma]=location.hash.slice(1).split('.');const leido=INV.leer(datos);D=leido||{...INV.limpiar({...INV.ejemplo(),desde:'19:00',...T.ej}),...(T.tipo==='cumple'?{desde:'16:00',hasta:'19:00'}:{})};verificar(leido?datos:'',firma);if(leido){if(ARR)Object.assign(D,ARR);else arreglos(datos)}
   const pon=(i,t)=>{$(i).textContent=t;$(i).style.display=t?'':'none'};
   pon('sup',D.titulo||T.sup||'');pon('nombre',D.nombre);pon('edad',D.edad?`Cumplo ${D.edad}`:'');$('cuando').replaceChildren(...[INV.fechaLarga(D.fecha),INV.horario(D)].filter(Boolean).flatMap((s,k)=>[k?' ':'',Object.assign(document.createElement('span'),{textContent:(k?'· ':'')+s})]));const [q1,q2]=$('cuando').querySelectorAll('span');if(q2&&q2.offsetTop>q1.offsetTop)q2.textContent=q2.textContent.slice(2);
   pon('fecha',INV.fechaLarga(D.fecha));pon('hora',INV.horario(D));pon('lugar',D.lugar);pon('direccion',D.direccion);pon('mensaje',D.mensaje);
