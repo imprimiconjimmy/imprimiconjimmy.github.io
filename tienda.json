@@ -922,6 +922,22 @@
    "img": "img/ml/bingo-pantalla/1.jpg"
   },
   {
+   "id": "juego-adivina",
+   "item": "MLA4408177002",
+   "nombre": "Adiviná la canción (juego en pantalla)",
+   "precio": 6299,
+   "precio_ml": 6999,
+   "img": "img/ml/adivina-cancion/1.jpg"
+  },
+  {
+   "id": "juego-mimica",
+   "item": "MLA4408164470",
+   "nombre": "Luces, cámara, ¡mímica! (juego en pantalla)",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/mimica/1.jpg"
+  },
+  {
    "id": "planilla-cuentas-27",
    "item": "MLA4408152518",
    "nombre": "Mis cuentas 2027",
