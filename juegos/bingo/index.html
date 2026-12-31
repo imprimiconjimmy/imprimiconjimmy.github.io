@@ -58,7 +58,7 @@ function mostrar(){
 function pintar(){
   const n=P.sacadas.length,c=n?P.canciones[P.sacadas[n-1]]:null,fin=n===P.canciones.length;
   $('num').textContent=n?`Canción ${n} de ${P.canciones.length}`:'';$('tema').textContent=!c?'¿Arrancamos?':P.visto?c[0]:'¿Cuál es?';$('quien').textContent=c&&P.visto?c[1]:c?'Ponela a sonar y que la adivinen':'';
-  $('sacar').textContent=n?'Sacar otra':'Sacar canción';$('sacar').disabled=fin;$('oir').hidden=!c;$('ver').hidden=!c||P.visto;if(c)$('oir').href='https://www.youtube.com/results?search_query='+encodeURIComponent(c.join(' '));
+  $('sacar').textContent=n?'Sacar otra':'Sacar canción';$('sacar').disabled=fin;$('oir').hidden=!c;$('ver').hidden=!c||P.visto;if(c)$('oir').textContent=c[2]?'▶ Ponerla en Spotify':'▶ Ponerla en YouTube';$('oir').href=c[2]?'https://open.spotify.com/track/'+c[2]:'https://www.youtube.com/results?search_query='+encodeURIComponent(c.slice(0,2).join(' '));
   const ya=P.visto?P.sacadas:P.sacadas.slice(0,-1);$('tSon').textContent=ya.length?`Ya sonaron ${ya.length}`:'Todavía no sonó ninguna';
   $('son').replaceChildren(...[...ya].reverse().map(i=>el('li',{},P.canciones[i][0]+' ',el('small',{textContent:P.canciones[i][1]}))));
 }
