@@ -912,6 +912,14 @@
    "precio": 8999,
    "precio_ml": 9999,
    "img": "img/ml/diario-pantalla-2027/1.jpg"
+  },
+  {
+   "id": "juego-bingo",
+   "item": "MLA4408139048",
+   "nombre": "Bingo musical en pantalla",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/bingo-pantalla/1.jpg"
   }
  ]
 }
