@@ -41,7 +41,8 @@ input.nom{font:24px Fre,sans-serif;border:0;border-radius:16px;padding:14px;widt
 <h2>1. ¿Qué música?</h2><div class="op" id="listas"></div>
 <h2>2. ¿Cuántas vueltas?</h2><div class="op" id="cuantas"></div>
 <h2>3. Segundos por desafío</h2><div class="op" id="segs"></div>
-<h2>4. Tu número de compra</h2><p style="margin-bottom:10px">Está abajo de cada hoja del PDF: «Compra N.º…»</p><input class="nom" id="codigo" inputmode="numeric" maxlength="24" autocomplete="off" placeholder="Número de compra" aria-label="Número de compra">
+<h2>4. ¿Desde dónde suena la música?</h2><div class="op" id="fuentes"></div>
+<h2>5. Tu número de compra</h2><p style="margin-bottom:10px">Está abajo de cada hoja del PDF: «Compra N.º…»</p><input class="nom" id="codigo" inputmode="numeric" maxlength="24" autocomplete="off" placeholder="Número de compra" aria-label="Número de compra">
 <div class="fila" style="margin-top:24px"><button class="am big" id="crear">Crear la partida</button></div><p class="err" id="errA"></p>
 </section>
 
@@ -62,7 +63,7 @@ input.nom{font:24px Fre,sans-serif;border:0;border-radius:16px;padding:14px;widt
   <div class="cancion" id="cancion"><div class="tit" id="tit"></div><div class="art" id="art"></div></div>
   <p id="secTxt" style="margin-top:12px;font-size:19px;color:#7b2ff7" hidden></p>
   <div class="fila"><button class="li" style="color:#7b2ff7;background:#eee7fa" id="comprobar" hidden>🔊 Escuchar la canción para comprobar</button></div>
-  <div id="musica" hidden><div class="disco"><div id="yt"></div><div class="tapa" id="tapa"><span>💿</span></div></div><div class="onda" id="onda"></div>
+  <div id="musica" hidden><div class="disco"><div id="yt"></div><div id="spw" style="position:absolute;inset:0"><div id="spt"></div></div><div class="tapa" id="tapa"><span>💿</span></div></div><div class="onda" id="onda"></div>
    <div class="fila"><button class="tu" id="play">▶ Escuchar</button><button class="li" style="color:#7b2ff7;background:#eee7fa" id="otraParte">🔀 Otra parte</button><button class="li" style="color:#7b2ff7;background:#eee7fa" id="pausa">⏸ Pausa</button></div></div>
   <div class="reloj" id="reloj"></div><div class="fila"><button class="am" id="arrancar">⏱ Arrancar reloj</button></div>
   <div class="fila" id="juzgar"><button class="si" id="bien">✅ ¡Lo logró!</button><button class="no" id="mal">❌ No</button></div>
@@ -117,6 +118,7 @@ const guardarH=()=>guardar(CLAVE,H);
 const opciones=(id,items,get,set)=>{$(id).replaceChildren(...items.map(([v,t,s])=>{const b=document.createElement('button');b.type='button';b.innerHTML=t+(s?`<small>${s}</small>`:'');b.setAttribute('aria-pressed',get(v));b.onclick=()=>{set(v);armar()};return b}))};
 function armar(){opciones('listas',Object.entries(LISTAS).map(([k,l])=>[k,l.nombre,l.c.length+' canciones']),k=>H.listas.includes(k),k=>{H.listas=H.listas.includes(k)?H.listas.filter(x=>x!==k):[...H.listas,k]});
  opciones('cuantas',[[2,'2'],[3,'3'],[5,'5'],[8,'8']],v=>H.cuantas===v,v=>{H.cuantas=v});
+ opciones('fuentes',[['sp','Spotify','Entera si tenés Spotify abierto en esta compu'],['yt','YouTube','Puede tener publicidad']],v=>(H.fuente||'sp')===v,v=>{H.fuente=v});
  opciones('segs',[[20,'20 s'],[30,'30 s'],[45,'45 s'],[0,'Sin reloj']],v=>H.segs===v,v=>{H.segs=v});$('crear').disabled=!H.listas.length;guardarH()}
 const linkSala=()=>location.href.split('#')[0]+'#'+H.sala;
 /* Lo que ven los celulares. La canción va solo cuando se puede mostrar (o en secreto para quien juega). */
@@ -163,7 +165,7 @@ $('arrancar').onclick=()=>{if(reloj)return;let q=H.segs;$('arrancar').disabled=t
 function pararReloj(){clearInterval(reloj);reloj=null;$('reloj').classList.remove('poco')}
 const revelar=()=>{H.J.rev=true;pausar()};
 $('bien').onclick=()=>{pararReloj();revelar();punto(turnoId(),DES[H.J.d.k].pts)};
-$('mal').onclick=()=>{pararReloj();revelar();robando=true;robo('¿Alguien más la sabía? Se roba 1 punto',1,false);pintarDesafio();subir()};
+$('mal').onclick=()=>{pararReloj();robando=true;robo('¿Alguien más la sabía? Se roba 1 punto',1,false);pintarDesafio();subir()};
 function robo(txt,p,todos){const yo=turnoId();$('rq').textContent=txt;
  $('quien').replaceChildren(...H.J.jug.filter(j=>todos||j.id!==yo).map(j=>{const b=document.createElement('button');b.className='c'+(H.J.jug.indexOf(j)%6);b.textContent=`+${p} ${j.n}`;b.onclick=()=>{pararReloj();revelar();punto(j.id,p)};return b}),
   Object.assign(document.createElement('button'),{className:'li',style:'color:#7b2ff7;background:#eee7fa',textContent:'Nadie',onclick:()=>{pararReloj();revelar();punto(null,0)}}))}
@@ -176,18 +178,32 @@ $('otra').onclick=()=>{H.jug=H.J.jug;H.J0=H.J.hecho;delete H.J;$('empezar').oncl
 $('nueva').onclick=()=>{clearInterval(oyendo);delete H.J;delete H.sala;H.jug=[];guardarH();mostrar('armar');armar()};
 function pararTodo(){pararReloj();pausar()}
 
-/* Música: YouTube adentro, tapado, arrancando en una parte al azar. Si un video no se deja poner acá, prueba el siguiente. */
+/* Música: Spotify (entera y sin publicidad si en esta compu hay una cuenta Premium abierta; si no, fragmento de 30 s) o YouTube. Tapada, arranca en una parte al azar. */
+const usaSP=()=>H.fuente!=='yt'&&typeof SPOT!=='undefined'&&!!SPOT[H.J.d.c[0]];
 let yt=null,ytListo=false,ytIds=[],ytI=0,ytTimer=null,azarPend=false;
 function cargarYT(){if(document.getElementById('ytapi'))return;const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.append(s)}
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:300,height:150,playerVars:{controls:0,disablekb:1,fs:0,modestbranding:1,playsinline:1,rel:0,iv_load_policy:3},events:{onReady:()=>{ytListo=true},
  onError:()=>{ytI++;if(ytI<ytIds.length){$('onda').textContent='Buscando otra versión…';azarPend=true;yt.loadVideoById({videoId:ytIds[ytI],startSeconds:40})}else $('onda').textContent='Esta no se puede escuchar acá: tocá «Cambiar desafío».'},
  onStateChange:e=>{if(e.data===1){$('tapa').classList.add('gira');saltoAzar()}else if(e.data===2||e.data===0)$('tapa').classList.remove('gira')}}})};
 function saltoAzar(){if(!azarPend)return;azarPend=false;const dur=yt.getDuration()||180,ini=Math.floor(dur*(.15+Math.random()*.55));yt.seekTo(ini,true);$('onda').textContent='♪ Sonando una parte al azar ♪';clearTimeout(ytTimer);ytTimer=setTimeout(pausar,20000)}
-function escucharParte(){if(!ytListo){$('onda').textContent='Cargando el reproductor…';cargarYT();setTimeout(escucharParte,800);return}
+/* Spotify */
+let sp=null,spListo=false,spUri=null,spAzar=false,spPausado=true,spDur=0;
+function cargarSP(){if(document.getElementById('spapi'))return;window.onSpotifyIframeApiReady=api=>api.createController($('spt'),{width:300,height:152,uri:'spotify:track:'+Object.values(SPOT).find(Boolean)},c=>{sp=c;
+ c.addListener('ready',()=>{spListo=true});
+ c.addListener('playback_update',e=>{const d=e.data;spPausado=d.isPaused;spDur=d.duration;$('tapa').classList.toggle('gira',!d.isPaused);
+  if(spAzar&&!d.isPaused&&!d.isBuffering&&d.duration>0&&d.playingURI===spUri){spAzar=false;const entera=d.duration>40000,ini=entera?d.duration*(.15+Math.random()*.55)/1000:Math.random()*10;c.seek(Math.floor(ini));
+   $('onda').textContent=entera?'♪ Sonando una parte al azar ♪':'♪ Sonando un fragmento (para escucharlas enteras, abrí Spotify con tu cuenta en esta compu) ♪';clearTimeout(ytTimer);if(entera)ytTimer=setTimeout(pausar,20000)}})});
+ const s=document.createElement('script');s.id='spapi';s.src='https://open.spotify.com/embed/iframe-api/v1';document.head.append(s)}
+function escucharParte(){if(usaSP()){if(!spListo){$('onda').textContent='Cargando el reproductor…';cargarSP();setTimeout(escucharParte,800);return}
+  const uri='spotify:track:'+SPOT[H.J.d.c[0]];spAzar=true;if(uri!==spUri){spUri=uri;sp.loadUri(uri);setTimeout(()=>sp.play(),700)}else sp.play();return}
+ if(!ytListo){$('onda').textContent='Cargando el reproductor…';cargarYT();setTimeout(escucharParte,800);return}
  const ids=H.J.d.c[2]||[];azarPend=true;if(ids.join()!==ytIds.join()){ytIds=ids;ytI=0;yt.loadVideoById({videoId:ytIds[0],startSeconds:40})}else{yt.playVideo();if(yt.getPlayerState()===1)saltoAzar()}}
-function pausar(){clearTimeout(ytTimer);try{if(yt&&yt.pauseVideo)yt.pauseVideo()}catch(e){}$('tapa').classList.remove('gira')}
-$('play').onclick=()=>{const st=yt&&yt.getPlayerState?yt.getPlayerState():-1;if(st===2&&ytIds.join()===(H.J.d.c[2]||[]).join()){yt.playVideo();clearTimeout(ytTimer);ytTimer=setTimeout(pausar,20000)}else escucharParte()};
-$('otraParte').onclick=()=>{azarPend=true;if(yt&&yt.getPlayerState&&yt.getPlayerState()===1)saltoAzar();else escucharParte()};
+function pausar(){clearTimeout(ytTimer);try{if(yt&&yt.pauseVideo)yt.pauseVideo()}catch(e){}try{if(sp&&!spPausado)sp.pause()}catch(e){}$('tapa').classList.remove('gira')}
+/* ▶ después de pausar: sigue desde donde quedó, sin cortar (para seguir cantando) */
+$('play').onclick=()=>{if(usaSP()){if(sp&&spUri==='spotify:track:'+SPOT[H.J.d.c[0]]&&spPausado){clearTimeout(ytTimer);sp.resume();$('onda').textContent='♪ Sigue sonando ♪'}else escucharParte();return}
+ const st=yt&&yt.getPlayerState?yt.getPlayerState():-1;if(st===2&&ytIds.join()===(H.J.d.c[2]||[]).join()){clearTimeout(ytTimer);yt.playVideo();$('onda').textContent='♪ Sigue sonando ♪'}else escucharParte()};
+$('otraParte').onclick=()=>{if(usaSP()){if(sp&&spUri==='spotify:track:'+SPOT[H.J.d.c[0]]){spAzar=true;if(spPausado)sp.resume();else{spAzar=false;const entera=spDur>40000;sp.seek(Math.floor(entera?spDur*(.15+Math.random()*.55)/1000:Math.random()*10))}}else escucharParte();return}
+ azarPend=true;if(yt&&yt.getPlayerState&&yt.getPlayerState()===1)saltoAzar();else escucharParte()};
 $('pausa').onclick=pausar;
 
 /* ================= CELULAR DE CADA JUGADOR ================= */
@@ -224,6 +240,6 @@ function anim(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.y<cv.height
 
 /* Arranque: con #CÓDIGO es el celular de un jugador; sin código, la pantalla principal */
 if(SALA_URL.length===5)celular();
-else{if(![2,3,5,8].includes(H.cuantas))H.cuantas=3;armar();cargarYT();
+else{if(![2,3,5,8].includes(H.cuantas))H.cuantas=3;armar();
  if(H.sala&&H.J){mostrar('juego');pintarJuego();escuchar()}else if(H.sala)irSala();else mostrar('armar')}
 </script></body></html>
