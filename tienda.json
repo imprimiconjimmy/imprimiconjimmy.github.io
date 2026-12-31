@@ -954,6 +954,22 @@
    "img": "img/ml/telefono/1.jpg"
   },
   {
+   "id": "juego-trivia",
+   "item": "MLA2459910825",
+   "nombre": "¡La sé, la sé! Trivia argentina (juego en pantalla)",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/trivia/1.jpg"
+  },
+  {
+   "id": "juego-probable",
+   "item": "MLA2459910957",
+   "nombre": "¿Quién es más probable que…? (juego en pantalla)",
+   "precio": 5399,
+   "precio_ml": 5999,
+   "img": "img/ml/probable/1.jpg"
+  },
+  {
    "id": "juego-kit-musical",
    "item": "MLA2460051479",
    "nombre": "Kit musical: Bingo + Adiviná la canción (juegos en pantalla)",
