@@ -920,6 +920,22 @@
    "precio": 5399,
    "precio_ml": 5999,
    "img": "img/ml/bingo-pantalla/1.jpg"
+  },
+  {
+   "id": "planilla-cuentas-27",
+   "item": "MLA4408152518",
+   "nombre": "Mis cuentas 2027",
+   "precio": 7199,
+   "precio_ml": 7999,
+   "img": "img/ml/planilla-cuentas-27/1.jpg"
+  },
+  {
+   "id": "planilla-emprende",
+   "item": "MLA4408063834",
+   "nombre": "Mi emprendimiento",
+   "precio": 8999,
+   "precio_ml": 9999,
+   "img": "img/ml/planilla-emprende/1.jpg"
   }
  ]
 }
