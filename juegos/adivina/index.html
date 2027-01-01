@@ -31,6 +31,10 @@ input.nom{font:24px Fre,sans-serif;border:0;border-radius:16px;padding:14px;widt
 .tapa{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#7b2ff7,#1b0b3a);display:flex;align-items:center;justify-content:center;font-size:58px;color:#fff;z-index:2}
 .tapa.gira span{animation:gira2 1.6s linear infinite;display:inline-block}@keyframes gira2{to{transform:rotate(1turn)}}
 .onda{font-size:16px;margin-top:6px;color:#6b5a86;min-height:1.3em}
+/* Pantallas bajas (notebook, tele, tablet acostada): que entre todo, con el botón de la respuesta a la vista */
+@media(min-width:700px) and (max-height:960px){main{padding-top:8px}h1:has(~#juego:not([hidden])){font-size:28px;padding:2px 18px 5px}#juego .tablero{margin:10px 0 6px}#juego .eq{display:flex;justify-content:center;align-items:center;gap:10px;padding:3px 8px}#juego .eq span{font-size:26px}#juego .ronda{display:inline-block;margin-right:14px}#juego .turno{display:inline-block;font-size:28px;margin:0}
+#juego .caja{padding:10px 14px 12px;margin-top:8px!important}#desafio{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px}#desafio>*{margin-top:0}#desafio>.cancion,#desafio>#secTxt,#desafio>#musica,#desafio>.dd,#desafio>#robo{flex-basis:100%}#desafio .ico{font-size:34px}#desafio .dt{font-size:34px}#desafio .dd{max-width:none;font-size:19px}#desafio .tit{font-size:40px}
+#musica .disco{height:110px;width:220px;margin-top:0}#musica .onda{margin-top:3px}#musica .fila{margin-top:6px}#musica button{padding:10px 20px}#desafio .reloj{font-size:54px;margin:0}#desafio .reloj:empty{display:none}.fila:has(>#arrancar[hidden]){display:none}#juego>.fila{margin-top:8px!important}}
 #conf{position:fixed;inset:0;pointer-events:none;z-index:9}
 .err{color:#ffd23f;margin-top:10px;min-height:1.3em}
 </style></head><body><canvas id="conf"></canvas><main>
@@ -66,7 +70,7 @@ input.nom{font:24px Fre,sans-serif;border:0;border-radius:16px;padding:14px;widt
   <div id="musica" hidden><div class="disco"><div id="yt"></div><div id="spw" style="position:absolute;inset:0"><div id="spt"></div></div><div class="tapa" id="tapa"><span>💿</span></div></div><div class="onda" id="onda"></div>
    <div class="fila"><button class="tu" id="play">▶ Escuchar</button><button class="li" style="color:#7b2ff7;background:#eee7fa" id="otraParte">🔀 Otra parte</button><button class="li" style="color:#7b2ff7;background:#eee7fa" id="pausa">⏸ Pausa</button></div></div>
   <div class="reloj" id="reloj"></div><div class="fila"><button class="am" id="arrancar">⏱ Arrancar reloj</button></div>
-  <div class="fila" id="verResp" hidden><button class="tu" id="verla">👀 Ver la respuesta</button></div>
+  <div class="fila" id="verResp" hidden><button class="am big" id="verla">👀 Ver la respuesta</button><p style="flex-basis:100%;margin-top:6px;font-size:17px;color:#6b5a86">Primero que contesten. Después la ves acá y das los puntos.</p></div>
   <div class="fila" id="juzgar"><button class="si" id="bien">✅ ¡Lo logró!</button><button class="no" id="mal">❌ No</button></div>
   <div id="robo" hidden><p class="rq" id="rq"></p><div class="quien" id="quien"></div></div>
   <div id="sigue" hidden class="fila"><button class="am big" id="siguiente">Siguiente turno ➜</button></div>
@@ -91,7 +95,7 @@ input.nom{font:24px Fre,sans-serif;border:0;border-radius:16px;padding:14px;widt
 <div class="caja" id="cajaCel" style="margin-top:10px"></div>
 </section>
 </main>
-<script src="../qrcode.js"></script><script src="../bingo/comun.js"></script><script src="../tele.js?v=3" defer></script><script src="canciones.js"></script>
+<script src="../qrcode.js"></script><script src="../bingo/comun.js"></script><script src="../tele.js?v=3" defer></script><script src="canciones.js?v=2"></script>
 <script>
 const CLAVE='adivina-host',SALA_URL=location.hash.slice(1).toUpperCase().replace(/[^A-Z2-9]/g,'');
 /* Desafíos. ver: qué se muestra (nada / titulo / artista / ambas / secreto). sonar: suena en la pantalla. todos: cualquiera puede ganar. */
@@ -158,8 +162,8 @@ function pintarDesafio(){const J=H.J,D=DES[J.d.k],[c,a]=J.d.c;$('ico').textConte
  const ver=J.rev?'ambas':D.ver;$('tit').textContent=ver==='artista'?a:(ver==='nada'||ver==='secreto')?'':c;$('art').textContent=ver==='ambas'?a:'';$('cancion').hidden=!['titulo','artista','ambas'].includes(ver);
  const local=!!(J.jug.find(j=>j.id===turnoId())||{}).local,sec=D.ver==='secreto'&&!J.rev;$('secTxt').hidden=!sec;$('secTxt').textContent=local?'🤫 No tiene celu: que se acerque solo a mirar la canción.':'🤫 La canción le aparece en secreto en su celu.';
  if(sec&&local){$('cancion').hidden=false;$('tit').textContent=c;$('art').textContent=a}
- $('musica').hidden=!(D.sonar||J.juzgado||J.oir);$('comprobar').hidden=!!(D.sonar||J.juzgado||J.oir);$('verResp').hidden=!!J.rev||!!J.juzgado||D.ver==='ambas'||D.ver==='artista';$('arrancar').hidden=!H.segs||!!J.juzgado||!!J.rev;$('arrancar').disabled=!!reloj;if(!reloj)$('reloj').textContent=J.juzgado||J.rev?'':(H.segs||'');
- $('juzgar').hidden=!!D.todos||!!J.juzgado||robando;$('robo').hidden=!((D.todos&&!J.juzgado)||robando);if(D.todos&&!J.juzgado)robo('¿Quién lo gritó primero?',D.pts,true);$('sigue').hidden=!J.juzgado;
+ $('musica').hidden=!(D.sonar||J.juzgado||J.oir);$('comprobar').hidden=!!(D.sonar||J.juzgado||J.oir);const falta=!J.rev&&!J.juzgado&&D.ver!=='ambas'&&D.ver!=='artista';$('verResp').hidden=!falta;$('arrancar').hidden=!H.segs||!!J.juzgado||!!J.rev;$('arrancar').disabled=!!reloj;if(!reloj)$('reloj').textContent=J.juzgado||J.rev?'':(H.segs||'');
+ $('juzgar').hidden=falta||!!D.todos||!!J.juzgado||robando;$('robo').hidden=falta||!((D.todos&&!J.juzgado)||robando);if(D.todos&&!J.juzgado)robo('¿Quién lo gritó primero?',D.pts,true);$('sigue').hidden=!J.juzgado;
  $('siguiente').textContent=J.turno+1>=J.total?'🏆 Ver quién ganó':'Siguiente turno ➜';$('desafio').classList.remove('sale');void $('desafio').offsetWidth;$('desafio').classList.add('sale')}
 $('comprobar').onclick=()=>{H.J.oir=true;guardarH();pintarDesafio();escucharParte()};
 $('sacar').onclick=sacar;$('otroDes').onclick=sacar;
@@ -196,24 +200,25 @@ window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:300,height:150,
  onStateChange:e=>{if(e.data===1){$('tapa').classList.add('gira');saltoAzar()}else if(e.data===2||e.data===0)$('tapa').classList.remove('gira')}}})};
 function saltoAzar(){if(!azarPend)return;azarPend=false;const dur=yt.getDuration()||180,ini=desde(dur);yt.seekTo(ini,true);$('onda').textContent='♪ Sonando una parte al azar ♪';clearTimeout(ytTimer);ytTimer=setTimeout(pausar,largo())}
 /* Spotify */
-let sp=null,spListo=false,spUri=null,spAzar=false,spPausado=true,spDur=0;
+let sp=null,spListo=false,spUri=null,spAzar=false,spPausado=true,spDur=0,spSigue=false,spDesde=0;
 function cargarSP(){if(document.getElementById('spapi'))return;window.onSpotifyIframeApiReady=api=>api.createController($('spt'),{width:300,height:152,uri:'spotify:track:'+Object.values(SPOT).find(Boolean)},c=>{sp=c;
  c.addListener('ready',()=>{spListo=true});
  c.addListener('playback_update',e=>{const d=e.data;spPausado=d.isPaused;spDur=d.duration;$('tapa').classList.toggle('gira',!d.isPaused);
   if(spAzar&&!d.isPaused&&!d.isBuffering&&d.duration>0&&d.playingURI===spUri){spAzar=false;const entera=d.duration>40000;if(!entera&&(H.J.d.c[2]||[]).length){spCorta=true;c.pause();escucharParte();return}const ini=entera?desde(d.duration/1000):0;c.seek(Math.floor(ini));
-   $('onda').textContent=entera?'♪ Sonando una parte al azar ♪':'♪ Sonando un fragmento (para escucharlas enteras, abrí Spotify con tu cuenta en esta compu) ♪';clearTimeout(ytTimer);if(entera)ytTimer=setTimeout(pausar,largo())}})});
+   $('onda').textContent=entera?'♪ Sonando una parte al azar ♪':'♪ Sonando un fragmento ♪';clearTimeout(ytTimer);ytTimer=setTimeout(pausar,largo());spSigue=!entera;spDesde=Date.now()}
+  else if(spSigue&&d.isPaused&&Date.now()-spDesde>20000){spDesde=Date.now();c.seek(0);c.resume()}/* terminó el fragmento de 30 s: otra vuelta hasta el minuto */})});
  const s=document.createElement('script');s.id='spapi';s.src='https://open.spotify.com/embed/iframe-api/v1';document.head.append(s)}
 /* Con el juego en la tele (../tele.js) la música suena allá: se le mandan las órdenes. */
 const enTele=()=>!!(window.TELE&&TELE.si());let tvTema='',tvPausa=true,tvEspera=null;
 function teleParte(){const t=H.J.d.c[0],cambia=tvTema!==t;tvTema=t;tvPausa=false;clearTimeout(ytTimer);clearTimeout(tvEspera);$('onda').textContent='Cargando la canción en la tele…';
  TELE.musica({a:'parte',nueva:cambia,sp:usaSP()?'spotify:track:'+SPOT[t]:'',yt:H.J.d.c[2]||[]});tvEspera=setTimeout(()=>{$('onda').textContent='No arrancó en la tele: tocá «Escuchar» otra vez o cambiá la música a YouTube.';tvTema=''},12000)}
-if(window.addEventListener)addEventListener('load',()=>{if(!window.TELE)return;TELE.cambio=()=>{tvTema='';pausarAca()};TELE.oye=m=>{if(!H.J||!H.J.d)return;clearTimeout(tvEspera);if(m.suena&&m.corto&&!tvPausa&&!tvCorta&&(H.J.d.c[2]||[]).length){tvCorta=true;teleParte();return}if(m.suena&&!tvPausa){$('tapa').classList.add('gira');$('onda').textContent=m.corto?'♪ Sonando un fragmento en la tele ♪':'♪ Sonando en la tele ♪';clearTimeout(ytTimer);if(!m.corto&&m.azar)ytTimer=setTimeout(pausar,largo())}else if(m.fin)$('tapa').classList.remove('gira');else if(m.error){tvTema='';$('onda').textContent='Esta no se puede escuchar acá: tocá «Cambiar desafío».'}}});
+if(window.addEventListener)addEventListener('load',()=>{if(!window.TELE)return;TELE.cambio=()=>{tvTema='';pausarAca()};TELE.oye=m=>{if(!H.J||!H.J.d)return;clearTimeout(tvEspera);if(m.suena&&m.corto&&!tvPausa&&!tvCorta&&(H.J.d.c[2]||[]).length){tvCorta=true;teleParte();return}if(m.suena&&!tvPausa){$('tapa').classList.add('gira');$('onda').textContent=m.corto?'♪ Sonando un fragmento en la tele ♪':'♪ Sonando en la tele ♪';clearTimeout(ytTimer);if(m.azar)ytTimer=setTimeout(pausar,largo())}else if(m.fin)$('tapa').classList.remove('gira');else if(m.error){tvTema='';$('onda').textContent='Esta no se puede escuchar acá: tocá «Cambiar desafío».'}}});
 function escucharParte(){if(enTele()){teleParte();return}if(usaSP()){if(!spListo){$('onda').textContent='Cargando el reproductor…';cargarSP();setTimeout(escucharParte,800);return}
   const uri='spotify:track:'+SPOT[H.J.d.c[0]];spAzar=true;if(uri!==spUri){spUri=uri;sp.loadUri(uri);setTimeout(()=>sp.play(),700)}else sp.play();return}
  if(!ytListo){$('onda').textContent='Cargando el reproductor…';cargarYT();setTimeout(escucharParte,800);return}
  const ids=H.J.d.c[2]||[];azarPend=true;if(ids.join()!==ytIds.join()){ytIds=ids;ytI=0;yt.loadVideoById({videoId:ytIds[0],startSeconds:40})}else{yt.playVideo();if(yt.getPlayerState()===1)saltoAzar()}}
 function pausar(){if(enTele()){tvPausa=true;clearTimeout(tvEspera);TELE.musica({a:'pausa'})}pausarAca()}
-function pausarAca(){clearTimeout(ytTimer);try{if(yt&&yt.pauseVideo)yt.pauseVideo()}catch(e){}try{if(sp&&!spPausado)sp.pause()}catch(e){}$('tapa').classList.remove('gira')}
+function pausarAca(){clearTimeout(ytTimer);spSigue=false;try{if(yt&&yt.pauseVideo)yt.pauseVideo()}catch(e){}try{if(sp&&!spPausado)sp.pause()}catch(e){}$('tapa').classList.remove('gira')}
 /* ▶ después de pausar: sigue desde donde quedó, sin cortar (para seguir cantando) */
 $('play').onclick=()=>{if(enTele()){if(tvPausa&&tvTema===H.J.d.c[0]){tvPausa=false;TELE.musica({a:'sigue'})}else teleParte();return}if(usaSP()){if(sp&&spUri==='spotify:track:'+SPOT[H.J.d.c[0]]&&spPausado){clearTimeout(ytTimer);sp.resume();$('onda').textContent='♪ Sigue sonando ♪'}else escucharParte();return}
  const st=yt&&yt.getPlayerState?yt.getPlayerState():-1;if(st===2&&ytIds.join()===(H.J.d.c[2]||[]).join()){clearTimeout(ytTimer);yt.playVideo();$('onda').textContent='♪ Sigue sonando ♪'}else escucharParte()};
