@@ -90,7 +90,7 @@ input.nom{font:24px Fre,sans-serif;border:0;border-radius:16px;padding:14px;widt
 <div class="caja" id="cajaCel" style="margin-top:10px"></div>
 </section>
 </main>
-<script src="../qrcode.js"></script><script src="../bingo/comun.js"></script><script src="../tele.js" defer></script><script src="canciones.js"></script>
+<script src="../qrcode.js"></script><script src="../bingo/comun.js"></script><script src="../tele.js?v=2" defer></script><script src="canciones.js"></script>
 <script>
 const CLAVE='adivina-host',SALA_URL=location.hash.slice(1).toUpperCase().replace(/[^A-Z2-9]/g,'');
 /* Desafíos. ver: qué se muestra (nada / titulo / artista / ambas / secreto). sonar: suena en la pantalla. todos: cualquiera puede ganar. */
@@ -195,15 +195,21 @@ function cargarSP(){if(document.getElementById('spapi'))return;window.onSpotifyI
   if(spAzar&&!d.isPaused&&!d.isBuffering&&d.duration>0&&d.playingURI===spUri){spAzar=false;const entera=d.duration>40000,ini=entera?d.duration*(.15+Math.random()*.55)/1000:Math.random()*10;c.seek(Math.floor(ini));
    $('onda').textContent=entera?'♪ Sonando una parte al azar ♪':'♪ Sonando un fragmento (para escucharlas enteras, abrí Spotify con tu cuenta en esta compu) ♪';clearTimeout(ytTimer);if(entera)ytTimer=setTimeout(pausar,20000)}})});
  const s=document.createElement('script');s.id='spapi';s.src='https://open.spotify.com/embed/iframe-api/v1';document.head.append(s)}
-function escucharParte(){if(usaSP()){if(!spListo){$('onda').textContent='Cargando el reproductor…';cargarSP();setTimeout(escucharParte,800);return}
+/* Con el juego en la tele (../tele.js) la música suena allá: se le mandan las órdenes. */
+const enTele=()=>!!(window.TELE&&TELE.si());let tvTema='',tvPausa=true,tvEspera=null;
+function teleParte(){const t=H.J.d.c[0],cambia=tvTema!==t;tvTema=t;tvPausa=false;clearTimeout(ytTimer);clearTimeout(tvEspera);$('onda').textContent='Cargando la canción en la tele…';
+ TELE.musica({a:'parte',nueva:cambia,sp:usaSP()?'spotify:track:'+SPOT[t]:'',yt:H.J.d.c[2]||[]});tvEspera=setTimeout(()=>{$('onda').textContent='No arrancó en la tele: tocá «Escuchar» otra vez o cambiá la música a YouTube.';tvTema=''},12000)}
+if(window.addEventListener)addEventListener('load',()=>{if(!window.TELE)return;TELE.cambio=()=>{tvTema='';pausarAca()};TELE.oye=m=>{if(!H.J||!H.J.d)return;clearTimeout(tvEspera);if(m.suena&&!tvPausa){$('tapa').classList.add('gira');$('onda').textContent=m.corto?'♪ Sonando un fragmento en la tele ♪':'♪ Sonando en la tele ♪';clearTimeout(ytTimer);if(!m.corto&&m.azar)ytTimer=setTimeout(pausar,20000)}else if(m.fin)$('tapa').classList.remove('gira');else if(m.error){tvTema='';$('onda').textContent='Esta no se puede escuchar acá: tocá «Cambiar desafío».'}}});
+function escucharParte(){if(enTele()){teleParte();return}if(usaSP()){if(!spListo){$('onda').textContent='Cargando el reproductor…';cargarSP();setTimeout(escucharParte,800);return}
   const uri='spotify:track:'+SPOT[H.J.d.c[0]];spAzar=true;if(uri!==spUri){spUri=uri;sp.loadUri(uri);setTimeout(()=>sp.play(),700)}else sp.play();return}
  if(!ytListo){$('onda').textContent='Cargando el reproductor…';cargarYT();setTimeout(escucharParte,800);return}
  const ids=H.J.d.c[2]||[];azarPend=true;if(ids.join()!==ytIds.join()){ytIds=ids;ytI=0;yt.loadVideoById({videoId:ytIds[0],startSeconds:40})}else{yt.playVideo();if(yt.getPlayerState()===1)saltoAzar()}}
-function pausar(){clearTimeout(ytTimer);try{if(yt&&yt.pauseVideo)yt.pauseVideo()}catch(e){}try{if(sp&&!spPausado)sp.pause()}catch(e){}$('tapa').classList.remove('gira')}
+function pausar(){if(enTele()){tvPausa=true;clearTimeout(tvEspera);TELE.musica({a:'pausa'})}pausarAca()}
+function pausarAca(){clearTimeout(ytTimer);try{if(yt&&yt.pauseVideo)yt.pauseVideo()}catch(e){}try{if(sp&&!spPausado)sp.pause()}catch(e){}$('tapa').classList.remove('gira')}
 /* ▶ después de pausar: sigue desde donde quedó, sin cortar (para seguir cantando) */
-$('play').onclick=()=>{if(usaSP()){if(sp&&spUri==='spotify:track:'+SPOT[H.J.d.c[0]]&&spPausado){clearTimeout(ytTimer);sp.resume();$('onda').textContent='♪ Sigue sonando ♪'}else escucharParte();return}
+$('play').onclick=()=>{if(enTele()){if(tvPausa&&tvTema===H.J.d.c[0]){tvPausa=false;TELE.musica({a:'sigue'})}else teleParte();return}if(usaSP()){if(sp&&spUri==='spotify:track:'+SPOT[H.J.d.c[0]]&&spPausado){clearTimeout(ytTimer);sp.resume();$('onda').textContent='♪ Sigue sonando ♪'}else escucharParte();return}
  const st=yt&&yt.getPlayerState?yt.getPlayerState():-1;if(st===2&&ytIds.join()===(H.J.d.c[2]||[]).join()){clearTimeout(ytTimer);yt.playVideo();$('onda').textContent='♪ Sigue sonando ♪'}else escucharParte()};
-$('otraParte').onclick=()=>{if(usaSP()){if(sp&&spUri==='spotify:track:'+SPOT[H.J.d.c[0]]){spAzar=true;if(spPausado)sp.resume();else{spAzar=false;const entera=spDur>40000;sp.seek(Math.floor(entera?spDur*(.15+Math.random()*.55)/1000:Math.random()*10))}}else escucharParte();return}
+$('otraParte').onclick=()=>{if(enTele()){teleParte();return}if(usaSP()){if(sp&&spUri==='spotify:track:'+SPOT[H.J.d.c[0]]){spAzar=true;if(spPausado)sp.resume();else{spAzar=false;const entera=spDur>40000;sp.seek(Math.floor(entera?spDur*(.15+Math.random()*.55)/1000:Math.random()*10))}}else escucharParte();return}
  azarPend=true;if(yt&&yt.getPlayerState&&yt.getPlayerState()===1)saltoAzar();else escucharParte()};
 $('pausa').onclick=pausar;
 

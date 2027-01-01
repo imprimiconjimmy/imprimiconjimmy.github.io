@@ -21,10 +21,10 @@
     let h = `<h2>Pasar a la tele</h2>${aviso ? `<p>${aviso}</p>` : ''}`;
     if (iOS) h += pasos('Si tu tele tiene AirPlay (o Apple TV)', AIR) + pasos('Si tenés Chromecast', ['El iPhone no deja que una página se conecte al Chromecast. Usá una compu con Chrome.', `En la compu entrá a <b class="d">${dir}</b>`, 'Tocá este mismo botón y elegí la tele.']) + NAV;
     else if (android) h += pasos('Con Chromecast o Google TV', ['Poné el celu y la tele en el mismo wifi.', 'Abrí la app <b>Google Home</b> y, en Dispositivos, mantené apretada tu tele.', 'Tocá <b>Transmitir</b> y después <b>Transmitir mi pantalla</b>.', 'Volvé a esta página y poné el celu acostado.']) + NAV;
-    else if (puede) h += pasos(conMusica ? 'Con Chromecast, para que la música salga por la tele' : 'Con Chromecast, si el botón no la encuentra', ['Poné la compu y la tele en el mismo wifi.', ...PESTANA]) + NAV;
+    else if (puede) h += pasos(conMusica ? 'Otra forma, con Chromecast (pasa toda la pestaña, con su sonido)' : 'Con Chromecast, si el botón no la encuentra', ['Poné la compu y la tele en el mismo wifi.', ...PESTANA]) + NAV;
     else h += pasos('Con Chromecast', [`Abrí <b class="d">${dir}</b> en Chrome, en esta compu.`, 'Tocá este mismo botón y elegí la tele.']) + NAV;
-    p.innerHTML = `<div class="caja" role="dialog" aria-modal="true">${h}<div class="fin">${puede && conMusica ? '<button class="tu" id="solo">Pasar solo la imagen</button>' : ''}<button class="am" id="ok">Listo</button></div></div>`;
-    p.querySelector('#ok').onclick = () => { p.hidden = true; }; const s = p.querySelector('#solo'); if (s) s.onclick = () => { p.hidden = true; conectar(); };
+    p.innerHTML = `<div class="caja" role="dialog" aria-modal="true">${h}<div class="fin"><button class="am" id="ok">Listo</button></div></div>`;
+    p.querySelector('#ok').onclick = () => { p.hidden = true; };
     p.hidden = false; p.querySelector('#ok').focus();
   }
   /* Copia de lo que se ve, sin botones propios, sin reproductores y sin el número de compra. */
@@ -46,15 +46,16 @@
   function corta() { clearInterval(tic); tic = null; con = null; ultimo = ''; b.classList.remove('si'); b.title = 'Pasar a la tele'; b.setAttribute('aria-label', b.title); }
   function arranca() {
     b.classList.add('si'); b.title = 'Dejar de mostrar en la tele'; b.setAttribute('aria-label', b.title); ultimo = '';
-    manda({ base: location.href.split('#')[0], css: [...document.querySelectorAll('link[rel=stylesheet]')].map(l => `<link rel="stylesheet" href="${l.href}">`).join('') + [...document.querySelectorAll('style')].map(s => s.outerHTML).join('') });
+    if (window.TELE.cambio) window.TELE.cambio(); manda({ base: location.href.split('#')[0], css: [...document.querySelectorAll('link[rel=stylesheet]')].map(l => `<link rel="stylesheet" href="${l.href}">`).join('') + [...document.querySelectorAll('style')].map(s => s.outerHTML).join('') });
     clearInterval(tic); tic = setInterval(latir, 150); latir();
   }
+  window.TELE = { si: () => !!con && con.state === 'connected', musica: o => manda({ mu: o }), oye: null, cambio: null };
   async function conectar() {
     try {
-      const c = con = await new PresentationRequest([new URL('../tele/', location.href).href]).start();
-      c.onconnect = arranca; c.onclose = c.onterminate = () => { if (con === c) corta(); }; c.onmessage = () => { if (con === c) arranca(); };
+      const c = con = await new PresentationRequest([new URL('../tele/?v=2', location.href).href]).start();
+      c.onconnect = arranca; c.onclose = c.onterminate = () => { if (con === c) corta(); }; c.onmessage = e => { if (con !== c) return; if (e.data === 'listo') arranca(); else if (window.TELE.oye) window.TELE.oye(JSON.parse(e.data)); };
       if (c.state === 'connected') arranca();
     } catch (e) { con = null; if (e.name === 'NotFoundError' || e.name === 'NotSupportedError') ayuda('No encontramos ninguna tele con Chromecast en este wifi.'); else if (e.name !== 'NotAllowedError' && e.name !== 'AbortError') ayuda('No se pudo conectar.'); }
   }
-  b.onclick = () => { if (con) { const c = con; corta(); c.terminate(); return; } if (puede && !conMusica) conectar(); else ayuda(); };
+  b.onclick = () => { if (con) { const c = con; corta(); c.terminate(); return; } if (puede) conectar(); else ayuda(); };
 })();
