@@ -17,7 +17,7 @@ h2{font:400 26px Shr,serif;margin:18px 0 10px}
 .reloj{font:400 clamp(60px,18vw,120px)/1 Shr,serif;margin:4px 0;color:#1b0b3a}.reloj.poco{color:#d6277c;animation:late .5s infinite alternate}@keyframes late{to{transform:scale(1.08)}}
 .ico{font-size:60px;line-height:1}.dt{font:400 clamp(30px,8vw,50px)/1.1 Shr,serif;color:#d6277c;margin-top:4px}.dd{font-size:21px;margin:8px auto 0;max-width:620px}.vale{display:inline-block;margin-top:10px;background:#ffd23f;border-radius:30px;padding:4px 16px;font-size:18px}
 .cancion{margin-top:14px}.tit{font:400 clamp(28px,7.5vw,54px)/1.12 Shr,serif;overflow-wrap:anywhere}.art{font-size:25px;margin-top:6px;color:#7b2ff7}
-.si{background:#2fd17d;color:#fff}.no{background:#ff5c7a;color:#fff}.rq{margin-top:14px;font-size:20px}
+#juzgar .si{background:#2fd17d;color:#1b0b3a}#juzgar .no{background:#ff5c7a;color:#1b0b3a}.rq{margin-top:14px;font-size:20px}
 .quien{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}.quien button{font-size:19px}
 .sale{animation:sale .5s cubic-bezier(.2,1.6,.4,1)}@keyframes sale{from{transform:scale(.4) rotate(-8deg);opacity:0}}
 .podio{font:400 clamp(34px,9vw,64px)/1.1 Shr,serif;margin:14px 0}
@@ -66,6 +66,7 @@ input.nom{font:24px Fre,sans-serif;border:0;border-radius:16px;padding:14px;widt
   <div id="musica" hidden><div class="disco"><div id="yt"></div><div id="spw" style="position:absolute;inset:0"><div id="spt"></div></div><div class="tapa" id="tapa"><span>💿</span></div></div><div class="onda" id="onda"></div>
    <div class="fila"><button class="tu" id="play">▶ Escuchar</button><button class="li" style="color:#7b2ff7;background:#eee7fa" id="otraParte">🔀 Otra parte</button><button class="li" style="color:#7b2ff7;background:#eee7fa" id="pausa">⏸ Pausa</button></div></div>
   <div class="reloj" id="reloj"></div><div class="fila"><button class="am" id="arrancar">⏱ Arrancar reloj</button></div>
+  <div class="fila" id="verResp" hidden><button class="tu" id="verla">👀 Ver la respuesta</button></div>
   <div class="fila" id="juzgar"><button class="si" id="bien">✅ ¡Lo logró!</button><button class="no" id="mal">❌ No</button></div>
   <div id="robo" hidden><p class="rq" id="rq"></p><div class="quien" id="quien"></div></div>
   <div id="sigue" hidden class="fila"><button class="am big" id="siguiente">Siguiente turno ➜</button></div>
@@ -151,13 +152,13 @@ const suena=c=>H.fuente==='yt'?!!(c[2]&&c[2].length):!!((typeof SPOT!=='undefine
 function cancionNueva(){const J=H.J,todas=H.listas.filter(k=>LISTAS[k]).flatMap(k=>LISTAS[k].c).filter(suena);let lib=todas.filter(c=>!J.hecho.includes(c[0]));if(!lib.length){J.hecho=[];lib=todas}return lib[Math.floor(Math.random()*lib.length)]}
 function desafioNuevo(){const J=H.J,bolsa=DES.flatMap((d,k)=>k===J.ult?[]:Array(d.peso).fill(k));return bolsa[Math.floor(Math.random()*bolsa.length)]}
 function sacar(){const J=H.J;pararTodo();robando=false;J.d={k:desafioNuevo(),c:cancionNueva()};J.ult=J.d.k;J.rev=false;J.juzgado=false;J.oir=false;guardarH();subir(true);
- girando=true;$('antes').hidden=true;$('desafio').hidden=false;['cancion','secTxt','musica','juzgar','robo','sigue','arrancar','vale','dd'].forEach(x=>$(x).hidden=true);$('reloj').textContent='';$('dt').textContent='';let n=0;
+ girando=true;$('antes').hidden=true;$('desafio').hidden=false;['cancion','secTxt','musica','juzgar','verResp','robo','sigue','arrancar','vale','dd'].forEach(x=>$(x).hidden=true);$('reloj').textContent='';$('dt').textContent='';let n=0;
  const g=setInterval(()=>{$('ico').textContent=DES[n++%DES.length].ico;bip(400+n*40,.05);if(n>12){clearInterval(g);girando=false;pintarJuego()}},70)}
 function pintarDesafio(){const J=H.J,D=DES[J.d.k],[c,a]=J.d.c;$('ico').textContent=D.ico;$('dt').textContent=D.t;$('dd').textContent=D.d;$('dd').hidden=false;$('vale').hidden=false;$('vale').textContent=(D.todos?'Para todos · ':'')+(D.pts===1?'1 punto':D.pts+' puntos');
  const ver=J.rev?'ambas':D.ver;$('tit').textContent=ver==='artista'?a:(ver==='nada'||ver==='secreto')?'':c;$('art').textContent=ver==='ambas'?a:'';$('cancion').hidden=!['titulo','artista','ambas'].includes(ver);
  const local=!!(J.jug.find(j=>j.id===turnoId())||{}).local,sec=D.ver==='secreto'&&!J.rev;$('secTxt').hidden=!sec;$('secTxt').textContent=local?'🤫 No tiene celu: que se acerque solo a mirar la canción.':'🤫 La canción le aparece en secreto en su celu.';
  if(sec&&local){$('cancion').hidden=false;$('tit').textContent=c;$('art').textContent=a}
- $('musica').hidden=!(D.sonar||J.juzgado||J.oir);$('comprobar').hidden=!!(D.sonar||J.juzgado||J.oir);$('arrancar').hidden=!H.segs||!!J.juzgado;$('arrancar').disabled=!!reloj;if(!reloj)$('reloj').textContent=J.juzgado?'':(H.segs||'');
+ $('musica').hidden=!(D.sonar||J.juzgado||J.oir);$('comprobar').hidden=!!(D.sonar||J.juzgado||J.oir);$('verResp').hidden=!!J.rev||!!J.juzgado||D.ver==='ambas'||D.ver==='artista';$('arrancar').hidden=!H.segs||!!J.juzgado||!!J.rev;$('arrancar').disabled=!!reloj;if(!reloj)$('reloj').textContent=J.juzgado||J.rev?'':(H.segs||'');
  $('juzgar').hidden=!!D.todos||!!J.juzgado||robando;$('robo').hidden=!((D.todos&&!J.juzgado)||robando);if(D.todos&&!J.juzgado)robo('¿Quién lo gritó primero?',D.pts,true);$('sigue').hidden=!J.juzgado;
  $('siguiente').textContent=J.turno+1>=J.total?'🏆 Ver quién ganó':'Siguiente turno ➜';$('desafio').classList.remove('sale');void $('desafio').offsetWidth;$('desafio').classList.add('sale')}
 $('comprobar').onclick=()=>{H.J.oir=true;guardarH();pintarDesafio();escucharParte()};
@@ -165,6 +166,8 @@ $('sacar').onclick=sacar;$('otroDes').onclick=sacar;
 $('arrancar').onclick=()=>{if(reloj)return;let q=H.segs;$('arrancar').disabled=true;reloj=setInterval(()=>{q--;$('reloj').textContent=q;$('reloj').classList.toggle('poco',q<=5);if(q<=5&&q>0)bip(880,.12);if(q<=0){clearInterval(reloj);reloj=null;bip(330,.7);$('reloj').textContent='¡Tiempo!';pausar()}},1000)};
 function pararReloj(){clearInterval(reloj);reloj=null;$('reloj').classList.remove('poco')}
 const revelar=()=>{H.J.rev=true;pausar()};
+/* Confirmar la respuesta antes de dar los puntos (la música sigue sonando) */
+$('verla').onclick=()=>{pararReloj();H.J.rev=true;guardarH();pintarDesafio();subir()};
 $('bien').onclick=()=>{pararReloj();revelar();punto(turnoId(),DES[H.J.d.k].pts)};
 $('mal').onclick=()=>{pararReloj();robando=true;robo('¿Alguien más la sabía? Se roba 1 punto',1,false);pintarDesafio();subir()};
 function robo(txt,p,todos){const yo=turnoId();$('rq').textContent=txt;
