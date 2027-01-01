@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Juegos en la tele · Imprimí con Jimmy</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/juegos/juego.css"></head><style id="fijo">html{overflow:hidden}</style><body><main style="padding:30vh 20px"><h1>¡Ya casi!</h1><p style="margin-top:20px;font-size:26px">Conectando con tu juego…</p></main><script>
+/* Lo que se ve en la tele: recibe el juego desde la compu (tele.js) y lo dibuja sin reiniciar las animaciones. */
+const limpio=d=>{d.querySelectorAll('script,iframe,object,embed').forEach(x=>x.remove());d.querySelectorAll('*').forEach(x=>{for(const a of [...x.attributes])if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))x.removeAttribute(a.name)});return d};
+function igualar(v,n){ // v: nodo vivo, n: nodo nuevo
+ if(v.nodeType!==1){if(v.nodeValue!==n.nodeValue)v.nodeValue=n.nodeValue;return}
+ for(const a of [...v.attributes])if(!n.hasAttribute(a.name))v.removeAttribute(a.name);
+ for(const a of n.attributes)if(v.getAttribute(a.name)!==a.value)v.setAttribute(a.name,a.value);
+ if(v.tagName==='INPUT')v.value=n.getAttribute('value')||'';
+ hijos(v,n)}
+function hijos(v,n){const a=[...v.childNodes],b=[...n.childNodes];b.forEach((x,i)=>{const y=a[i];if(!y)v.append(x);else if(y.nodeName!==x.nodeName||y.id!==x.id)y.replaceWith(x);else igualar(y,x)});a.slice(b.length).forEach(x=>x.remove())}
+function entrar(){const m=document.querySelector('main');if(!m)return;let z=1;m.style.zoom=1;for(let i=0;i<6;i++){const k=innerHeight/m.getBoundingClientRect().height;if(k>=1||z<=.45)break;z=Math.max(.45,z*Math.max(.8,k));m.style.zoom=z}}
+function llega(t){const d=JSON.parse(t);if(d.css){document.head.querySelectorAll('base,style:not(#fijo),link').forEach(x=>x.remove());const b=document.createElement('base');b.href=d.base;document.head.append(b,...limpio(new DOMParser().parseFromString(d.css,'text/html')).querySelectorAll('link,style'))}
+ if(d.h!==undefined){const n=limpio(new DOMParser().parseFromString('<body>'+d.h,'text/html')).body;hijos(document.body,n);entrar()}}
+function usar(c){c.onmessage=e=>llega(e.data);c.send('listo')}
+if(navigator.presentation&&navigator.presentation.receiver)navigator.presentation.receiver.connectionList.then(l=>{l.connections.forEach(usar);l.onconnectionavailable=e=>usar(e.connection)});
+addEventListener("resize",entrar);setInterval(entrar,700);
+</script></body></html>

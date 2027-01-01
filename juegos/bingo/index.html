@@ -24,7 +24,7 @@ main{max-width:1240px;margin:auto;padding:20px 16px 50px}.amigos{width:min(620px
 </div><div class="bts"><button class="li" id="otra">Partida nueva</button><button class="li" id="salir">Cambiar la música</button></div></section>
 </main>
 <div class="fondo" id="modal" hidden><div class="caja" id="mCaja" role="dialog" aria-modal="true"></div></div>
-<script src="demo.js"></script><script src="comun.js"></script><script src="../qrcode.js"></script><script>
+<script src="demo.js"></script><script src="comun.js"></script><script src="../tele.js" defer></script><script src="../qrcode.js"></script><script>
 let P=null; // partida: {codigo?, sala, ed, nombre, canciones, casillas, sacadas:[], visto}
 const el=(t,p={},...h)=>{const e=Object.assign(document.createElement(t),p);e.append(...h);return e};
 function modal(...h){$('mCaja').replaceChildren(...h);$('modal').hidden=false;const f=$('mCaja').querySelector('input,button');f&&f.focus()}
