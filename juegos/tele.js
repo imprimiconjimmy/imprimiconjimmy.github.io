@@ -52,7 +52,7 @@
   window.TELE = { si: () => !!con && con.state === 'connected', musica: o => manda({ mu: o }), oye: null, cambio: null };
   async function conectar() {
     try {
-      const c = con = await new PresentationRequest([new URL('../tele/?v=2', location.href).href]).start();
+      const c = con = await new PresentationRequest([new URL('../tele/?v=3', location.href).href]).start();
       c.onconnect = arranca; c.onclose = c.onterminate = () => { if (con === c) corta(); }; c.onmessage = e => { if (con !== c) return; if (e.data === 'listo') arranca(); else if (window.TELE.oye) window.TELE.oye(JSON.parse(e.data)); };
       if (c.state === 'connected') arranca();
     } catch (e) { con = null; if (e.name === 'NotFoundError' || e.name === 'NotSupportedError') ayuda('No encontramos ninguna tele con Chromecast en este wifi.'); else if (e.name !== 'NotAllowedError' && e.name !== 'AbortError') ayuda('No se pudo conectar.'); }

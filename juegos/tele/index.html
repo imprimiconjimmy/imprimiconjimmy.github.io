@@ -14,13 +14,13 @@ let K=null,caja=null,sp=null,spUri='',yt=null,ytIds=[],ytI=0,azar=false,quiere=f
 const dice=o=>{try{K&&K.send(JSON.stringify(o))}catch(e){}},guion=(id,src)=>{if(document.getElementById(id))return;const s=document.createElement('script');s.id=id;s.src=src;document.documentElement.append(s)};
 function cajas(){if(caja)return;caja=document.createElement('div');caja.style.cssText='position:fixed;right:0;bottom:0;width:300px;height:200px;opacity:.01;pointer-events:none';caja.innerHTML='<div><div id="mSp"></div></div><div><div id="mYt"></div></div>';document.documentElement.append(caja)}
 function conSP(f){if(sp)return f();cajas();window.onSpotifyIframeApiReady=api=>api.createController(document.getElementById('mSp'),{width:300,height:152,uri:spUri},c=>{sp=c;let listo=false;
-  c.addListener('playback_update',e=>{const d=e.data;if(!quiere||d.isPaused){if(d.isPaused)dice({fin:1});return}if(d.isBuffering||!(d.duration>0)||(d.playingURI&&d.playingURI!==spUri))return;corto=d.duration<=40000;if(azar){azar=false;c.seek(Math.floor(corto?Math.random()*10:d.duration*(.15+Math.random()*.55)/1000));dice({suena:1,corto,azar:1})}else if(!c.dicho){dice({suena:1,corto})}c.dicho=1});
+  c.addListener('playback_update',e=>{const d=e.data;if(!quiere||d.isPaused){if(d.isPaused)dice({fin:1});return}if(d.isBuffering||!(d.duration>0)||(d.playingURI&&d.playingURI!==spUri))return;corto=d.duration<=40000;if(azar){azar=false;c.seek(corto?0:desde(d.duration/1000));dice({suena:1,corto,azar:1})}else if(!c.dicho){dice({suena:1,corto})}c.dicho=1});
   c.addListener('ready',()=>{if(!listo){listo=true;f()}})});guion('mSpApi','https://open.spotify.com/embed/iframe-api/v1')}
 function conYT(f){if(yt)return f();cajas();window.onYouTubeIframeAPIReady=()=>{const y=new YT.Player('mYt',{width:300,height:200,playerVars:{autoplay:1,controls:0,playsinline:1,rel:0},events:{onReady:()=>{yt=y;f()},
   onError:()=>{ytI++;if(ytI<ytIds.length){azar=true;y.loadVideoById({videoId:ytIds[ytI],startSeconds:40})}else dice({error:1})},
-  onStateChange:e=>{if(e.data===1){if(!quiere){y.pauseVideo();return}const a=azar;if(azar){azar=false;const u=y.getDuration()||180;y.seekTo(Math.floor(u*(.15+Math.random()*.55)),true)}dice({suena:1,azar:a?1:0})}else if(e.data===2||e.data===0)dice({fin:1})}}})};guion('mYtApi','https://www.youtube.com/iframe_api')}
+  onStateChange:e=>{if(e.data===1){if(!quiere){y.pauseVideo();return}const a=azar;if(azar){azar=false;const u=y.getDuration()||180;y.seekTo(desde(u),true)}dice({suena:1,azar:a?1:0})}else if(e.data===2||e.data===0)dice({fin:1})}}})};guion('mYtApi','https://www.youtube.com/iframe_api')}
 function callar(){quiere=false;try{sp&&sp.pause()}catch(e){}try{yt&&yt.pauseVideo()}catch(e){}}
-let conSpotify=false;
+let conSpotify=false;const desde=d=>Math.floor(Math.max(0,Math.min(d*(.15+Math.random()*.55),d-70)));
 function musica(m){if(m.a==='pausa')return callar();quiere=true;if(sp)sp.dicho=0;
  if(m.a==='sigue'){conSpotify?sp&&sp.resume():yt&&yt.playVideo();return}
  conSpotify=!!m.sp;azar=true;if(m.sp){if(yt)yt.pauseVideo();const otra=spUri!==m.sp;spUri=m.sp;const habia=!!sp;conSP(()=>{if(otra&&habia){sp.loadUri(spUri);setTimeout(()=>quiere&&sp.play(),700)}else habia?sp.resume():sp.play()})}
