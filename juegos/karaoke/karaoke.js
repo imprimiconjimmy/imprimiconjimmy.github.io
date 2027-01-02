@@ -1,4 +1,4 @@
-const CLAVE = 'karaoke-host', SALA_URL = location.hash.slice(1).toUpperCase().replace(/[^A-Z2-9]/g, '');
+const CLAVE = 'karaoke-partida', SALA_URL = location.hash.slice(1).toUpperCase().replace(/[^A-Z2-9]/g, '');
 /* Desafíos. con: letra (video de karaoke o «Mis letras») / original (tema original, sin letra). voto: estrellas / quien. dos: canta con otra persona. */
 const DIN = {
   cantar: { ico: '🎤', t: '¡Tu show!', d: 'Cantala con la letra en pantalla. Los demás ponen las estrellas.', con: 'letra', voto: 'estrellas' },
@@ -21,44 +21,30 @@ const nombreDe = (J, id) => (J.jug.find(j => j.id === id) || {}).n || '?';
 const colorDe = (J, id) => 'c' + Math.max(0, J.jug.findIndex(j => j.id === id)) % 6;
 const al = a => a[Math.floor(Math.random() * a.length)];
 let ac; const bip = (f, d) => { try { ac = ac || new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.15, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch (e) { /* sin sonido */ } };
-function mostrar(s) { ['armar', 'letras', 'sala', 'juego', 'fin', 'unirse', 'cel'].forEach(x => { $(x).hidden = x !== s; }); document.body.classList.remove('cantando'); scrollTo(0, 0); }
+function mostrar(s) { ['armar', 'sala', 'juego', 'fin', 'unirse', 'cel'].forEach(x => { $(x).hidden = x !== s; }); document.body.classList.remove('cantando'); scrollTo(0, 0); }
 function pintarTablero(d, J, ahora) { d.replaceChildren(...[...J.jug].sort((a, b) => (J.pts[b.id] || 0) - (J.pts[a.id] || 0)).map(j => { const e = el('div', 'eq ' + colorDe(J, j.id) + ((ahora || []).includes(j.id) ? ' ahora' : '')); e.append(el('b', '', j.n), el('span', '', J.pts[j.id] || 0)); return e; })); }
 
 /* ================= PANTALLA PRINCIPAL ================= */
 let H = Object.assign({ modo: 'yt', listas: ['cumbia', 'rock', 'nac', 'actual'], din: Object.keys(DIN), cuantas: 2, largo: 90 }, guardado(CLAVE));
 const guardarH = () => guardar(CLAVE, H);
-/* Mis letras: {id del tema: [[segundos o null, renglón], …]}. Nunca salen de este navegador. */
-let LET = guardado('karaoke-letras') || {};
-const leerLetra = txt => txt.split(/\r?\n/).flatMap(l => { const m = [...l.matchAll(/\[(\d+):(\d+(?:[.,]\d+)?)\]/g)], r = l.replace(/\[[^\]]*\]/g, '').trim(); if (!r) return []; return m.length ? m.map(x => [+x[1] * 60 + +x[2].replace(',', '.'), r]) : [[null, r]]; }).sort((a, b) => a[0] === null || b[0] === null ? 0 : a[0] - b[0]);
-const conTiempos = L => L && L.every(x => x[0] !== null);
 /* ¿Con qué suena este tema en este desafío? null = no se puede */
 function fuente(t, d) {
   const orig = DIN[d].con === 'original';
-  if (H.modo === 'sp') return t.sp && (orig || LET[t.id] || !['cantar', 'estilo'].includes(d)) ? 'sp' : null;
-  return orig ? (t.sp ? 'sp' : t.orig.length ? 'yt' : null) : t.kar.length ? 'kar' : LET[t.id] && t.sp ? 'sp' : null;
+  if (H.modo === 'sp') return t.sp && (orig || !['cantar', 'estilo'].includes(d)) ? 'sp' : null;
+  return orig ? (t.sp ? 'sp' : t.orig.length ? 'yt' : null) : t.kar.length ? 'kar' : null;
 }
 const pool = d => TEMAS.filter(t => H.listas.includes(t.k) && fuente(t, d));
 
 function opciones(id, items, get, set) { $(id).replaceChildren(...items.map(([v, t, s]) => { const b = boton(t, '', () => { set(v); armar(); }); if (s) b.append(el('small', '', s)); b.setAttribute('aria-pressed', get(v)); return b; })); }
 const alterna = (L, v) => L.includes(v) ? L.filter(x => x !== v) : [...L, v];
 function armar() {
-  opciones('modos', [['yt', 'Con letra', 'Video de karaoke. Puede haber propaganda antes de cantar'], ['sp', 'Solo Spotify', 'Sin propagandas con Premium. Letra solo en los temas de «Mis letras»']], v => H.modo === v, v => { H.modo = v; });
+  opciones('modos', [['yt', 'Con letra', 'Aparece sola. Puede haber una propaganda antes de cantar'], ['sp', 'Sin letra, de memoria', 'Solo Spotify, sin propagandas con Premium']], v => H.modo === v, v => { H.modo = v; });
   opciones('listas', Object.entries(LISTAS).map(([k, l]) => [k, l.nombre, l.c.length + ' canciones']), v => H.listas.includes(v), v => { H.listas = alterna(H.listas, v); });
   opciones('dinas', Object.entries(DIN).map(([k, d]) => [k, d.ico + ' ' + d.t]), v => H.din.includes(v), v => { H.din = alterna(H.din, v); });
   opciones('cuantas', [1, 2, 3, 5].map(v => [v, String(v)]), v => H.cuantas === v, v => { H.cuantas = v; });
   opciones('largos', [[60, '1 minuto'], [90, '1 minuto y medio'], [120, '2 minutos'], [0, 'Entera']], v => H.largo === v, v => { H.largo = v; });
-  const n = Object.keys(LET).length; $('nLetras').textContent = n ? '(' + n + ')' : ''; $('crear').disabled = !H.listas.length || !H.din.some(d => pool(d).length); guardarH();
+  $('crear').disabled = !H.listas.length || !H.din.some(d => pool(d).length); guardarH();
 }
-/* Mis letras */
-let editando = null;
-$('abrirLetras').onclick = () => { mostrar('letras'); buscarL(); };
-$('volverL').onclick = () => { mostrar('armar'); armar(); };
-function buscarL() { const q = limpiarTxt($('busca').value.trim()), L = TEMAS.filter(t => t.sp && (q ? limpiarTxt(t.id).includes(q) : LET[t.id])).slice(0, 14);
-  $('halladas').replaceChildren(...L.map(t => boton((LET[t.id] ? '✓ ' : '') + t.c + ' · ' + t.a, '', () => { editando = t.id; $('edita').hidden = false; $('errL').textContent = ''; $('editaT').textContent = t.c + ' · ' + t.a; $('texto').value = (LET[t.id] || []).map(([s, r]) => (s === null ? '' : `[${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(2).padStart(5, '0')}] `) + r).join('\n'); $('texto').focus(); }))); }
-$('busca').oninput = buscarL;
-$('guardaL').onclick = () => { const L = leerLetra($('texto').value); if (!L.length) { $('errL').textContent = 'Pegá primero la letra.'; return; } LET[editando] = L; guardar('karaoke-letras', LET); $('errL').textContent = conTiempos(L) ? 'Guardada. Avanza sola.' : 'Guardada. La primera vez, tocá la barra espaciadora en cada renglón.'; buscarL(); };
-$('borraL').onclick = () => { delete LET[editando]; guardar('karaoke-letras', LET); $('edita').hidden = true; buscarL(); };
-
 /* Sala */
 const linkSala = () => location.href.split('#')[0] + '#' + H.sala;
 $('codigo').value = guardado('adivina-codigo') || '';
@@ -106,10 +92,9 @@ function elegir(id) { const J = H.J; J.d.t = id; J.paso = 'prep'; cambia(); prep
 function preparar() { const J = H.J, t = tema(J.d.t); clase = fuente(t, J.d.k); if (clase === 'sp' && H.modo !== 'sp' && (enTele() ? tvCorto : spCorto) && t.orig.length) clase = 'yt';
   nRep++; aviso = 'Cargando la canción…'; pintar(); const orig = DIN[J.d.k].con === 'original';
   rep({ a: 'prep', sp: clase === 'sp' ? 'spotify:track:' + t.sp : '', yt: clase === 'kar' ? t.kar : t.orig, azar: orig, largo: H.largo || 600 }); }
-let aviso = '', durT = 0, desdeT = 0, posT = 0, propagandas = guardado('karaoke-medida') || [];
+let aviso = '', durT = 0, desdeT = 0, propagandas = guardado('karaoke-medida') || [];
 function suceso(m) { if (m.n !== nRep || !H.J || !H.J.d) return; const J = H.J;
-  if (m.e === 'pos') { posT = m.pos; return; }
-  if (m.e === 'listo' && J.paso === 'prep') { durT = m.dur; desdeT = posT = m.desde; aviso = ''; J.paso = 'listo'; propagandas = [...propagandas, { t: J.d.t, ms: m.ms, clase }].slice(-60); guardar('karaoke-medida', propagandas); bip(880, .15); cambia(); }
+  if (m.e === 'listo' && J.paso === 'prep') { durT = m.dur; desdeT = m.desde; aviso = ''; J.paso = 'listo'; propagandas = [...propagandas, { t: J.d.t, ms: m.ms, clase }].slice(-60); guardar('karaoke-medida', propagandas); bip(880, .15); cambia(); }
   else if (m.e === 'espera' && J.paso === 'prep') { aviso = 'Si aparece una propaganda, pasa ahora. Mientras tanto, ¡a calentar la voz!'; pintar(); }
   else if (m.e === 'corto' && J.paso === 'prep') { if (enTele()) tvCorto = true; else spCorto = true; const t = tema(J.d.t); if (H.modo !== 'sp' && clase === 'sp' && t.orig.length && DIN[J.d.k].con === 'original') preparar(); else { aviso = 'Spotify no la está pasando entera. Abrí tu cuenta Premium en este navegador (open.spotify.com) y probá de nuevo.'; fallo = true; pintar(); } }
   else if (m.e === 'error') { aviso = 'Esta canción no se puede escuchar acá. Elegí otra.'; fallo = true; pintar(); }
@@ -119,7 +104,7 @@ Repro.avisa = suceso;
 addEventListener('load', () => { if (!window.TELE) return; TELE.oye = m => suceso(m); TELE.cambio = () => { Repro.orden({ a: 'fuera' }); const J = H.J; if (J && J.d && ['prep', 'listo', 'canta'].includes(J.paso)) { clearInterval(tic); J.paso = 'prep'; cambia(); preparar(); } }; });
 
 /* Mientras cantan: línea de tiempo según el desafío */
-let tic = null, seg = 0, guionT = [], pausado = false, fase = '', renglon = 0, tiempos = null;
+let tic = null, seg = 0, guionT = [], pausado = false, fase = '';
 function guionDe() { const J = H.J, k = J.d.k, q = J.d.q, resto = Math.floor(durT - desdeT) - 1, kar = DIN[k].con === 'letra', fin = Math.max(20, Math.min(H.largo ? H.largo + (kar ? 10 : 0) : 1e4, resto)), G = []; // +10 s por la introducción
   const en = (t, f, x) => { if (t < fin) G.push({ t, f, x }); };
   if (k === 'corte') for (let t = 30; t < fin - 12; t += 26) { en(t, 'mudo'); en(t + 9, 'voz'); }
@@ -130,9 +115,9 @@ function guionDe() { const J = H.J, k = J.d.k, q = J.d.q, resto = Math.floor(dur
   if (k === 'micro') for (let t = 0, i = 0; t < fin; t += 11 + Math.floor(Math.random() * 7), i++) en(t, 'turno', [q[i % q.length]]);
   G.push({ t: fin, f: 'fin' }); return G.sort((a, b) => a.t - b.t); }
 let cantan = null;
-function cantar() { const J = H.J; J.paso = 'canta'; seg = 0; fase = ''; pausado = false; cantan = null; guionT = guionDe(); renglon = 0; const L = LET[J.d.t]; tiempos = clase === 'sp' && L ? L.map(x => x[0]) : null; cambia(); rep({ a: 'toca' }); paso(); let ult = Date.now(); clearInterval(tic);
+function cantar() { const J = H.J; J.paso = 'canta'; seg = 0; fase = ''; pausado = false; cantan = null; guionT = guionDe(); cambia(); rep({ a: 'toca' }); paso(); let ult = Date.now(); clearInterval(tic);
   tic = setInterval(() => { const a = Date.now(), d = (a - ult) / 1000; ult = a; if (!pausado) seg += d; paso(); }, 200); }
-function paso() { let g; while (H.J.paso === 'canta' && !pausado && (g = guionT[0]) && seg >= g.t) { guionT.shift(); hacer(g); } if (H.J.paso === 'canta') { pintarCartel(); pintarLetra(); } }
+function paso() { let g; while (H.J.paso === 'canta' && !pausado && (g = guionT[0]) && seg >= g.t) { guionT.shift(); hacer(g); } if (H.J.paso === 'canta') pintarCartel(); }
 function hacer(g) { if (g.f === 'mudo') { fase = 'mudo'; rep({ a: 'mudo' }); } else if (g.f === 'voz') { fase = ''; rep({ a: 'voz' }); } else if (g.f === 'frena') { fase = 'frena'; pausado = true; rep({ a: 'pausa' }); botones(); } else if (g.f === 'turno') { cantan = g.x; bip(740, .08); } else if (g.f === 'fin') terminarTema(); }
 function pintarCartel() { const J = H.J, c = $('cartel'), q = J.d.q; c.hidden = false; const fin = guionT.length ? guionT[guionT.length - 1].t : 0, falta = Math.max(0, Math.ceil(fin - seg)), sig = guionT[0]; let txt, cls = 'cartel', chico = `${Math.floor(falta / 60)}:${String(falta % 60).padStart(2, '0')}`;
   if (fase === 'mudo') { txt = '🔇 ¡SEGUÍ VOS!'; cls += ' corte'; } else if (fase === 'frena') { txt = '💬 ¿Cómo sigue?'; cls += ' corte'; chico = ''; }
@@ -140,14 +125,6 @@ function pintarCartel() { const J = H.J, c = $('cartel'), q = J.d.q; c.hidden = 
   else if (cantan) { txt = cantan.length > 1 ? '🎤 ¡LOS DOS JUNTOS!' : '🎤 Canta ' + nombreDe(J, cantan[0]); if (cantan.length === 1) cls += ' ' + colorDe(J, cantan[0]); if (sig && sig.f === 'turno' && sig.t - seg <= 3) chico = (sig.x.length > 1 ? 'Ahora juntos' : 'Ahora ' + nombreDe(J, sig.x[0])) + ' en ' + Math.max(1, Math.ceil(sig.t - seg)); }
   else { txt = DIN[J.d.k].ico + ' ' + q.map(x => nombreDe(J, x)).join(' y '); if (sig && sig.f === 'mudo' && sig.t - seg <= 3) chico = 'Se corta en ' + Math.max(1, Math.ceil(sig.t - seg)); }
   const firma = txt + cls + chico; if (c.dataset.f === firma) return; c.dataset.f = firma; c.className = cls; c.textContent = txt; if (chico) c.append(el('small', '', chico)); }
-/* Letra propia, renglón por renglón. Sin tiempos: barra espaciadora o toque; quedan guardados para la próxima. */
-function pintarLetra() { const J = H.J, L = LET[J.d.t], caja = $('letra'), ver = clase === 'sp' && L && DIN[J.d.k].con === 'letra'; caja.hidden = !ver; if (!ver) return;
-  if (conTiempos(L)) { renglon = -1; for (let i = 0; i < L.length && L[i][0] <= posT + .25; i++) renglon = i; }
-  const clave = J.d.uid + renglon; if (caja.dataset.r === clave) return; caja.dataset.r = clave;
-  caja.replaceChildren(...(renglon > 0 ? [el('p', '', L[renglon - 1][1])] : []), el('p', 'va', renglon < 0 ? '♪ ♪ ♪' : L[renglon][1]), ...L.slice(renglon + 1, renglon + 3).map(x => el('p', '', x[1]))); }
-function avanzar() { const J = H.J; if (!J || J.paso !== 'canta' || $('letra').hidden) return; const L = LET[J.d.t]; if (conTiempos(L) || renglon >= L.length - 1) return; renglon++; tiempos[renglon] = Math.max(0, posT - .2); if (renglon === 1 && tiempos[0] === null) tiempos[0] = 0; if (renglon === L.length - 1 && tiempos.every(x => x !== null)) { LET[J.d.t] = L.map((x, i) => [tiempos[i], x[1]]); guardar('karaoke-letras', LET); } pintarLetra(); }
-addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|TEXTAREA/.test(e.target.tagName) && H.J && H.J.paso === 'canta' && !$('letra').hidden) { e.preventDefault(); avanzar(); } });
-$('letra').onclick = avanzar;
 function terminarTema() { clearInterval(tic); rep({ a: 'pausa' }); const J = H.J; if (J.paso !== 'canta') return; J.paso = 'voto'; J.hechas.push(J.d.t); H.hechas = J.hechas; cambia(); if (!votantes().length) return; }
 
 /* Votos */
@@ -162,7 +139,7 @@ function cambiarTema() { clearInterval(tic); nRep++; rep({ a: 'fuera' }); fallo 
 function pintar() { const J = H.J; if (J.fase === 'fin') return pintarFin(); const P = $('panel'), D = J.d && DIN[J.d.k], t = J.d && J.d.t && tema(J.d.t), paso = J.paso;
   document.body.classList.toggle('cantando', paso === 'canta'); pintarTablero($('tablero'), J, J.d ? J.d.q : [turnoId()]); $('ronda').textContent = `Vuelta ${Math.floor(J.turno / J.jug.length) + 1} de ${H.cuantas}`;
   $('turno').replaceChildren('Le toca a ', el('span', '', nombreDe(J, turnoId()))); document.querySelector('.arriba').hidden = paso === 'canta'; if (paso !== 'canta') $('cartel').hidden = true;
-  $('tablado').hidden = !['prep', 'listo', 'canta'].includes(paso); $('tablado').className = clase === 'sp' || paso !== 'canta' ? 'chico' : ''; if (paso !== 'canta') $('letra').hidden = true; $('escenario').style.height = paso !== 'canta' && clase !== 'sp' ? '200px' : ''; P.hidden = paso === 'canta';
+  $('tablado').hidden = !['prep', 'listo', 'canta'].includes(paso); $('tablado').className = clase === 'sp' || paso !== 'canta' ? 'chico' : ''; $('escenario').style.height = paso !== 'canta' && clase !== 'sp' ? '200px' : ''; P.hidden = paso === 'canta';
   P.replaceChildren(); const quienes = () => { if (!J.d || J.d.q.length < 2) return; const f = el('div'); J.d.q.forEach(x => f.append(el('span', 'voz ' + colorDe(J, x), '🎤 ' + nombreDe(J, x)))); P.append(f); };
   if (paso === 'espera') P.append(el('div', 'ico', '🎤'), boton('🎲 Sacar desafío', 'am big', sacar), el('p', 'aviso', 'También desde su celu.'));
   else if (paso === 'elige') { P.append(el('div', 'ico', D.ico), el('div', 'dt', D.t), el('div', 'dd', D.d)); quienes(); P.append(el('p', 'aviso', '¿Qué canción? Elegí acá o en tu celu.')); const g = el('div', 'temas'); J.d.op.forEach(id => { const x = tema(id), b = boton(x.c, 'tu', () => elegir(id)); b.append(el('small', '', x.a)); g.append(b); }); P.append(g); }
@@ -172,7 +149,7 @@ function pintar() { const J = H.J; if (J.fase === 'fin') return pintarFin(); con
     if (D.voto === 'quien') J.d.q.forEach((x, i) => g.append(boton(nombreDe(J, x), colorDe(J, x), () => cerrar(i)))); else for (let i = 1; i <= 5; i++) { const b = boton(i + '⭐', '', () => cerrar(i)); g.append(b); } P.append(g); if (Object.keys(J.d.v).length) P.append(el('div', 'aviso'), boton('Cerrar la votación', 'tu', () => cerrar())); }
   else if (paso === 'hecho') { P.append(el('div', 'dt', J.d.res), el('div', 'dd', t.c + ' · ' + t.a)); if (J.d.es) { P.append(el('p', 'aviso', 'El estilo era: ' + J.d.es + (J.d.adiv ? '. Lo adivinó ' + J.d.adiv + ' (+1)' : '. ¿Quién lo adivinó?'))); if (!J.d.adiv) { const f = el('div', 'fila'); J.jug.filter(j => !J.d.q.includes(j.id)).forEach(j => f.append(boton('+1 ' + j.n, colorDe(J, j.id), () => { J.pts[j.id]++; J.d.adiv = j.n; cambia(); }))); P.append(f); } } P.append(el('div', 'aviso'), boton(J.turno + 1 >= J.jug.length * H.cuantas ? '🏆 Ver quién ganó' : 'Siguiente turno ➜', 'am big', siguiente)); }
   botones(); }
-function botones() { const J = H.J, L = []; if (J.paso === 'canta') { if (fase === 'frena') L.push(boton('▶ Comprobar cómo sigue', 'am', () => { fase = ''; pausado = false; rep({ a: 'toca' }); botones(); })); else L.push(boton(pausado ? '▶ Seguir' : '⏸ Pausa', 'li', () => { if (fase === 'mudo') return; pausado = !pausado; rep({ a: pausado ? 'pausa' : 'toca' }); botones(); })); L.push(boton('⏹ Terminar canción', 'li', terminarTema)); const LL = LET[J.d.t]; if (clase === 'sp' && LL && DIN[J.d.k].con === 'letra' && !conTiempos(LL)) L.unshift(boton('Siguiente renglón (espacio)', 'tu', avanzar)); }
+function botones() { const J = H.J, L = []; if (J.paso === 'canta') { if (fase === 'frena') L.push(boton('▶ Comprobar cómo sigue', 'am', () => { fase = ''; pausado = false; rep({ a: 'toca' }); botones(); })); else L.push(boton(pausado ? '▶ Seguir' : '⏸ Pausa', 'li', () => { if (fase === 'mudo') return; pausado = !pausado; rep({ a: pausado ? 'pausa' : 'toca' }); botones(); })); L.push(boton('⏹ Terminar canción', 'li', terminarTema)); }
   if (['elige', 'prep', 'listo'].includes(J.paso)) L.push(boton('🔄 Otras canciones', fallo ? 'am' : 'li', cambiarTema), boton('🎲 Otro desafío', 'li', () => { nRep++; rep({ a: 'fuera' }); fallo = false; sacar(); })); if (J.paso !== 'canta') L.push(boton('Terminar el juego', 'li', () => { if (confirm('¿Terminar el juego y ver quién ganó?')) { nRep++; rep({ a: 'fuera' }); J.fase = 'fin'; cambia(); } })); $('botones').replaceChildren(...L); }
 function pintarFin() { const J = H.J, m = Math.max(...J.jug.map(j => J.pts[j.id] || 0)), g = J.jug.filter(j => (J.pts[j.id] || 0) === m).map(j => j.n); $('podio').textContent = m === 0 ? '¡Empate en cero!' : g.length > 1 ? '¡Empate! ' + g.join(' y ') : '¡Ganó ' + g[0] + '!'; pintarTablero($('tabFin'), J); mostrar('fin'); confeti(220); }
 $('otra').onclick = () => { H.jug = H.J.jug; $('empezar').onclick(); };

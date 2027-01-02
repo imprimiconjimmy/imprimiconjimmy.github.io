@@ -9,8 +9,6 @@ h2{font:400 26px Shr,serif;margin:20px 0 10px}
 .tip{max-width:680px;margin:10px auto 0;font-size:17px}
 .err{color:#ffd23f;margin-top:10px;min-height:1.3em}
 input.nom{font-size:24px;border:0;border-radius:16px;padding:14px;width:min(360px,100%);background:#fff}.caja input.nom{background:#eee7fa}input.sin{font-size:18px;padding:10px;width:210px}
-textarea{width:100%;font:18px/1.4 Fre,sans-serif;border:3px solid #a98bff;border-radius:16px;padding:12px;margin-top:8px;color:#1b0b3a}
-.halladas{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:10px 0}.halladas button{font-size:16px;padding:8px 14px;box-shadow:none}
 .sala{display:grid;gap:14px;margin-top:14px}@media(min-width:800px){.sala{grid-template-columns:1fr 1fr}}
 .qr{width:min(230px,60vw);margin:8px auto}.qr svg{width:100%;height:auto;display:block}.cod{font:400 40px Shr,serif;letter-spacing:4px;color:#7b2ff7}
 .lista{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}.lista li{background:#eee7fa;border-radius:20px;padding:6px 14px}.lista button{font-size:14px;padding:2px 9px;margin-left:6px;box-shadow:none}
@@ -25,7 +23,6 @@ textarea{width:100%;font:18px/1.4 Fre,sans-serif;border:3px solid #a98bff;border
 .cartel{border-radius:18px;margin:8px auto 0;padding:5px 16px;font:400 clamp(24px,3.6vw,40px)/1.15 Shr,serif;color:#1b0b3a;background:#fff;max-width:1000px}.cartel small{font:18px Fre,sans-serif;display:inline-block;margin-left:12px}.cartel.corte{background:#ffd23f;animation:late .5s infinite alternate}@keyframes late{to{transform:scale(1.02)}}
 #tablado{margin:8px auto 0}#escenario{width:min(100%,calc((100vh - 190px)*1.778));aspect-ratio:16/9;min-height:200px;margin:auto;border-radius:18px;background:#12062a}
 #tablado.chico #escenario{width:min(560px,100%);aspect-ratio:auto;height:154px;min-height:0}
-#letra{margin-top:12px;background:#12062a;border-radius:22px;padding:16px;min-height:min(46vh,330px);display:flex;flex-direction:column;justify-content:center;gap:10px}#letra p{font-size:clamp(20px,2.6vw,30px);opacity:.65}#letra p.va{font-size:clamp(30px,4.6vw,54px);line-height:1.15;color:#ffd23f;opacity:1}
 .estrellas{display:flex;gap:6px;justify-content:center;margin-top:12px}.estrellas button{font-size:30px;padding:10px 14px}
 .podio{font:400 clamp(34px,9vw,64px)/1.1 Shr,serif;margin:14px 0}
 #conf{position:fixed;inset:0;pointer-events:none;z-index:9}
