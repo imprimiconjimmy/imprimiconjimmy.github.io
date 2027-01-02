@@ -60,6 +60,13 @@ window.Repro = (() => {
   /* resume() a veces no hace nada: si al rato sigue en pausa, play() desde el principio y salto a donde iba */
   function seguir() { const m = n, x = irA === null ? pos : irA; sp.resume(); [900, 2600].forEach(t => setTimeout(() => { if (m === n && estado === 'suena' && !mudo && spPaus) { if (x > 1) irA = x; sp.play(); } }, t)); }
 
+  /* Chrome no deja sonar un video si nadie tocó esa página (por ejemplo, si arrancaron desde un celu después de recargar).
+     Si queda frenado, sigue sin sonido y avisa, para que la pantalla muestre «Activar el sonido». */
+  let callado = false;
+  function sonarYT() { const m = n; yt.unMute(); yt.setVolume(100); yt.playVideo();
+    setTimeout(() => { if (m !== n || estado !== 'suena' || mudo) return; const s = yt.getPlayerState();
+      if (s === 2 || s === 5 || s === -1) { callado = true; yt.mute(); yt.playVideo(); dice('callado'); } else if (callado) { callado = false; dice('consonido'); } }, 1200); }
+
   /* ---- Órdenes ---- */
   function callar() { clearInterval(reloj); clearTimeout(reloj); mudo = 0; irA = null; try { yt && yt.pauseVideo(); } catch (e) { /* nada */ } try { sp && !spPaus && sp.pause(); } catch (e) { /* nada */ } }
   function orden(q) {
@@ -67,10 +74,11 @@ window.Repro = (() => {
       if (esSP()) cargarSP(); else { const m = n; conYT(() => { if (m === n && o) cargarYT(); }); } return; }
     if (q.a === 'fuera') { callar(); o = null; estado = ''; if (caja) ubicar(); return; }
     if (!o || q.n !== n) return;
-    if (q.a === 'toca') { estado = 'suena'; if (esSP()) seguir(); else { yt.unMute(); yt.setVolume(100); yt.playVideo(); } }
+    if (q.a === 'toca') { estado = 'suena'; if (esSP()) seguir(); else sonarYT(); }
     else if (q.a === 'pausa') { estado = 'quieto'; if (esSP()) sp.pause(); else yt.pauseVideo(); }
     else if (q.a === 'mudo' && !mudo) { const ahoraAntes = ahora(); mudo = Date.now(); if (esSP()) { desde = irA === null ? ahoraAntes : irA; sp.pause(); } else yt.mute(); } // con YouTube la letra sigue; Spotify se pausa y después se adelanta lo mismo
-    else if (q.a === 'voz' && mudo) { const s = (Date.now() - mudo) / 1000; mudo = 0; if (esSP()) { irA = Math.floor(desde + s); seguir(); } else yt.unMute(); }
+    else if (q.a === 'voz' && mudo) { const s = (Date.now() - mudo) / 1000; mudo = 0; if (esSP()) { irA = Math.floor(desde + s); seguir(); } else if (!callado) sonarYT(); }
+    else if (q.a === 'sonido' && estado === 'suena' && !mudo && !esSP()) sonarYT();
     else if (q.a === 'vol' && !esSP()) yt.setVolume(q.v);
   }
   return R;

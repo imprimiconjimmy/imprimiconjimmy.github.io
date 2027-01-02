@@ -98,8 +98,9 @@ function suceso(m) { if (m.n !== nRep || !H.J || !H.J.d) return; const J = H.J;
   else if (m.e === 'espera' && J.paso === 'prep') { aviso = 'Si aparece una propaganda, pasa ahora. Mientras tanto, ¡a calentar la voz!'; pintar(); }
   else if (m.e === 'corto' && J.paso === 'prep') { if (enTele()) tvCorto = true; else spCorto = true; const t = tema(J.d.t); if (H.modo !== 'sp' && clase === 'sp' && t.orig.length && DIN[J.d.k].con === 'original') preparar(); else { aviso = 'Spotify no la está pasando entera. Abrí tu cuenta Premium en este navegador (open.spotify.com) y probá de nuevo.'; fallo = true; pintar(); } }
   else if (m.e === 'error') { aviso = 'Esta canción no se puede escuchar acá. Elegí otra.'; fallo = true; pintar(); }
+  else if (m.e === 'callado' || m.e === 'consonido') { sinSonido = m.e === 'callado'; if (J.paso === 'canta') botones(); }
   else if (m.e === 'fin' && J.paso === 'canta') terminarTema(); }
-let fallo = false;
+let fallo = false, sinSonido = false;
 Repro.avisa = suceso;
 addEventListener('load', () => { if (!window.TELE) return; TELE.oye = m => suceso(m); TELE.cambio = () => { Repro.orden({ a: 'fuera' }); const J = H.J; if (J && J.d && ['prep', 'listo', 'canta'].includes(J.paso)) { clearInterval(tic); J.paso = 'prep'; cambia(); preparar(); } }; });
 
@@ -115,7 +116,7 @@ function guionDe() { const J = H.J, k = J.d.k, q = J.d.q, resto = Math.floor(dur
   if (k === 'micro') for (let t = 0, i = 0; t < fin; t += 11 + Math.floor(Math.random() * 7), i++) en(t, 'turno', [q[i % q.length]]);
   G.push({ t: fin, f: 'fin' }); return G.sort((a, b) => a.t - b.t); }
 let cantan = null;
-function cantar() { const J = H.J; J.paso = 'canta'; seg = 0; fase = ''; pausado = false; cantan = null; guionT = guionDe(); cambia(); rep({ a: 'toca' }); paso(); let ult = Date.now(); clearInterval(tic);
+function cantar() { const J = H.J; sinSonido = false; J.paso = 'canta'; seg = 0; fase = ''; pausado = false; cantan = null; guionT = guionDe(); cambia(); rep({ a: 'toca' }); paso(); let ult = Date.now(); clearInterval(tic);
   tic = setInterval(() => { const a = Date.now(), d = (a - ult) / 1000; ult = a; if (!pausado) seg += d; paso(); }, 200); }
 function paso() { let g; while (H.J.paso === 'canta' && !pausado && (g = guionT[0]) && seg >= g.t) { guionT.shift(); hacer(g); } if (H.J.paso === 'canta') pintarCartel(); }
 function hacer(g) { if (g.f === 'mudo') { fase = 'mudo'; rep({ a: 'mudo' }); } else if (g.f === 'voz') { fase = ''; rep({ a: 'voz' }); } else if (g.f === 'frena') { fase = 'frena'; pausado = true; rep({ a: 'pausa' }); botones(); } else if (g.f === 'turno') { cantan = g.x; bip(740, .08); } else if (g.f === 'fin') terminarTema(); }
@@ -149,7 +150,7 @@ function pintar() { const J = H.J; if (J.fase === 'fin') return pintarFin(); con
     if (D.voto === 'quien') J.d.q.forEach((x, i) => g.append(boton(nombreDe(J, x), colorDe(J, x), () => cerrar(i)))); else for (let i = 1; i <= 5; i++) { const b = boton(i + '⭐', '', () => cerrar(i)); g.append(b); } P.append(g); if (Object.keys(J.d.v).length) P.append(el('div', 'aviso'), boton('Cerrar la votación', 'tu', () => cerrar())); }
   else if (paso === 'hecho') { P.append(el('div', 'dt', J.d.res), el('div', 'dd', t.c + ' · ' + t.a)); if (J.d.es) { P.append(el('p', 'aviso', 'El estilo era: ' + J.d.es + (J.d.adiv ? '. Lo adivinó ' + J.d.adiv + ' (+1)' : '. ¿Quién lo adivinó?'))); if (!J.d.adiv) { const f = el('div', 'fila'); J.jug.filter(j => !J.d.q.includes(j.id)).forEach(j => f.append(boton('+1 ' + j.n, colorDe(J, j.id), () => { J.pts[j.id]++; J.d.adiv = j.n; cambia(); }))); P.append(f); } } P.append(el('div', 'aviso'), boton(J.turno + 1 >= J.jug.length * H.cuantas ? '🏆 Ver quién ganó' : 'Siguiente turno ➜', 'am big', siguiente)); }
   botones(); }
-function botones() { const J = H.J, L = []; if (J.paso === 'canta') { if (fase === 'frena') L.push(boton('▶ Comprobar cómo sigue', 'am', () => { fase = ''; pausado = false; rep({ a: 'toca' }); botones(); })); else L.push(boton(pausado ? '▶ Seguir' : '⏸ Pausa', 'li', () => { if (fase === 'mudo') return; pausado = !pausado; rep({ a: pausado ? 'pausa' : 'toca' }); botones(); })); L.push(boton('⏹ Terminar canción', 'li', terminarTema)); }
+function botones() { const J = H.J, L = []; if (J.paso === 'canta') { if (sinSonido) { L.push(boton('🔊 Activar el sonido', 'am big', () => rep({ a: 'sonido' }))); if (enTele()) L.push(el('span', '', 'Si la tele sigue sin sonido: en Chrome, ⋮ > Transmitir, guardar y compartir > Transmitir…')); } if (fase === 'frena') L.push(boton('▶ Comprobar cómo sigue', 'am', () => { fase = ''; pausado = false; rep({ a: 'toca' }); botones(); })); else L.push(boton(pausado ? '▶ Seguir' : '⏸ Pausa', 'li', () => { if (fase === 'mudo') return; pausado = !pausado; rep({ a: pausado ? 'pausa' : 'toca' }); botones(); })); L.push(boton('⏹ Terminar canción', 'li', terminarTema)); }
   if (['elige', 'prep', 'listo'].includes(J.paso)) L.push(boton('🔄 Otras canciones', fallo ? 'am' : 'li', cambiarTema), boton('🎲 Otro desafío', 'li', () => { nRep++; rep({ a: 'fuera' }); fallo = false; sacar(); })); if (J.paso !== 'canta') L.push(boton('Terminar el juego', 'li', () => { if (confirm('¿Terminar el juego y ver quién ganó?')) { nRep++; rep({ a: 'fuera' }); J.fase = 'fin'; cambia(); } })); $('botones').replaceChildren(...L); }
 function pintarFin() { const J = H.J, m = Math.max(...J.jug.map(j => J.pts[j.id] || 0)), g = J.jug.filter(j => (J.pts[j.id] || 0) === m).map(j => j.n); $('podio').textContent = m === 0 ? '¡Empate en cero!' : g.length > 1 ? '¡Empate! ' + g.join(' y ') : '¡Ganó ' + g[0] + '!'; pintarTablero($('tabFin'), J); mostrar('fin'); confeti(220); }
 $('otra').onclick = () => { H.jug = H.J.jug; $('empezar').onclick(); };
