@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Juegos en la tele · Imprimí con Jimmy</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/juegos/juego.css"></head><style id="fijo">html{overflow:hidden}</style><body><main style="padding:30vh 20px"><h1>¡Ya casi!</h1><p style="margin-top:20px;font-size:26px">Conectando con tu juego…</p></main><script>
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Juegos en la tele · Imprimí con Jimmy</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/juegos/juego.css"></head><style id="fijo">html{overflow:hidden}</style><body><main style="padding:30vh 20px"><h1>¡Ya casi!</h1><p style="margin-top:20px;font-size:26px">Conectando con tu juego…</p></main><script src="/juegos/karaoke/repro.js?v=1"></script><script>
 /* Lo que se ve en la tele: recibe el juego desde la compu (tele.js) y lo dibuja sin reiniciar las animaciones. */
 const limpio=d=>{d.querySelectorAll('script,iframe,object,embed').forEach(x=>x.remove());d.querySelectorAll('*').forEach(x=>{for(const a of [...x.attributes])if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))x.removeAttribute(a.name)});return d};
 function igualar(v,n){ // v: nodo vivo, n: nodo nuevo
@@ -21,7 +21,8 @@ function conYT(f){if(yt)return f();cajas();window.onYouTubeIframeAPIReady=()=>{c
   onStateChange:e=>{if(e.data===1){if(!quiere){y.pauseVideo();return}const a=azar;if(azar){azar=false;const u=y.getDuration()||180;y.seekTo(desde(u),true)}dice({suena:1,azar:a?1:0})}else if(e.data===2||e.data===0)dice({fin:1})}}})};guion('mYtApi','https://www.youtube.com/iframe_api')}
 function callar(){quiere=false;try{sp&&sp.pause()}catch(e){}try{yt&&yt.pauseVideo()}catch(e){}}
 let conSpotify=false;const desde=d=>Math.floor(Math.max(0,Math.min(d*(.15+Math.random()*.55),d-70)));
-function musica(m){if(m.a==='pausa')return callar();quiere=true;if(sp)sp.dicho=0;
+Repro.avisa=dice;
+function musica(m){if(m.k)return Repro.orden(m.k);if(m.a==='pausa')return callar();quiere=true;if(sp)sp.dicho=0;
  if(m.a==='sigue'){conSpotify?sp&&sp.resume():yt&&yt.playVideo();return}
  conSpotify=!!m.sp;azar=true;corto=false;if(m.sp){if(yt)yt.pauseVideo();const otra=spUri!==m.sp;spUri=m.sp;const habia=!!sp;conSP(()=>{if(otra&&habia){sp.loadUri(spUri);setTimeout(()=>quiere&&sp.play(),700)}else habia?sp.resume():sp.play()})}
  else{if(sp)sp.pause();const otra=m.yt.join()!==ytIds.join();ytIds=m.yt;if(otra)ytI=0;conYT(()=>yt.loadVideoById({videoId:ytIds[ytI]||ytIds[0],startSeconds:40}))}}

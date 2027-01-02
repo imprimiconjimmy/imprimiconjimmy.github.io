@@ -4,7 +4,7 @@
 (() => {
   if (location.hash.length > 1) return; // celu de un jugador
   const UA = navigator.userAgent, iOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), android = /Android/.test(UA),
-    compu = !iOS && !android, puede = compu && 'PresentationRequest' in window, conMusica = !!document.getElementById('yt');
+    compu = !iOS && !android, puede = compu && 'PresentationRequest' in window, conMusica = !!(document.getElementById('yt') || document.getElementById('escenario'));
   const dir = location.host + location.pathname.replace(/index\.html$/, '');
   const ICO = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M3 12.5a6.5 6.5 0 0 1 6.5 6.5M3 16a3 3 0 0 1 3 3"/></svg>';
   const css = document.createElement('style');
@@ -52,7 +52,7 @@
   window.TELE = { si: () => !!con && con.state === 'connected', musica: o => manda({ mu: o }), oye: null, cambio: null };
   async function conectar() {
     try {
-      const c = con = await new PresentationRequest([new URL('../tele/?v=3', location.href).href]).start();
+      const c = con = await new PresentationRequest([new URL('../tele/?v=4', location.href).href]).start();
       c.onconnect = arranca; c.onclose = c.onterminate = () => { if (con === c) corta(); }; c.onmessage = e => { if (con !== c) return; if (e.data === 'listo') arranca(); else if (window.TELE.oye) window.TELE.oye(JSON.parse(e.data)); };
       if (c.state === 'connected') arranca();
     } catch (e) { con = null; if (e.name === 'NotFoundError' || e.name === 'NotSupportedError') ayuda('No encontramos ninguna tele con Chromecast en este wifi.'); else if (e.name !== 'NotAllowedError' && e.name !== 'AbortError') ayuda('No se pudo conectar.'); }
