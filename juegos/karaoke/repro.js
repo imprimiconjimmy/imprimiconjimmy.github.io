@@ -46,7 +46,7 @@ window.Repro = (() => {
       c.addListener('playback_update', e => { const d = e.data; spPaus = d.isPaused; if (!o || !esSP()) return; if (R.log) R.log.push([Date.now() % 1e5, d.isPaused ? 'P' : 'S', d.isBuffering ? 'b' : '', d.position]);
         if (irA !== null && estado === 'suena') { if (!d.isPaused && !d.isBuffering && d.position >= 0 && !mudo) { const x = irA; irA = null; c.seek(x); pos = x; tPos = Date.now(); tSalto = Date.now(); } return; }
         if (Date.now() - tSalto > 900 || Math.abs(d.position / 1000 - pos) < 3) { pos = d.position / 1000; tPos = Date.now(); }
-        if (estado === 'prep' && !d.isPaused && !d.isBuffering && d.duration > 0 && (!d.playingURI || d.playingURI === spUri)) { clearTimeout(reloj); dur = d.duration / 1000; c.pause(); if (dur <= 40) { estado = ''; dice('corto'); return; } desde = lugar(dur); irA = desde || null; pos = desde; estado = 'listo'; dice('listo', { dur, desde, ms: Date.now() - t0 }); }
+        if (estado === 'prep' && !d.isPaused && !d.isBuffering && d.duration > 0 && d.position > 150 && (!d.playingURI || d.playingURI === spUri)) { clearTimeout(reloj); dur = d.duration / 1000; c.pause(); if (dur <= 40) { estado = ''; dice('corto'); return; } desde = lugar(dur); irA = desde || null; pos = desde; estado = 'listo'; dice('listo', { dur, desde, ms: Date.now() - t0 }); }
         else if (estado === 'suena' && !mudo && d.isPaused && pos > dur - 2) { estado = 'quieto'; dice('fin'); } });
       c.addListener('ready', () => { if (!ya) { ya = true; f(true); } }); });
     guion('kSpApi', 'https://open.spotify.com/embed/iframe-api/v1');
@@ -57,6 +57,9 @@ window.Repro = (() => {
     conSP(nuevo => { if (m !== n) return; if (otra && !nuevo) { sp.loadUri(spUri); setTimeout(() => { if (m === n) sp.play(); }, 700); } else if (nuevo) sp.play(); else sp.resume(); });
   }
 
+  /* resume() a veces no hace nada: si al rato sigue en pausa, play() desde el principio y salto a donde iba */
+  function seguir() { const m = n, x = irA === null ? pos : irA; sp.resume(); [900, 2600].forEach(t => setTimeout(() => { if (m === n && estado === 'suena' && !mudo && spPaus) { if (x > 1) irA = x; sp.play(); } }, t)); }
+
   /* ---- Órdenes ---- */
   function callar() { clearInterval(reloj); clearTimeout(reloj); mudo = 0; irA = null; try { yt && yt.pauseVideo(); } catch (e) { /* nada */ } try { sp && !spPaus && sp.pause(); } catch (e) { /* nada */ } }
   function orden(q) {
@@ -64,10 +67,10 @@ window.Repro = (() => {
       if (esSP()) cargarSP(); else { const m = n; conYT(() => { if (m === n && o) cargarYT(); }); } return; }
     if (q.a === 'fuera') { callar(); o = null; estado = ''; if (caja) ubicar(); return; }
     if (!o || q.n !== n) return;
-    if (q.a === 'toca') { estado = 'suena'; if (esSP()) sp.resume(); else { yt.unMute(); yt.setVolume(100); yt.playVideo(); } }
+    if (q.a === 'toca') { estado = 'suena'; if (esSP()) seguir(); else { yt.unMute(); yt.setVolume(100); yt.playVideo(); } }
     else if (q.a === 'pausa') { estado = 'quieto'; if (esSP()) sp.pause(); else yt.pauseVideo(); }
     else if (q.a === 'mudo' && !mudo) { const ahoraAntes = ahora(); mudo = Date.now(); if (esSP()) { desde = irA === null ? ahoraAntes : irA; sp.pause(); } else yt.mute(); } // con YouTube la letra sigue; Spotify se pausa y después se adelanta lo mismo
-    else if (q.a === 'voz' && mudo) { const s = (Date.now() - mudo) / 1000; mudo = 0; if (esSP()) { irA = Math.floor(desde + s); sp.resume(); } else yt.unMute(); }
+    else if (q.a === 'voz' && mudo) { const s = (Date.now() - mudo) / 1000; mudo = 0; if (esSP()) { irA = Math.floor(desde + s); seguir(); } else yt.unMute(); }
     else if (q.a === 'vol' && !esSP()) yt.setVolume(q.v);
   }
   return R;
