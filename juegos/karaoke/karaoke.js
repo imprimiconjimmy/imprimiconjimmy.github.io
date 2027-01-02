@@ -105,9 +105,9 @@ addEventListener('load', () => { if (!window.TELE) return; TELE.oye = m => suces
 
 /* Mientras cantan: línea de tiempo según el desafío */
 let tic = null, seg = 0, guionT = [], pausado = false, fase = '';
-function guionDe() { const J = H.J, k = J.d.k, q = J.d.q, resto = Math.floor(durT - desdeT) - 1, kar = DIN[k].con === 'letra', fin = Math.max(20, Math.min(H.largo ? H.largo + (kar ? 10 : 0) : 1e4, resto)), G = []; // +10 s por la introducción
+function guionDe() { const J = H.J, k = J.d.k, q = J.d.q, resto = Math.floor(durT - desdeT) - 1, kar = DIN[k].con === 'letra', fin = Math.max(20, Math.min(H.largo ? H.largo + (kar && clase === 'kar' ? 20 : 0) : 1e4, resto)), G = []; // +20 s por la introducción
   const en = (t, f, x) => { if (t < fin) G.push({ t, f, x }); };
-  if (k === 'corte') for (let t = 30; t < fin - 12; t += 26) { en(t, 'mudo'); en(t + 9, 'voz'); }
+  if (k === 'corte') for (let t = clase === 'kar' ? 42 : 30; t < fin - 12; t += 26) { en(t, 'mudo'); en(t + 9, 'voz'); }
   if (k === 'sinletra') for (let t = 25; t < fin - 14; t += 34) { en(t, 'mudo'); en(t + 11, 'voz'); }
   if (k === 'frase') en(Math.min(fin - 16, Math.round(fin * .7 + Math.random() * 8)), 'frena');
   if (k === 'duo') { const t0 = 0, L = [[q[0]], [q[1]], [q[0]], [q[1]], q]; for (let t = t0, i = 0; t < fin; t += i % 5 === 0 ? 14 : 12, i++) en(t === 0 ? 0 : t, 'turno', i === 0 ? [q[0]] : L[i % 5]); }
